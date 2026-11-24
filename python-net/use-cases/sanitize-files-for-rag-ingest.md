@@ -4,7 +4,7 @@ url: /metadata/python-net/use-cases/sanitize-files-for-rag-ingest/
 title: 3 Metadata Gate Architectures for RAG Ingest - Technical Deep Dive
 weight: 10
 description: "Technical analysis of inspect, sanitize, and verify architectures for RAG file ingest using GroupDocs.Metadata for Python via .NET. Pipeline patterns and operational checks."
-keywords: sanitize metadata RAG, strip EXIF before LLM, GroupDocs.Metadata Python, clean document metadata, RAG ingest sanitize, remove XMP authors, metadata removal API, architecture, performance, scalability, enterprise, Python sanitize, design patterns
+keywords: sanitize metadata RAG, strip EXIF before LLM, GroupDocs.Metadata Python, clean document metadata, RAG ingest sanitize, remove XMP authors, metadata removal API, GroupDocs.Metadata MCP, MCP metadata strip, architecture, performance, scalability, enterprise, Python sanitize, design patterns
 productName: GroupDocs.Metadata for Python via .NET
 structuredData:
     showOrganization: True
@@ -125,15 +125,16 @@ Some formats retain structural packages after a wipe. Decide in policy whether "
 
 - **Inline gate**: call inspect -> sanitize -> verify inside the upload handler before enqueueing chunks.
 - **Async worker**: upload lands in object storage; a queue worker runs the three methods and publishes a cleaned key.
-- **Agent tool**: expose sanitize as a single tool that wraps the three methods for MCP or LangChain-style agents.
+- **MCP agent tool**: for Claude, Cursor, or Copilot sessions, run the same cleanup through [GroupDocs.Metadata.Mcp](https://github.com/groupdocs-metadata/GroupDocs.Metadata.Mcp). The MCP server exposes AI-callable tools to read and remove metadata; this Python sample is the batch/RAG equivalent of that tool call, using `sanitize()` in process. See also [Agents and LLM integration](https://docs.groupdocs.com/metadata/python-net/agents-and-llm-integration/).
 
 ## See Also
 
 - [Clean documents before they hit your vector store (blog)](https://blog.groupdocs.com/metadata/sanitize-files-for-rag-ingest-python/)
 - [Clean metadata with sanitize() - GroupDocs.Metadata for Python](https://docs.groupdocs.com/metadata/python-net/clean-metadata/)
 - [Agents and LLM integration - GroupDocs.Metadata for Python](https://docs.groupdocs.com/metadata/python-net/agents-and-llm-integration/)
+- [GroupDocs.Metadata MCP server](https://github.com/groupdocs-metadata/GroupDocs.Metadata.Mcp)
 - [GitHub sample: sanitize-rag-ingest-files-python](https://github.com/groupdocs-metadata/sanitize-rag-ingest-files-python)
 
 ## Conclusion
 
-A RAG privacy gate is three short architectures, not one magic call: inspect what arrived, sanitize with a licensed `save()`, then verify the cleaned copy. GroupDocs.Metadata for Python via .NET keeps that sequence format-agnostic across Office, PDF, and images. Clone the GitHub sample, wire the three methods into your ingest worker, and fail closed when verification disagrees with policy.
+A RAG privacy gate is three short architectures, not one magic call: inspect what arrived, sanitize with a licensed `save()`, then verify the cleaned copy. GroupDocs.Metadata for Python via .NET keeps that sequence format-agnostic across Office, PDF, and images. Use this sample in the ingest worker; use GroupDocs.Metadata.Mcp when an agent needs the same strip as a tool. Fail closed when verification disagrees with policy.
