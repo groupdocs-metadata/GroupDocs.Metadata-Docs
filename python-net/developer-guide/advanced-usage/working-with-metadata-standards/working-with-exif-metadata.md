@@ -62,16 +62,16 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "read-basic-exif-properties.txt" >}}  
 ```text
-None
-None
-None
-None
-None
-Adobe Photoshop CS6 (Windows)
-None
-None
-test comment
-1/5
+Noor Haddad
+(C) 2026 Harbor Lane Provisions. All rights reserved.
+The North Pier distribution centre on opening day, 1 December 2026
+Harbor Lane Studio
+HL Press Camera 2
+Harbor Lane Press Kit 1.0
+HLS-2-004417
+Noor Haddad
+Opening day, loading dock 3, first trucks out at 06:00
+4
 [TRUNCATED]
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/read_basic_exif_properties/read-basic-exif-properties.txt)
@@ -88,6 +88,14 @@ In some cases it's necessary to read all EXIF tags from a file, including custom
 from groupdocs.metadata import Metadata
 
 
+def show(value):
+    # .NET prints an array as its type name (System.Int32[]), so join its items
+    raw = value.raw_value
+    if value.type.name.endswith("_ARRAY") or value.type.name == "OBJECT":
+        return raw if isinstance(raw, bytes) else ", ".join(str(item) for item in raw)
+    return raw
+
+
 def read_exif_tags():
     with Metadata("exif.jpg") as metadata:
         root = metadata.get_root_package()
@@ -95,15 +103,15 @@ def read_exif_tags():
         if exif is not None:
             # to_list() yields every raw tag (id + value) at each level
             for tag in exif.to_list():
-                print(f"{tag.tag_id} = {tag.value}")
+                print(f"{tag.tag_id} = {show(tag.value)}")
 
             # ...including the EXIF IFD sub-package
             for tag in exif.exif_ifd_package.to_list():
-                print(f"{tag.tag_id} = {tag.value}")
+                print(f"{tag.tag_id} = {show(tag.value)}")
 
             # ...and the GPS sub-package
             for tag in exif.gps_package.to_list():
-                print(f"{tag.tag_id} = {tag.value}")
+                print(f"{tag.tag_id} = {show(tag.value)}")
 
 
 if __name__ == "__main__":
@@ -117,16 +125,16 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "read-exif-tags.txt" >}}  
 ```text
-282 = System.Double[]
-283 = System.Double[]
-296 = System.Int32[]
-531 = System.Int32[]
-34665 = System.Int64[]
-34853 = System.Int64[]
-42032 = James B.
-36864 = System.Byte[]
-37121 = System.Byte[]
-40961 = System.Int32[]
+270 = The North Pier distribution centre on opening day, 1 December 2026
+271 = Harbor Lane Studio
+272 = HL Press Camera 2
+274 = 1
+282 = 300
+283 = 300
+296 = 2
+305 = Harbor Lane Press Kit 1.0
+306 = 2026:12:01 07:42:18
+315 = Noor Haddad
 [TRUNCATED]
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/read_exif_tags/read-exif-tags.txt)
@@ -171,8 +179,8 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "read-specific-exif-tag.txt" >}}  
 ```text
-Software: Adobe Photoshop CS6 (Windows)
-Comment: test comment
+Software: Harbor Lane Press Kit 1.0
+Comment: Opening day, loading dock 3, first trucks out at 06:00
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/read_specific_exif_tag/read-specific-exif-tag.txt)
 {{< /tab >}}
@@ -221,7 +229,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.jpg" >}}  
 ```text
-Binary file (JPG, 795 KB)
+Binary file (JPG, 55 KB)
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/update_exif_properties/output.jpg)
 {{< /tab >}}
@@ -263,7 +271,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.tiff" >}}  
 ```text
-Binary file (TIFF, 135 KB)
+Binary file (TIFF, 169 KB)
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/set_custom_exif_tag/output.tiff)
 {{< /tab >}}
@@ -300,7 +308,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.jpg" >}}  
 ```text
-Binary file (JPG, 795 KB)
+Binary file (JPG, 54 KB)
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/remove_exif_metadata/output.jpg)
 {{< /tab >}}

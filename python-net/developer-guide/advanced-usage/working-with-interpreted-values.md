@@ -43,14 +43,22 @@ To get a full list of properties that have interpreted values for a particular f
 from groupdocs.metadata import Metadata
 
 
+def show(value):
+    # .NET prints an array as its type name (System.Int32[]), so join its items
+    raw = value.raw_value
+    if value.type.name.endswith("_ARRAY") or value.type.name == "OBJECT":
+        return raw if isinstance(raw, bytes) else ", ".join(str(item) for item in raw)
+    return raw
+
+
 def working_with_interpreted_values():
     with Metadata("input.jpg") as metadata:
         # Keep only properties that expose a human-readable interpreted value
         properties = metadata.find_properties(lambda p: p.interpreted_value is not None)
         for prop in properties:
             print(prop.name)
-            print(prop.value.raw_value)              # original (raw) value
-            print(prop.interpreted_value.raw_value)  # friendly interpretation
+            print(show(prop.value))              # original (raw) value
+            print(show(prop.interpreted_value))  # friendly interpretation
             print()
 
 
@@ -73,8 +81,8 @@ ByteOrder
 1
 BigEndian
 
-XResolution
-System.Double[]
+Orientation
+1
 [TRUNCATED]
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/working-with-interpreted-values/working_with_interpreted_values/working-with-interpreted-values.txt)

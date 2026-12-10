@@ -46,7 +46,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.pdf" >}}  
 ```text
-Binary file (PDF, 382 KB)
+Binary file (PDF, 141 KB)
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/basic-usage/clean-metadata/clean_metadata/output.pdf)
 {{< /tab >}}

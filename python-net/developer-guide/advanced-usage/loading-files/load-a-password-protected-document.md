@@ -23,8 +23,9 @@ def load_password_protected_document():
     load_options.password = "123"
 
     with Metadata("protected.docx", load_options) as metadata:
-        # Extract, edit or remove metadata here
-        print(f"Opened protected {metadata.file_format} document")
+        # Extract, edit or remove metadata here: reading a property needs the password
+        properties = metadata.get_root_package().document_properties
+        print(f"Opened protected {metadata.file_format.name} document by {properties.author}")
 
 
 if __name__ == "__main__":
@@ -38,7 +39,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "load-password-protected-document.txt" >}}  
 ```text
-Opened protected 3 document
+Opened protected WORD_PROCESSING document by Amara Osei
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/loading-files/load-a-password-protected-document/load_password_protected_document/load-password-protected-document.txt)
 {{< /tab >}}

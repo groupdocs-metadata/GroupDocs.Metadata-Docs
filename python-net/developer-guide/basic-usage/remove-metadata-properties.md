@@ -31,13 +31,13 @@ def remove_metadata_properties():
     # Remove all the properties satisfying the predicate:
     #   the property carries the "author" tag, OR
     #   the property carries the "last editor" tag, OR
-    #   the property is a string whose value equals "John"
-    #   (to wipe any mention of John from the detected metadata)
+    #   the property is a string whose value equals "Alex Chen"
+    #   (to wipe any mention of Alex Chen, the supplier's contact, from the detected metadata)
     with Metadata("input.docx") as metadata:
         affected = metadata.remove_properties(
             lambda p: Tags.person.creator in list(p.tags)
             or Tags.person.editor in list(p.tags)
-            or (p.value.type == MetadataPropertyType.STRING and str(p.value) == "John")
+            or (p.value.type == MetadataPropertyType.STRING and str(p.value) == "Alex Chen")
         )
         print(f"Properties removed: {affected}")
         metadata.save("output.docx")
@@ -54,13 +54,13 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.docx" >}}  
 ```text
-Binary file (DOCX, 14 KB)
+Binary file (DOCX, 10 KB)
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/basic-usage/remove-metadata-properties/remove_metadata_properties/output.docx)
 {{< /tab >}}
 {{< /tabs >}}
 
-As a result of running the code snippet above, we remove all mentions of the document author/editor and all other string metadata properties whose value is "John".
+As a result of running the code snippet above, we remove all mentions of the document author/editor and all other string metadata properties whose value is "Alex Chen".
 
 For more information on searching metadata, please refer to the following articles:
 

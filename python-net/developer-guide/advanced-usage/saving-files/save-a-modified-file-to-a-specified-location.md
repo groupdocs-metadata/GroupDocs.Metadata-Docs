@@ -36,7 +36,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.jpg" >}}  
 ```text
-Binary file (JPG, 795 KB)
+Binary file (JPG, 54 KB)
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/saving-files/save-a-modified-file-to-a-specified-location/save_file_to_specified_location/output.jpg)
 {{< /tab >}}

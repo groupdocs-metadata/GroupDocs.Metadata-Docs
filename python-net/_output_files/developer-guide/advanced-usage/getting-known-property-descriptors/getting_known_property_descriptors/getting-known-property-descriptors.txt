@@ -213,10 +213,22 @@ SharedDoc
 DocumentPropertyTypeBuiltIn
 DocumentPropertyReadOnly
 
-Client
-1
+Approved
+2
 7
 
 Department
+1
+7
+
+Edition
 5
+7
+
+Effective date
+3
+7
+
+Training hours
+7
 7

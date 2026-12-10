@@ -21,7 +21,7 @@ def load_from_local_disk():
     with Metadata("input.docx") as metadata:
         # Extract, edit or remove metadata here
         info = metadata.get_document_info()
-        print(f"Loaded {info.file_type.file_format} ({info.size} bytes)")
+        print(f"Loaded {info.file_type.file_format.name} ({info.size} bytes)")
 
 
 if __name__ == "__main__":
@@ -35,7 +35,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "load-from-local-disk.txt" >}}  
 ```text
-Loaded 3 (14296 bytes)
+Loaded WORD_PROCESSING (10311 bytes)
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/loading-files/load-from-a-local-disk/load_from_local_disk/load-from-local-disk.txt)
 {{< /tab >}}

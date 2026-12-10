@@ -51,8 +51,8 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "find-metadata-properties.txt" >}}  
 ```text
-Property name: lastsavedby, Property value: tttlll@sibmail.com
-Property name: lastsavedtime, Property value: 10/28/2019 09:59:47
+Property name: lastsavedby, Property value: Mateo Silva
+Property name: lastsavedtime, Property value: 11/30/2026 16:45:00
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/basic-usage/find-metadata-properties/find_metadata_properties/find-metadata-properties.txt)
 {{< /tab >}}

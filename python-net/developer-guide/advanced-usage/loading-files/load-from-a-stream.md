@@ -20,7 +20,7 @@ def load_from_stream():
     with open("input.docx", "rb") as stream:
         with Metadata(stream) as metadata:
             # Extract, edit or remove metadata here
-            print(f"Loaded {metadata.file_format} from a stream")
+            print(f"Loaded {metadata.file_format.name} from a stream")
 
 
 if __name__ == "__main__":
@@ -34,7 +34,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "load-from-stream.txt" >}}  
 ```text
-Loaded 3 from a stream
+Loaded WORD_PROCESSING from a stream
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/loading-files/load-from-a-stream/load_from_stream/load-from-stream.txt)
 {{< /tab >}}

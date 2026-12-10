@@ -30,9 +30,14 @@ if __name__ == "__main__":
     save_file_to_original_source()
 ```
 {{< /tab >}}
+{{< tab "input.ppt" >}}
+{{< tab-text >}}
+`input.ppt` is the sample file used in this example. Click [here](/metadata/python-net/_sample_files/developer-guide/advanced-usage/saving-files/save-a-modified-file-to-the-original-source/input.ppt) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
 {{< tab "input.ppt" >}}  
 ```text
-Binary file (PPT, 172 KB)
+Binary file (PPT, 166 KB)
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/saving-files/save-a-modified-file-to-the-original-source/save_file_to_original_source/input.ppt)
 {{< /tab >}}

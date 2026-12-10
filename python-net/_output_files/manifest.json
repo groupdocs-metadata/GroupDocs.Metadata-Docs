@@ -1,16 +1,23 @@
 {
+  "_index#quick-example": {
+    "type": "text",
+    "file": "quick.txt",
+    "path": "_index/quick-example/quick.txt",
+    "preview": "Author: Lena Park\nLastSavedBy: Amara Osei\nManager: Grace Holloway\ndc:creator: Lena Park\nCommentAuthor: Amara Osei\nCommentAuthorInitials: AO",
+    "function": "quick-example"
+  },
   "developer-guide/advanced-usage/adding-metadata#adding-metadata": {
     "type": "file",
     "file": "output.docx",
     "path": "developer-guide/advanced-usage/adding-metadata/adding_metadata/output.docx",
-    "preview": "Binary file (DOCX, 14 KB)",
+    "preview": "Binary file (DOCX, 10 KB)",
     "function": "adding_metadata"
   },
   "developer-guide/advanced-usage/extracting-metadata#extracting-metadata": {
     "type": "text",
     "file": "extracting-metadata.txt",
     "path": "developer-guide/advanced-usage/extracting-metadata/extracting_metadata/extracting-metadata.txt",
-    "preview": "Property name: FileFormat, Property value: 3\nProperty name: MimeType, Property value: application/vnd.openxmlformats-officedocument.wordprocessingml.document\nProperty name: WordProcessingFileFormat, Property value: 3\nProperty name: Category, Property value: \nProperty name: Comments, Property value: \nProperty name: ContentStatus, Property value: \nProperty name: Keywords, Property value: \nProperty name: RevisionNumber, Property value: 9\nProperty name: Subject, Property value: \nProperty name: Title\n[TRUNCATED]",
+    "preview": "Property name: FileFormat, Property value: 3\nProperty name: MimeType, Property value: application/vnd.openxmlformats-officedocument.wordprocessingml.document\nProperty name: WordProcessingFileFormat, Property value: 3\nProperty name: Category, Property value: Contracts\nProperty name: Comments, Property value: Sent to Northwind for signature on 9 December 2026\nProperty name: ContentStatus, Property value: Final draft\nProperty name: Keywords, Property value: supply agreement; coffee; 2027; Northwind\n[TRUNCATED]",
     "function": "extracting_metadata"
   },
   "developer-guide/advanced-usage/getting-known-property-descriptors#getting-known-property-descriptors": {
@@ -24,63 +31,63 @@
     "type": "text",
     "file": "loading-file-of-specific-format.txt",
     "path": "developer-guide/advanced-usage/loading-files/load-a-file-of-a-specific-format/loading_file_of_specific_format/loading-file-of-specific-format.txt",
-    "preview": "Author: gena",
+    "preview": "Author: Mateo Silva",
     "function": "loading_file_of_specific_format"
   },
   "developer-guide/advanced-usage/loading-files/load-a-password-protected-document#load-a-password-protected-document": {
     "type": "text",
     "file": "load-password-protected-document.txt",
     "path": "developer-guide/advanced-usage/loading-files/load-a-password-protected-document/load_password_protected_document/load-password-protected-document.txt",
-    "preview": "Opened protected 3 document",
+    "preview": "Opened protected WORD_PROCESSING document by Amara Osei",
     "function": "load_password_protected_document"
   },
   "developer-guide/advanced-usage/loading-files/load-from-a-local-disk#load-from-a-local-disk": {
     "type": "text",
     "file": "load-from-local-disk.txt",
     "path": "developer-guide/advanced-usage/loading-files/load-from-a-local-disk/load_from_local_disk/load-from-local-disk.txt",
-    "preview": "Loaded 3 (14296 bytes)",
+    "preview": "Loaded WORD_PROCESSING (10311 bytes)",
     "function": "load_from_local_disk"
   },
   "developer-guide/advanced-usage/loading-files/load-from-a-stream#load-from-a-stream": {
     "type": "text",
     "file": "load-from-stream.txt",
     "path": "developer-guide/advanced-usage/loading-files/load-from-a-stream/load_from_stream/load-from-stream.txt",
-    "preview": "Loaded 3 from a stream",
+    "preview": "Loaded WORD_PROCESSING from a stream",
     "function": "load_from_stream"
   },
   "developer-guide/advanced-usage/removing-metadata#removing-metadata": {
     "type": "file",
     "file": "output.docx",
     "path": "developer-guide/advanced-usage/removing-metadata/removing_metadata/output.docx",
-    "preview": "Binary file (DOCX, 13 KB)",
+    "preview": "Binary file (DOCX, 9 KB)",
     "function": "removing_metadata"
   },
   "developer-guide/advanced-usage/saving-files/save-a-modified-file-to-a-specified-location#save-a-modified-file-to-a-specified-location": {
     "type": "file",
     "file": "output.jpg",
     "path": "developer-guide/advanced-usage/saving-files/save-a-modified-file-to-a-specified-location/save_file_to_specified_location/output.jpg",
-    "preview": "Binary file (JPG, 795 KB)",
+    "preview": "Binary file (JPG, 54 KB)",
     "function": "save_file_to_specified_location"
   },
   "developer-guide/advanced-usage/saving-files/save-a-modified-file-to-a-stream#save-a-modified-file-to-a-stream": {
     "type": "text",
     "file": "save-file-to-specified-stream.txt",
     "path": "developer-guide/advanced-usage/saving-files/save-a-modified-file-to-a-stream/save_file_to_specified_stream/save-file-to-specified-stream.txt",
-    "preview": "Saved 51759 bytes to the stream",
+    "preview": "Saved 19968 bytes to the stream",
     "function": "save_file_to_specified_stream"
   },
   "developer-guide/advanced-usage/saving-files/save-a-modified-file-to-the-original-source#save-a-modified-file-to-the-original-source": {
     "type": "file",
     "file": "input.ppt",
     "path": "developer-guide/advanced-usage/saving-files/save-a-modified-file-to-the-original-source/save_file_to_original_source/input.ppt",
-    "preview": "Binary file (PPT, 172 KB)",
+    "preview": "Binary file (PPT, 166 KB)",
     "function": "save_file_to_original_source"
   },
   "developer-guide/advanced-usage/working-with-interpreted-values#working-with-interpreted-values": {
     "type": "text",
     "file": "working-with-interpreted-values.txt",
     "path": "developer-guide/advanced-usage/working-with-interpreted-values/working_with_interpreted_values/working-with-interpreted-values.txt",
-    "preview": "FileFormat\n9\nJpeg\n\nByteOrder\n1\nBigEndian\n\nXResolution\nSystem.Double[]\n[TRUNCATED]",
+    "preview": "FileFormat\n9\nJpeg\n\nByteOrder\n1\nBigEndian\n\nOrientation\n1\n[TRUNCATED]",
     "function": "working_with_interpreted_values"
   },
   "developer-guide/advanced-usage/working-with-metadata-properties/exporting-metadata-properties#exporting-metadata-properties": {
@@ -94,148 +101,155 @@
     "type": "text",
     "file": "extract-using-type.txt",
     "path": "developer-guide/advanced-usage/working-with-metadata-properties/extracting-property-values/extract_using_type/extract-using-type.txt",
-    "preview": "MimeType (string): application/vnd.openxmlformats-officedocument.wordprocessingml.document\nExtension (string): .docx\nAuthor (string): Emily Carter\nCategory (string): \nComments (string): \nCompany (string): Profitgroup\nContentStatus (string): \nCreateTime (datetime): 2016-03-22 17:08:00+00:00\nKeywords (string): \nLastPrinted (datetime): 0001-01-01 00:00:00\n[TRUNCATED]",
+    "preview": "MimeType (string): application/vnd.openxmlformats-officedocument.wordprocessingml.document\nExtension (string): .docx\nAuthor (string): Lena Park\nCategory (string): Contracts\nComments (string): Sent to Northwind for signature on 9 December 2026\nCompany (string): Harbor Lane Provisions\nContentStatus (string): Final draft\nCreateTime (datetime): 2026-11-25 10:00:00+00:00\nKeywords (string): supply agreement; coffee; 2027; Northwind\nLastSavedBy (string): Amara Osei\n[TRUNCATED]",
     "function": "extract_using_type"
   },
   "developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata#exif-read-basic": {
     "type": "text",
     "file": "read-basic-exif-properties.txt",
     "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/read_basic_exif_properties/read-basic-exif-properties.txt",
-    "preview": "None\nNone\nNone\nNone\nNone\nAdobe Photoshop CS6 (Windows)\nNone\nNone\ntest comment\n1/5\n[TRUNCATED]",
+    "preview": "Noor Haddad\n(C) 2026 Harbor Lane Provisions. All rights reserved.\nThe North Pier distribution centre on opening day, 1 December 2026\nHarbor Lane Studio\nHL Press Camera 2\nHarbor Lane Press Kit 1.0\nHLS-2-004417\nNoor Haddad\nOpening day, loading dock 3, first trucks out at 06:00\n4\n[TRUNCATED]",
     "function": "read_basic_exif_properties"
   },
   "developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata#exif-read-tags": {
     "type": "text",
     "file": "read-exif-tags.txt",
     "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/read_exif_tags/read-exif-tags.txt",
-    "preview": "282 = System.Double[]\n283 = System.Double[]\n296 = System.Int32[]\n531 = System.Int32[]\n34665 = System.Int64[]\n34853 = System.Int64[]\n42032 = James B.\n36864 = System.Byte[]\n37121 = System.Byte[]\n40961 = System.Int32[]\n[TRUNCATED]",
+    "preview": "270 = The North Pier distribution centre on opening day, 1 December 2026\n271 = Harbor Lane Studio\n272 = HL Press Camera 2\n274 = 1\n282 = 300\n283 = 300\n296 = 2\n305 = Harbor Lane Press Kit 1.0\n306 = 2026:12:01 07:42:18\n315 = Noor Haddad\n[TRUNCATED]",
     "function": "read_exif_tags"
   },
   "developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata#exif-read-specific": {
     "type": "text",
     "file": "read-specific-exif-tag.txt",
     "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/read_specific_exif_tag/read-specific-exif-tag.txt",
-    "preview": "Software: Adobe Photoshop CS6 (Windows)\nComment: test comment",
+    "preview": "Software: Harbor Lane Press Kit 1.0\nComment: Opening day, loading dock 3, first trucks out at 06:00",
     "function": "read_specific_exif_tag"
   },
   "developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata#exif-update": {
     "type": "file",
     "file": "output.jpg",
     "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/update_exif_properties/output.jpg",
-    "preview": "Binary file (JPG, 795 KB)",
+    "preview": "Binary file (JPG, 55 KB)",
     "function": "update_exif_properties"
   },
   "developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata#exif-set-custom": {
     "type": "file",
     "file": "output.tiff",
     "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/set_custom_exif_tag/output.tiff",
-    "preview": "Binary file (TIFF, 135 KB)",
+    "preview": "Binary file (TIFF, 169 KB)",
     "function": "set_custom_exif_tag"
   },
   "developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata#exif-remove": {
     "type": "file",
     "file": "output.jpg",
     "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/remove_exif_metadata/output.jpg",
-    "preview": "Binary file (JPG, 795 KB)",
+    "preview": "Binary file (JPG, 54 KB)",
     "function": "remove_exif_metadata"
   },
   "developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata#iptc-read-basic": {
     "type": "text",
     "file": "read-basic-iptc-properties.txt",
     "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/read_basic_iptc_properties/read-basic-iptc-properties.txt",
-    "preview": "2019-09-21 00:00:00\nNone\n8\ntest\nNone\nNone\nNone\n2019-09-18 00:00:00",
+    "preview": "2026-12-16 00:00:00\nPort Ellery Times picture desk\n11\nNorth Pier opens\nNoor Haddad\nProduce crates ready for the first trucks at North Pier on opening day\nPort Ellery\n2026-12-01 00:00:00",
     "function": "read_basic_iptc_properties"
   },
   "developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata#iptc-read-datasets": {
     "type": "text",
     "file": "read-iptc-datasets.txt",
     "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/read_iptc_datasets/read-iptc-datasets.txt",
-    "preview": "1\n90\nCodedCharacterSet\nGroupDocs.Metadata.Common.PropertyValue[]\n2\n0\nRecordVersion\n32\n2\n55\n[TRUNCATED]",
+    "preview": "1\n0\nModelVersion\n4\n1\n90\nCodedCharacterSet\nb'\\x1b%G'\n1\n5\n[TRUNCATED]",
     "function": "read_iptc_datasets"
   },
   "developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata#iptc-update": {
     "type": "file",
     "file": "output.jpg",
     "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/update_iptc_properties/output.jpg",
-    "preview": "Binary file (JPG, 885 KB)",
+    "preview": "Binary file (JPG, 62 KB)",
     "function": "update_iptc_properties"
   },
   "developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata#iptc-set-custom": {
     "type": "file",
     "file": "output.psd",
     "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/set_custom_iptc_dataset/output.psd",
-    "preview": "Binary file (PSD, 19.5 MB)",
+    "preview": "Binary file (PSD, 262 KB)",
     "function": "set_custom_iptc_dataset"
   },
   "developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata#iptc-remove": {
     "type": "file",
     "file": "output.jpg",
     "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/remove_iptc_metadata/output.jpg",
-    "preview": "Binary file (JPG, 948 KB)",
+    "preview": "Binary file (JPG, 82 KB)",
     "function": "remove_iptc_metadata"
   },
   "developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata#xmp-read": {
     "type": "text",
     "file": "read-xmp-properties.txt",
     "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata/read_xmp_properties/read-xmp-properties.txt",
-    "preview": "Adobe Photoshop CC 2017 (Windows)\n2018-09-05 07:28:22+03:00\n2018-09-05 07:37:28+03:00\nimage/png\nNone\nNone\n3\nNone\nNone",
+    "preview": "Harbor Lane Press Kit 1.0\n2026-11-24 16:00:00+02:00\n2026-12-16 11:00:00+02:00\nimage/png\nPort Ellery, North Pier\nHLP-POSTER-2026-12\n3\nPort Ellery\n2026-11-24 00:00:00",
     "function": "read_xmp_properties"
   },
   "developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata#xmp-update": {
     "type": "file",
     "file": "output.gif",
     "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata/update_xmp_properties/output.gif",
-    "preview": "Binary file (GIF, 150 KB)",
+    "preview": "Binary file (GIF, 14 KB)",
     "function": "update_xmp_properties"
   },
   "developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata#xmp-add-custom": {
     "type": "file",
     "file": "output.jpg",
     "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata/add_custom_xmp_package/output.jpg",
-    "preview": "Binary file (JPG, 885 KB)",
+    "preview": "Binary file (JPG, 63 KB)",
     "function": "add_custom_xmp_package"
   },
   "developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata#xmp-remove": {
     "type": "file",
     "file": "output.jpg",
     "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata/remove_xmp_metadata/output.jpg",
-    "preview": "Binary file (JPG, 174 KB)",
+    "preview": "Binary file (JPG, 107 KB)",
     "function": "remove_xmp_metadata"
   },
   "developer-guide/basic-usage/clean-metadata#clean-metadata": {
     "type": "file",
     "file": "output.pdf",
     "path": "developer-guide/basic-usage/clean-metadata/clean_metadata/output.pdf",
-    "preview": "Binary file (PDF, 382 KB)",
+    "preview": "Binary file (PDF, 141 KB)",
     "function": "clean_metadata"
   },
   "developer-guide/basic-usage/find-metadata-properties#find-metadata-properties": {
     "type": "text",
     "file": "find-metadata-properties.txt",
     "path": "developer-guide/basic-usage/find-metadata-properties/find_metadata_properties/find-metadata-properties.txt",
-    "preview": "Property name: lastsavedby, Property value: tttlll@sibmail.com\nProperty name: lastsavedtime, Property value: 10/28/2019 09:59:47",
+    "preview": "Property name: lastsavedby, Property value: Mateo Silva\nProperty name: lastsavedtime, Property value: 11/30/2026 16:45:00",
     "function": "find_metadata_properties"
   },
   "developer-guide/basic-usage/get-document-info#get-document-info": {
     "type": "text",
     "file": "get-document-info.txt",
     "path": "developer-guide/basic-usage/get-document-info/get_document_info/get-document-info.txt",
-    "preview": "File format: 2\nFile extension: .xlsx\nMIME Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\nNumber of pages: 2\nDocument size: 1677676 bytes\nIs document encrypted: False",
+    "preview": "File format: SPREADSHEET\nFile extension: .xlsx\nMIME Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\nNumber of pages: 2\nDocument size: 17561 bytes\nIs document encrypted: False",
     "function": "get_document_info"
   },
   "developer-guide/basic-usage/remove-metadata-properties#remove-metadata-properties": {
     "type": "file",
     "file": "output.docx",
     "path": "developer-guide/basic-usage/remove-metadata-properties/remove_metadata_properties/output.docx",
-    "preview": "Binary file (DOCX, 14 KB)",
+    "preview": "Binary file (DOCX, 10 KB)",
     "function": "remove_metadata_properties"
   },
   "developer-guide/basic-usage/set-metadata-properties#set-metadata-properties": {
     "type": "file",
     "file": "output.vsdx",
     "path": "developer-guide/basic-usage/set-metadata-properties/set_metadata_properties/output.vsdx",
-    "preview": "Binary file (VSDX, 35 KB)",
+    "preview": "Binary file (VSDX, 10 KB)",
     "function": "set_metadata_properties"
+  },
+  "getting-started/hello-world#hello-world": {
+    "type": "text",
+    "file": "hello-world.txt",
+    "path": "getting-started/hello-world/hello_world/hello-world.txt",
+    "preview": "Title: Supply agreement 2027\nAuthor: Lena Park\nCompany: Harbor Lane Provisions\nCreated: 2026-11-25 10:00:00+00:00",
+    "function": "hello_world"
   },
   "getting-started/quick-start-guide#qs-read-metadata": {
     "type": "text",
@@ -248,14 +262,42 @@
     "type": "file",
     "file": "clean.docx",
     "path": "getting-started/quick-start-guide/remove_metadata/clean.docx",
-    "preview": "Binary file (DOCX, 14 KB)",
+    "preview": "Binary file (DOCX, 9 KB)",
     "function": "remove_metadata"
   },
   "getting-started/quick-start-guide#qs-document-info": {
     "type": "text",
     "file": "document-info.txt",
     "path": "getting-started/quick-start-guide/document_info/document-info.txt",
-    "preview": "Format: 3\nMIME type: application/vnd.openxmlformats-officedocument.wordprocessingml.document\nPages: 1\nSize: 14296 bytes\nEncrypted: False",
+    "preview": "Format: WORD_PROCESSING\nMIME type: application/vnd.openxmlformats-officedocument.wordprocessingml.document\nPages: 3\nSize: 10311 bytes\nEncrypted: False",
     "function": "document_info"
+  },
+  "getting-started/troubleshooting/_index#open-protected-document": {
+    "type": "text",
+    "file": "open-protected-document.txt",
+    "path": "getting-started/troubleshooting/_index/open_protected_document/open-protected-document.txt",
+    "preview": "Author: Amara Osei",
+    "function": "open_protected_document"
+  },
+  "product-overview#product-overview-read-metadata": {
+    "type": "text",
+    "file": "read-metadata.txt",
+    "path": "product-overview/read_metadata/read-metadata.txt",
+    "preview": "FileType = GroupDocs.Metadata.Formats.Document.WordProcessingTypePackage\nDocumentProperties = GroupDocs.Metadata.Formats.Document.WordProcessingPackage\nDublinCore = GroupDocs.Metadata.Standards.DublinCore.DublinCorePackage\nInspectionPackage = GroupDocs.Metadata.Formats.Document.WordProcessingInspectionPackage\nDocumentStatistics = GroupDocs.Metadata.Formats.Document.DocumentStatistics\nFileFormat = 3\nMimeType = application/vnd.openxmlformats-officedocument.wordprocessingml.document\nExtension = .do\n[TRUNCATED]",
+    "function": "read_metadata"
+  },
+  "product-overview#product-overview-remove-metadata": {
+    "type": "file",
+    "file": "output.pdf",
+    "path": "product-overview/remove_all_metadata/output.pdf",
+    "preview": "Binary file (PDF, 141 KB)",
+    "function": "remove_all_metadata"
+  },
+  "getting-started/troubleshooting/_index#open-read-only-file": {
+    "type": "text",
+    "file": "open-read-only-file.txt",
+    "path": "getting-started/troubleshooting/_index/open_read_only_file/open-read-only-file.txt",
+    "preview": "Author: Lena Park",
+    "function": "open_read_only_file"
   }
 }

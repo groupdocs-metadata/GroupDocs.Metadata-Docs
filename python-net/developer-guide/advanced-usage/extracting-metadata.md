@@ -22,6 +22,14 @@ from groupdocs.metadata import Metadata
 from groupdocs.metadata.tagging import Tags
 
 
+def show(value):
+    # .NET prints an array as its type name (System.Int32[]), so join its items
+    raw = value.raw_value
+    if value.type.name.endswith("_ARRAY") or value.type.name == "OBJECT":
+        return raw if isinstance(raw, bytes) else ", ".join(str(item) for item in raw)
+    return raw
+
+
 def extracting_metadata():
     with Metadata("input.docx") as metadata:
         # Find every property whose tags fall into the "content" category
@@ -29,7 +37,7 @@ def extracting_metadata():
             lambda p: any(tag.category == Tags.content for tag in p.tags)
         )
         for prop in properties:
-            print(f"Property name: {prop.name}, Property value: {prop.value}")
+            print(f"Property name: {prop.name}, Property value: {show(prop.value)}")
 
 
 if __name__ == "__main__":
@@ -46,13 +54,10 @@ if __name__ == "__main__":
 Property name: FileFormat, Property value: 3
 Property name: MimeType, Property value: application/vnd.openxmlformats-officedocument.wordprocessingml.document
 Property name: WordProcessingFileFormat, Property value: 3
-Property name: Category, Property value: 
-Property name: Comments, Property value: 
-Property name: ContentStatus, Property value: 
-Property name: Keywords, Property value: 
-Property name: RevisionNumber, Property value: 9
-Property name: Subject, Property value: 
-Property name: Title
+Property name: Category, Property value: Contracts
+Property name: Comments, Property value: Sent to Northwind for signature on 9 December 2026
+Property name: ContentStatus, Property value: Final draft
+Property name: Keywords, Property value: supply agreement; coffee; 2027; Northwind
 [TRUNCATED]
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/extracting-metadata/extracting_metadata/extracting-metadata.txt)

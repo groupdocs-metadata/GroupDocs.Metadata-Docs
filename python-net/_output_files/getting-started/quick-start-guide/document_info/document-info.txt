@@ -1,5 +1,5 @@
-Format: 3
+Format: WORD_PROCESSING
 MIME type: application/vnd.openxmlformats-officedocument.wordprocessingml.document
-Pages: 1
-Size: 14296 bytes
+Pages: 3
+Size: 10311 bytes
 Encrypted: False

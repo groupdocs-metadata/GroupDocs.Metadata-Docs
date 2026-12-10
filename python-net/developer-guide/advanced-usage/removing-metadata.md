@@ -43,7 +43,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.docx" >}}  
 ```text
-Binary file (DOCX, 13 KB)
+Binary file (DOCX, 9 KB)
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/removing-metadata/removing_metadata/output.docx)
 {{< /tab >}}

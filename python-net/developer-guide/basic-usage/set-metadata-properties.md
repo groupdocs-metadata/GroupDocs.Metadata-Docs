@@ -57,7 +57,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.vsdx" >}}  
 ```text
-Binary file (VSDX, 35 KB)
+Binary file (VSDX, 10 KB)
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/basic-usage/set-metadata-properties/set_metadata_properties/output.vsdx)
 {{< /tab >}}

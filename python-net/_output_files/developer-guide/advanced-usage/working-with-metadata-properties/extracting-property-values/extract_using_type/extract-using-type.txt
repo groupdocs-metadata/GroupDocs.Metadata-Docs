@@ -1,26 +1,32 @@
 MimeType (string): application/vnd.openxmlformats-officedocument.wordprocessingml.document
 Extension (string): .docx
-Author (string): Emily Carter
-Category (string): 
-Comments (string): 
-Company (string): Profitgroup
-ContentStatus (string): 
-CreateTime (datetime): 2016-03-22 17:08:00+00:00
-Keywords (string): 
-LastPrinted (datetime): 0001-01-01 00:00:00
-LastSavedBy (string): New user
-LastSavedTime (datetime): 2016-03-22 18:26:00+00:00
+Author (string): Lena Park
+Category (string): Contracts
+Comments (string): Sent to Northwind for signature on 9 December 2026
+Company (string): Harbor Lane Provisions
+ContentStatus (string): Final draft
+CreateTime (datetime): 2026-11-25 10:00:00+00:00
+Keywords (string): supply agreement; coffee; 2027; Northwind
+LastSavedBy (string): Amara Osei
+LastSavedTime (datetime): 2026-12-09 11:00:00+00:00
+Manager (string): Grace Holloway
 NameOfApplication (string): Microsoft Office Word
-Subject (string): 
-Template (string): Normal
-Title (string): 
-dc:title (string): 
-dc:subject (string): 
-dc:creator (string): Emily Carter
-dc:description (string): 
-CommentAuthor (string): Emily Carter
-CommentAuthorInitials (string): EC
-CommentText (string): First comment
-CommentCreatedDate (datetime): 2016-03-22 20:11:00+02:00
-FieldCode (string):  MERGEFIELD  date  \* MERGEFORMAT 
-FieldResult (string): «date»
+Subject (string): Supply of roasted and green coffee to North Pier, 2027
+Template (string): Normal.dot
+Title (string): Supply agreement 2027
+Contract ID (string): HL-2027-014
+Renewal notice date (datetime): 2027-11-30 00:00:00+00:00
+Review status (string): Final draft
+Supplier contact (string): Alex Chen
+dc:title (string): Supply agreement 2027
+dc:subject (string): Supply of roasted and green coffee to North Pier, 2027
+dc:creator (string): Lena Park
+dc:description (string): Sent to Northwind for signature on 9 December 2026
+RevisionAuthor (string): Amara Osei
+RevisionDateTime (datetime): 2026-12-08 16:00:00
+RevisionAuthor (string): Amara Osei
+RevisionDateTime (datetime): 2026-12-08 16:00:00
+CommentAuthor (string): Amara Osei
+CommentAuthorInitials (string): AO
+CommentText (string): Prices agreed with Alex Chen on 4 December.
+CommentCreatedDate (datetime): 2026-12-08 15:00:00+02:00

@@ -38,7 +38,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "loading-file-of-specific-format.txt" >}}  
 ```text
-Author: gena
+Author: Mateo Silva
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/loading-files/load-a-file-of-a-specific-format/loading_file_of_specific_format/loading-file-of-specific-format.txt)
 {{< /tab >}}

@@ -58,15 +58,15 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "read-xmp-properties.txt" >}}  
 ```text
-Adobe Photoshop CC 2017 (Windows)
-2018-09-05 07:28:22+03:00
-2018-09-05 07:37:28+03:00
+Harbor Lane Press Kit 1.0
+2026-11-24 16:00:00+02:00
+2026-12-16 11:00:00+02:00
 image/png
-None
-None
+Port Ellery, North Pier
+HLP-POSTER-2026-12
 3
-None
-None
+Port Ellery
+2026-11-24 00:00:00
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata/read_xmp_properties/read-xmp-properties.txt)
 {{< /tab >}}
@@ -120,7 +120,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.gif" >}}  
 ```text
-Binary file (GIF, 150 KB)
+Binary file (GIF, 14 KB)
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata/update_xmp_properties/output.gif)
 {{< /tab >}}
@@ -165,7 +165,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.jpg" >}}  
 ```text
-Binary file (JPG, 885 KB)
+Binary file (JPG, 63 KB)
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata/add_custom_xmp_package/output.jpg)
 {{< /tab >}}
@@ -200,7 +200,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.jpg" >}}  
 ```text
-Binary file (JPG, 174 KB)
+Binary file (JPG, 107 KB)
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata/remove_xmp_metadata/output.jpg)
 {{< /tab >}}

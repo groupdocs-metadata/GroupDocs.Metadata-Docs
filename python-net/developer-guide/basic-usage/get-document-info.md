@@ -31,7 +31,7 @@ def get_document_info():
         # Read basic information detected from the file's internal structure
         info = metadata.get_document_info()
         # Format, extension and MIME type come from the file_type descriptor
-        print(f"File format: {info.file_type.file_format}")
+        print(f"File format: {info.file_type.file_format.name}")
         print(f"File extension: {info.file_type.extension}")
         print(f"MIME Type: {info.file_type.mime_type}")
         # Page/size/encryption details are exposed directly on the info object
@@ -51,11 +51,11 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "get-document-info.txt" >}}  
 ```text
-File format: 2
+File format: SPREADSHEET
 File extension: .xlsx
 MIME Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
 Number of pages: 2
-Document size: 1677676 bytes
+Document size: 17561 bytes
 Is document encrypted: False
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/basic-usage/get-document-info/get_document_info/get-document-info.txt)

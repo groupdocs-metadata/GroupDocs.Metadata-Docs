@@ -1,1 +1,1 @@
-Loaded 3 (14296 bytes)
+Loaded WORD_PROCESSING (10311 bytes)

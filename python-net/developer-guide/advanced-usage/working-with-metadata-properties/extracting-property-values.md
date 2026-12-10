@@ -42,14 +42,14 @@ if __name__ == "__main__":
 ```text
 MimeType (string): application/vnd.openxmlformats-officedocument.wordprocessingml.document
 Extension (string): .docx
-Author (string): Emily Carter
-Category (string): 
-Comments (string): 
-Company (string): Profitgroup
-ContentStatus (string): 
-CreateTime (datetime): 2016-03-22 17:08:00+00:00
-Keywords (string): 
-LastPrinted (datetime): 0001-01-01 00:00:00
+Author (string): Lena Park
+Category (string): Contracts
+Comments (string): Sent to Northwind for signature on 9 December 2026
+Company (string): Harbor Lane Provisions
+ContentStatus (string): Final draft
+CreateTime (datetime): 2026-11-25 10:00:00+00:00
+Keywords (string): supply agreement; coffee; 2027; Northwind
+LastSavedBy (string): Amara Osei
 [TRUNCATED]
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/working-with-metadata-properties/extracting-property-values/extract_using_type/extract-using-type.txt)

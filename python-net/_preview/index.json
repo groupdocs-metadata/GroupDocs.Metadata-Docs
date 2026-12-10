@@ -1,0 +1,269 @@
+{
+  "version": 1,
+  "urlPrefix": "/metadata/python-net/_preview",
+  "settings": {
+    "maxPages": 10,
+    "scale": 1.5,
+    "maxWidth": 1600,
+    "jpg": "over 250 KB, quality 85",
+    "evaluation": false,
+    "viewer": "26.9.0.0",
+    "layout": 3
+  },
+  "html": false,
+  "zips": true,
+  "files": {
+    "_output_files/developer-guide/advanced-usage/adding-metadata/adding_metadata/output.docx": {
+      "id": "8231534abc2b64a2.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/advanced-usage/removing-metadata/removing_metadata/output.docx": {
+      "id": "ead3c4af7a199cf4.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/advanced-usage/saving-files/save-a-modified-file-to-the-original-source/save_file_to_original_source/input.ppt": {
+      "id": "3b0354e2c9a7d199.ppt",
+      "pages": 5,
+      "total": 5,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_output_files/developer-guide/advanced-usage/working-with-metadata-properties/exporting-metadata-properties/exporting_metadata_properties/export.xlsx": {
+      "id": "ecf22411b09f92c1.xlsx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 816,
+      "height": 1056
+    },
+    "_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/set_custom_exif_tag/output.tiff": {
+      "id": "b179076e57a5e041.tiff",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.jpg",
+      "width": 640,
+      "height": 427
+    },
+    "_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/set_custom_iptc_dataset/output.psd": {
+      "id": "ba0c4c269a1336f4.psd",
+      "skip": "error"
+    },
+    "_output_files/developer-guide/basic-usage/remove-metadata-properties/remove_metadata_properties/output.docx": {
+      "id": "a2ab8e76cbdbb5ce.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/basic-usage/set-metadata-properties/set_metadata_properties/output.vsdx": {
+      "id": "26871220fbf0e517.vsdx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 794,
+      "height": 1123
+    },
+    "_output_files/getting-started/quick-start-guide/remove_metadata/clean.docx": {
+      "id": "4adc18629b8331fd.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/agents-and-llm-integration/inbox/incoming.docx": {
+      "id": "07d25e1e815af77c.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/advanced-usage/adding-metadata/input.docx": {
+      "id": "1f22a802654e51d0.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/advanced-usage/extracting-metadata/input.docx": {
+      "id": "1f22a802654e51d0.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/advanced-usage/getting-known-property-descriptors/input.doc": {
+      "id": "10f66f90a34a776b.doc",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/advanced-usage/loading-files/load-a-file-of-a-specific-format/input.xlsx": {
+      "id": "5df313522910b36d.xlsx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 816,
+      "height": 1056
+    },
+    "_sample_files/developer-guide/advanced-usage/loading-files/load-a-password-protected-document/protected.docx": {
+      "id": "3f19489ee47b6866.docx",
+      "skip": "password"
+    },
+    "_sample_files/developer-guide/advanced-usage/loading-files/load-from-a-local-disk/input.docx": {
+      "id": "1f22a802654e51d0.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/advanced-usage/loading-files/load-from-a-stream/input.docx": {
+      "id": "1f22a802654e51d0.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/advanced-usage/removing-metadata/input.docx": {
+      "id": "1f22a802654e51d0.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/advanced-usage/saving-files/save-a-modified-file-to-the-original-source/input.ppt": {
+      "id": "86f0206463b039b6.ppt",
+      "pages": 5,
+      "total": 5,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_sample_files/developer-guide/advanced-usage/working-with-metadata-properties/extracting-property-values/input.docx": {
+      "id": "1f22a802654e51d0.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/exif.tiff": {
+      "id": "a8509b1759851245.tiff",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.jpg",
+      "width": 640,
+      "height": 427
+    },
+    "_sample_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/iptc.psd": {
+      "id": "569c6dae1446509b.psd",
+      "skip": "error"
+    },
+    "_sample_files/developer-guide/basic-usage/find-metadata-properties/input.pptx": {
+      "id": "d8674cfb91af2ac9.pptx",
+      "pages": 5,
+      "total": 5,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_sample_files/developer-guide/basic-usage/get-document-info/input.xlsx": {
+      "id": "5df313522910b36d.xlsx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 816,
+      "height": 1056
+    },
+    "_sample_files/developer-guide/basic-usage/remove-metadata-properties/input.docx": {
+      "id": "1f22a802654e51d0.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/basic-usage/set-metadata-properties/input.vsdx": {
+      "id": "0a54d930e1d174d5.vsdx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 794,
+      "height": 1123
+    },
+    "_sample_files/getting-started/command-line-interface/budget-2027.docx": {
+      "id": "3f19489ee47b6866.docx",
+      "skip": "password"
+    },
+    "_sample_files/getting-started/command-line-interface/supplier-agreement.docx": {
+      "id": "1f22a802654e51d0.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/getting-started/hello-world/input.docx": {
+      "id": "1f22a802654e51d0.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/getting-started/quick-start-guide/input.docx": {
+      "id": "1f22a802654e51d0.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/getting-started/troubleshooting/protected.docx": {
+      "id": "3f19489ee47b6866.docx",
+      "skip": "password"
+    },
+    "_sample_files/getting-started/troubleshooting/readonly.docx": {
+      "id": "1f22a802654e51d0.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/input.docx": {
+      "id": "1f22a802654e51d0.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/product-overview/input.docx": {
+      "id": "1f22a802654e51d0.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    }
+  }
+}

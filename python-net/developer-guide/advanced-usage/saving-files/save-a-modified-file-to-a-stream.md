@@ -39,7 +39,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "save-file-to-specified-stream.txt" >}}  
 ```text
-Saved 51759 bytes to the stream
+Saved 19968 bytes to the stream
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/saving-files/save-a-modified-file-to-a-stream/save_file_to_specified_stream/save-file-to-specified-stream.txt)
 {{< /tab >}}

@@ -55,14 +55,14 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "read-basic-iptc-properties.txt" >}}  
 ```text
-2019-09-21 00:00:00
-None
-8
-test
-None
-None
-None
-2019-09-18 00:00:00
+2026-12-16 00:00:00
+Port Ellery Times picture desk
+11
+North Pier opens
+Noor Haddad
+Produce crates ready for the first trucks at North Pier on opening day
+Port Ellery
+2026-12-01 00:00:00
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/read_basic_iptc_properties/read-basic-iptc-properties.txt)
 {{< /tab >}}
@@ -103,15 +103,15 @@ if __name__ == "__main__":
 {{< tab "read-iptc-datasets.txt" >}}  
 ```text
 1
+0
+ModelVersion
+4
+1
 90
 CodedCharacterSet
-GroupDocs.Metadata.Common.PropertyValue[]
-2
-0
-RecordVersion
-32
-2
-55
+b'\x1b%G'
+1
+5
 [TRUNCATED]
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/read_iptc_datasets/read-iptc-datasets.txt)
@@ -168,7 +168,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.jpg" >}}  
 ```text
-Binary file (JPG, 885 KB)
+Binary file (JPG, 62 KB)
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/update_iptc_properties/output.jpg)
 {{< /tab >}}
@@ -217,7 +217,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.psd" >}}  
 ```text
-Binary file (PSD, 19.5 MB)
+Binary file (PSD, 262 KB)
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/set_custom_iptc_dataset/output.psd)
 {{< /tab >}}
@@ -252,7 +252,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.jpg" >}}  
 ```text
-Binary file (JPG, 948 KB)
+Binary file (JPG, 82 KB)
 ```
 [Download full output](/metadata/python-net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/remove_iptc_metadata/output.jpg)
 {{< /tab >}}

@@ -1,15 +1,16 @@
 Property name: FileFormat, Property value: 3
 Property name: MimeType, Property value: application/vnd.openxmlformats-officedocument.wordprocessingml.document
 Property name: WordProcessingFileFormat, Property value: 3
-Property name: Category, Property value: 
-Property name: Comments, Property value: 
-Property name: ContentStatus, Property value: 
-Property name: Keywords, Property value: 
-Property name: RevisionNumber, Property value: 9
-Property name: Subject, Property value: 
-Property name: Title, Property value: 
-Property name: dc:title, Property value: 
-Property name: dc:subject, Property value: 
-Property name: dc:description, Property value: 
-Property name: InspectionComments, Property value: GroupDocs.Metadata.Formats.Document.WordProcessingComment[]
-Property name: CommentText, Property value: First comment
+Property name: Category, Property value: Contracts
+Property name: Comments, Property value: Sent to Northwind for signature on 9 December 2026
+Property name: ContentStatus, Property value: Final draft
+Property name: Keywords, Property value: supply agreement; coffee; 2027; Northwind
+Property name: RevisionNumber, Property value: 7
+Property name: Subject, Property value: Supply of roasted and green coffee to North Pier, 2027
+Property name: Title, Property value: Supply agreement 2027
+Property name: TitlesOfParts, Property value: 
+Property name: dc:title, Property value: Supply agreement 2027
+Property name: dc:subject, Property value: Supply of roasted and green coffee to North Pier, 2027
+Property name: dc:description, Property value: Sent to Northwind for signature on 9 December 2026
+Property name: InspectionComments, Property value: GroupDocs.Metadata.Formats.Document.WordProcessingComment
+Property name: CommentText, Property value: Prices agreed with Alex Chen on 4 December.

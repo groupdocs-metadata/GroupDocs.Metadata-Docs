@@ -1,16 +1,108 @@
 1
+0
+ModelVersion
+4
+1
 90
 CodedCharacterSet
-GroupDocs.Metadata.Common.PropertyValue[]
+b'\x1b%G'
+1
+5
+Destination
+Port Ellery Times picture desk
+1
+20
+FileFormat
+0
+1
+22
+FileFormatVersion
+2
+1
+30
+ServiceIdentifier
+HLP-PRESS
+1
+40
+EnvelopeNumber
+b'00000042'
+1
+50
+ProductID
+NP-OPEN-2026
+1
+70
+DateSent
+2026-12-16 00:00:00
+1
+80
+TimeSent
+b'090000+0000'
 2
 0
 RecordVersion
-32
+4
+2
+5
+ObjectName
+b'North Pier poster'
+2
+25
+Keywords
+GroupDocs.Metadata.Common.PropertyValue[]
+2
+30
+ReleaseDate
+2026-12-16 00:00:00
+2
+35
+ReleaseTime
+b'090000+0000'
 2
 55
 DateCreated
-2013-03-27 00:00:00
+2026-11-24 00:00:00
 2
 60
 TimeCreated
-b'183550+0000'
+b'140000+0000'
+2
+80
+Byline
+Noor Haddad
+2
+85
+BylineTitle
+Communications lead
+2
+90
+City
+Port Ellery
+2
+92
+SubLocation
+North Pier
+2
+105
+Headline
+North Pier is open
+2
+110
+Credit
+Harbor Lane Provisions
+2
+115
+Source
+Harbor Lane Provisions press kit
+2
+116
+CopyrightNotice
+(C) 2026 Harbor Lane Provisions
+2
+120
+CaptionAbstract
+The poster for the opening of the North Pier distribution centre
+2
+122
+WriterEditor
+Noor Haddad
