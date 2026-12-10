@@ -38,7 +38,7 @@ This technical guide examines 3 architectural approaches to sanitizing inbound f
 You will see how to baseline inbound metadata with `get_document_info()` and `find_properties()`, how to wipe packages with `sanitize()` before embedding, and how to re-open the saved file to count remaining properties. The same three methods run across DOCX, PDF, and JPEG so one gate covers mixed upload folders.
 
 **Prerequisites:**
-- Python 3.13 and `groupdocs-metadata-net` 26.9.0
+- Python 3.13 and `groupdocs-metadata-net` 26.12.0
 - A license path for unrestricted `save()` (evaluation mode can block writes)
 
 ## Architecture Comparison Matrix

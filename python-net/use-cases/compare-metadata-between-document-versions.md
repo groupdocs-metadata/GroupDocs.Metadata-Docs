@@ -30,13 +30,13 @@ Metadata version comparison is a GroupDocs.Metadata capability for Python via .N
 One question: given two versions of the same file, what changed about it, and can you prove it? For audit-trail, retention, and tampering work — not body-text comparison, which is a different problem.
 
 **Prerequisites:**
-- Python 3 with `pip`; the demo pins `groupdocs-metadata-net==26.9.0` in `requirements.txt`
+- Python 3 with `pip`; the demo pins `groupdocs-metadata-net==26.12.0` in `requirements.txt`
 - A GroupDocs license file (optional — without one the demo runs in evaluation mode and says so)
 
 ### Installation
 
 ```bash
-pip install groupdocs-metadata-net==26.9.0
+pip install groupdocs-metadata-net==26.12.0
 ```
 
 Point `LICENSE_PATH` in `main.py` at your `.lic` file, then run `python main.py`. It diffs the two bundled DOCX revisions, writes `output/diff.json` and `output/diff.csv`, and prints `ALL PASS` when all six stages hold.
