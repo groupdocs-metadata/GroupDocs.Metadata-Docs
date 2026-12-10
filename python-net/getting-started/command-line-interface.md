@@ -164,7 +164,7 @@ An unknown tag makes the command exit with code `2` and list the tags its catego
 
 | Option | Description |
 | :- | :- |
-| `--license PATH` | Apply a license file before running the command. |
+| `--license SOURCE` | Apply a license file or URL before running the command. |
 | `--version` | Print the CLI version and exit. |
 | `--help` | Show usage help and exit. |
 

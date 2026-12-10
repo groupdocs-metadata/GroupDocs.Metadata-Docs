@@ -19,7 +19,7 @@ To study the API quickly, GroupDocs.Metadata offers a Free Trial and a 30-day Te
 
 ## Purchased License
 
-After buying, apply the license file or include it as an embedded resource. The license needs to be set:
+After buying, apply the license file. The license needs to be set:
 
 - Only once per application
 - Before using any other GroupDocs.Metadata classes
@@ -43,7 +43,49 @@ The evaluation download is identical to the purchased one — it simply becomes 
 
 The license file contains details such as the product name, the number of developers it is licensed to, and the subscription expiry date. It carries a digital signature, so don't modify the file — even an inadvertent extra line break will invalidate it. Set a license before using the API to avoid the evaluation limitations.
 
-The license can be loaded from a file or from a stream.
+The license can be applied through an environment variable, from a file or from a stream.
+
+### Applying license from an environment variable
+
+Set the `GROUPDOCS_LIC_PATH` environment variable to the absolute path of the license file, and GroupDocs.Metadata applies it without any license code.
+
+{{< tabs "set-license-env-var">}}
+{{< tab "Windows (Command Prompt)" >}}
+```bat
+set GROUPDOCS_LIC_PATH=C:\path\to\your\license\file.lic
+```
+{{< /tab >}}
+{{< tab "Windows (Powershell)" >}}
+```ps
+$env:GROUPDOCS_LIC_PATH="C:\path\to\your\license\file.lic"
+```
+{{< /tab >}}
+{{< tab "Linux" >}}
+```bash
+export GROUPDOCS_LIC_PATH="/path/to/your/license/file.lic"
+```
+{{< /tab >}}
+{{< tab "macOS" >}}
+```bash
+export GROUPDOCS_LIC_PATH="/path/to/your/license/file.lic"
+```
+{{< /tab >}}
+{{< /tabs >}}
+
+The license is applied at the first Metadata call, not when the package is imported, so a variable set after the import still counts. `GROUPDOCS_LIC_PATH` can also hold the URL of a license file. A license file is never picked up by its location alone: a `GroupDocs.Metadata.lic` in the folder the application runs from is not applied unless the variable or `set_license` names it.
+
+A license that cannot be applied (a missing file, an expired subscription, a license for another product) raises `LicenseError` from the first Metadata call on, instead of letting the process run in evaluation mode unnoticed. The message names the variable, the source and the reason. Applying a license with `License().set_license(...)` ends the refusal. Set `GROUPDOCS_LIC_STRICT=0` to get one `LicenseWarning` and evaluation mode instead. When `GROUPDOCS_LIC_PATH` is not set, `ASPOSE_LIC_PATH` is read instead.
+
+```python
+from groupdocs.metadata import LicenseError, Metadata
+
+try:
+    with Metadata("input.docx") as metadata:
+        print(metadata.get_document_info().page_count)
+except LicenseError as error:
+    # GROUPDOCS_LIC_PATH=... could not be applied: <the reason>
+    print(error)
+```
 
 ### Applying license from a file
 
