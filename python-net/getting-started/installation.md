@@ -2,9 +2,9 @@
 id: installation
 url: metadata/python-net/installation
 title: Installation
-weight: 4
+weight: 1
 description: "Install GroupDocs.Metadata for Python via .NET from PyPI, pin it in requirements.txt, or install a pre-downloaded wheel for offline environments — then verify the installation."
-keywords: install, installation, pip, pypi, requirements.txt, offline install, wheel, whl, groupdocs-metadata-net, python
+keywords: install, installation, pip, pypi, requirements.txt, offline install, wheel, whl, groupdocs-metadata-net, groupdocs-shared-net, python
 productName: GroupDocs.Metadata for Python via .NET
 hideChildren: False
 toc: True
@@ -18,7 +18,7 @@ Before you install, review the [System Requirements]({{< ref "/metadata/python-n
 
 ## Install Package from PyPI
 
-All packages are hosted at [PyPI](https://pypi.org/project/groupdocs-metadata-net/). Install the latest version with `pip`:
+All packages are hosted at [PyPI](https://pypi.org/project/groupdocs-metadata-net/). `pip` also installs `groupdocs-shared-net`, a small package that holds the `groupdocs.pydrawing` and `groupdocs.pycore` modules every GroupDocs product shares. Install the latest version with `pip`:
 
 {{< tabs "install-from-pypi">}}
 {{< tab "Windows" >}}
@@ -53,7 +53,7 @@ Using a [virtual environment](https://docs.python.org/3/library/venv.html) is re
 For reproducible builds, pin the version in your project's `requirements.txt`:
 
 ```text
-groupdocs-metadata-net==26.9.0
+groupdocs-metadata-net==26.12.0
 ```
 
 Then install every dependency at once:
@@ -62,11 +62,11 @@ Then install every dependency at once:
 python3 -m pip install -r requirements.txt
 ```
 
-## Install from a Pre-Downloaded Wheel
+## Install from Pre-Downloaded Wheels
 
-In environments without access to PyPI (for example, an air-gapped CI runner or a locked-down server), download the wheel for your platform and install it from a local file.
+In environments without access to PyPI (for example, an air-gapped CI runner or a locked-down server), download the wheels and install them from a local folder.
 
-Download the wheel that matches your operating system and CPU architecture from the [GroupDocs.Metadata releases](https://releases.groupdocs.com/metadata/python-net/) page:
+Download the wheel that matches your operating system and CPU architecture from the [GroupDocs.Metadata releases](https://releases.groupdocs.com/metadata/python-net/) page or the [PyPI release page](https://pypi.org/project/groupdocs-metadata-net/#files), and `groupdocs_shared_net-26.11.0-py3-none-any.whl` from [PyPI](https://pypi.org/project/groupdocs-shared-net/#files) (or with `pip download groupdocs-shared-net==26.11.0` on a machine that can reach it):
 
 | Platform | Wheel file name ends with | Oldest system |
 | --- | --- | --- |
@@ -77,32 +77,27 @@ Download the wheel that matches your operating system and CPU architecture from 
 
 Since 26.9 the file names state the oldest system each wheel runs on, so pip 20.3 or newer refuses an older one up front instead of installing a runtime that cannot start. Wheels up to 26.7 were tagged `manylinux1_x86_64`, `macosx_10_14_x86_64` and `macosx_11_0_arm64`.
 
-Install the downloaded file with `pip` (replace the file name with the wheel you downloaded):
+Put both wheels into one folder, for example `wheels`, and install from it without contacting PyPI:
 
 {{< tabs "install-from-wheel">}}
 {{< tab "Windows (64-bit)" >}}
 ```ps
-py -m pip install .\groupdocs_metadata_net-26.9.0-py3-none-win_amd64.whl
+py -m pip install --no-index --find-links ./wheels groupdocs-metadata-net
 ```
 {{< /tab >}}
 {{< tab "Linux (glibc)" >}}
 ```bash
-python3 -m pip install ./groupdocs_metadata_net-26.9.0-py3-none-manylinux_2_27_x86_64.whl
+python3 -m pip install --no-index --find-links ./wheels groupdocs-metadata-net
 ```
 {{< /tab >}}
-{{< tab "macOS (Apple Silicon)" >}}
+{{< tab "macOS" >}}
 ```bash
-python3 -m pip install ./groupdocs_metadata_net-26.9.0-py3-none-macosx_12_0_arm64.whl
-```
-{{< /tab >}}
-{{< tab "macOS (Intel)" >}}
-```bash
-python3 -m pip install ./groupdocs_metadata_net-26.9.0-py3-none-macosx_12_0_x86_64.whl
+python3 -m pip install --no-index --find-links ./wheels groupdocs-metadata-net
 ```
 {{< /tab >}}
 {{< /tabs >}}
 
-Name the wheel file explicitly: PowerShell does not expand a `*` wildcard for a native command, so `pip install groupdocs_metadata_net-*.whl` fails there.
+The Windows wheel of 26.12.0, for example, is `groupdocs_metadata_net-26.12.0-py3-none-win_amd64.whl`. Installing the product wheel alone, without `groupdocs_shared_net`, makes pip look for the shared package on PyPI.
 
 ## Verify the Installation
 

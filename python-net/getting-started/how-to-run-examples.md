@@ -3,7 +3,7 @@ id: how-to-run-examples
 url: metadata/python-net/how-to-run-examples
 title: How to Run Examples
 linkTitle: How to Run Examples
-weight: 6
+weight: 7
 description: "Clone the GitHub examples repository, install dependencies into a virtual environment, optionally apply a license, and run every documented example end to end — locally, inside Docker, or on GitHub Actions."
 keywords: run examples, examples repository, github, docker, dockerfile, CI, GitHub Actions, venv, virtual environment, run_all_examples, GROUPDOCS_LIC_PATH, GroupDocs.Metadata, python
 productName: GroupDocs.Metadata for Python via .NET
@@ -19,7 +19,7 @@ Before running the examples, make sure you have:
 
 1. **A supported platform and Python version** — see [System Requirements]({{< ref "/metadata/python-net/getting-started/system-requirements.md" >}}). Windows, Linux, and macOS (Intel and Apple Silicon) are all supported.
 2. **Git** — or download the repository as a ZIP from GitHub.
-3. **A license file** (optional but recommended) — without one, the library runs in evaluation mode (only the first few properties of each package are read and `save()` raises an "Evaluation only" exception). See [Licensing]({{< ref "/metadata/python-net/getting-started/evaluation-limitations-and-licensing.md" >}}) for how to obtain a free temporary license.
+3. **A license file** (optional but recommended) — without one, the library runs in evaluation mode (only the first few properties of each package are read and `save()` raises an "Evaluation only" exception). See [Licensing]({{< ref "/metadata/python-net/getting-started/licensing-and-subscription.md" >}}) for how to obtain a free temporary license.
 
 ## Get the Code
 
@@ -158,7 +158,7 @@ The repository mirrors this documentation tree. Every documentation page maps to
    {{< /tabs >}}
 
    {{< alert style="info" >}}
-   Learn more about licensing, evaluation limits, and how to obtain a free 30-day temporary license in the [Licensing]({{< ref "/metadata/python-net/getting-started/evaluation-limitations-and-licensing.md" >}}) documentation topic.
+   Learn more about licensing, evaluation limits, and how to obtain a free 30-day temporary license in the [Licensing]({{< ref "/metadata/python-net/getting-started/licensing-and-subscription.md" >}}) documentation topic.
    {{< /alert >}}
 
 ## Run the Examples
@@ -217,7 +217,7 @@ Every push triggers `.github/workflows/run-examples.yml`, which runs the entire 
 ## Troubleshooting
 
 - **`DllNotFoundException` naming `libSkiaSharp` or `libaspose.slides.drawing.capi…`** on Linux — install fontconfig (`libfontconfig1`); presentations and XLSX export need it. `libgdiplus` is not needed since 26.9 — see [Do I need libgdiplus?]({{< ref "/metadata/python-net/getting-started/troubleshooting/how-to-install-libgdiplus.md" >}}).
-- **"Evaluation only" exception on `save()`, or only a few properties are read** — you are running unlicensed. Set `GROUPDOCS_LIC_PATH` to a valid license file and re-run. See [Licensing]({{< ref "/metadata/python-net/getting-started/evaluation-limitations-and-licensing.md" >}}).
+- **"Evaluation only" exception on `save()`, or only a few properties are read** — you are running unlicensed. Set `GROUPDOCS_LIC_PATH` to a valid license file and re-run. See [Licensing]({{< ref "/metadata/python-net/getting-started/licensing-and-subscription.md" >}}).
 - **Anything else** — post on the [free support forum](https://forum.groupdocs.com/c/metadata) or visit the [Technical Support]({{< ref "metadata/python-net/technical-support" >}}) page.
 
 ## Contribute

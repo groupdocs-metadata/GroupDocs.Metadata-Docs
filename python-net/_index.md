@@ -4,94 +4,104 @@ url: metadata/python-net
 title: GroupDocs.Metadata for Python via .NET
 linkTitle: GroupDocs.Metadata for Python
 weight: 1
-description: "Develop Applications to Create, View, Access, Update, Delete, Search, Compare, Replace & Export Metadata of Popular Documents & Image Formats."
-keywords: metadata, create, view, access, update, delete, search, compare, replace, export, extract, PDF, PNG, JPEG
+description: "Native Python library that reads, edits, and removes the metadata of documents, images, audio, video, and other files: document properties, EXIF, IPTC, XMP, ID3 tags, and more, entirely on-premise."
+keywords: GroupDocs.Metadata, Python via .NET, metadata, read metadata, edit metadata, remove metadata, sanitize, EXIF, IPTC, XMP, ID3, document properties, PDF, DOCX, XLSX, PPTX, JPEG, MP3, on-premise, Windows, Linux, macOS
 productName: GroupDocs.Metadata for Python via .NET
 hideChildren: True
-fullWidth: True
+toc: True
+structuredData:
+    showOrganization: True
 ---
+
 <img src="/logo/128x128/groupdocs-metadata-python.png" alt="groupdocs-metadata-python-net-home" align="left" style="width:110px; margin: 0 30px 30px 0"/>
 
-<img src="https://img.shields.io/pypi/v/groupdocs-metadata-net?label=GroupDocs.Metadata%20for%20Python%20PyPI
-" alt="PyPI package">
+<img src="https://img.shields.io/pypi/v/groupdocs-metadata-net?label=GroupDocs.Metadata%20PyPI" alt="PyPI package">
 <img src="https://img.shields.io/pypi/dm/groupdocs-metadata-net?label=pypi%20downloads" alt="PyPI downloads">
 
-{{< button style="primary" link="https://releases.groupdocs.com/metadata/python-net/release-notes/" >}} <svg class="gdoc-icon gdoc-product-doc__btn-icon"><use xlink:href="/img/groupdocs-stack.svg#document"></use></svg> Release notes {{< /button >}} 
-{{< button style="primary" link="https://pypi.org/project/groupdocs-metadata-net" >}} {{< icon "gdoc_download" >}} Package repository {{< /button >}}
+{{< button style="primary" link="https://releases.groupdocs.com/metadata/python-net/release-notes/" >}} <svg class="gdoc-icon gdoc-product-doc__btn-icon"><use xlink:href="/img/groupdocs-stack.svg#document"></use></svg> Release notes {{< /button >}}
+{{< button style="primary" link="https://pypi.org/project/groupdocs-metadata-net/" >}} {{< icon "gdoc_download" >}} Download from PyPI {{< /button >}}
+{{< button style="primary" link="https://products.groupdocs.app/metadata/total" >}} <svg class="gdoc-icon gdoc-product-doc__btn-icon"><use xlink:href="/img/groupdocs-stack.svg#app"></use></svg> Online app {{< /button >}}
 
-GroupDocs.Metadata for Python via .NET is a metadata management API for documents that lets you create, preview, analyze, update, and remove meta information across all popular file formats. It takes a file as input, gives you access to its property information, and lets you perform metadata operations in a unified way regardless of the file format.
+[GroupDocs.Metadata for Python via .NET](https://products.groupdocs.com/metadata/python-net/) is a metadata management API that reads, edits, and removes the metadata of documents, images, audio, video, and other files: document properties, EXIF, IPTC, and XMP, ID3 tags, and the hidden details a file keeps about the people who made it. It works the same way whatever the format, without Microsoft Office, Adobe Acrobat, or any other third-party application.
 
-GroupDocs.Metadata supports over [115+ popular file formats](/metadata/python-net/supported-document-formats). Load text documents, spreadsheets, presentations, PDF files, email messages, and images.
+<div style="clear:left"></div>
 
 ## Quick example
 
-Install the package with `pip install groupdocs-metadata-net`, then read every metadata property from a document in a few lines:
-
+{{< tabs "quick-example">}}
+{{< tab "Python" >}}
 ```python
 from groupdocs.metadata import Metadata
+from groupdocs.metadata.tagging import Tags
 
-# Open a file and read all of its detected metadata properties
+# Find every property that names a person, wherever the format keeps it
 with Metadata("input.docx") as metadata:
-    for prop in metadata.find_properties(lambda p: True):
-        print(f"{prop.name} = {prop.value}")
+    people = metadata.find_properties(lambda p: any(tag.category == Tags.person for tag in p.tags))
+    for prop in people:
+        print(f"{prop.name}: {prop.value}")
 ```
+{{< /tab >}}
+{{< tab "input.docx" >}}
+{{< tab-text >}}
+`input.docx` is the sample file used in this example. Click [here](/metadata/python-net/_sample_files/input.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "quick.txt" >}}  
+```text
+Author: Lena Park
+LastSavedBy: Amara Osei
+Manager: Grace Holloway
+dc:creator: Lena Park
+CommentAuthor: Amara Osei
+CommentAuthorInitials: AO
+```
+[Download full output](/metadata/python-net/_output_files/_index/quick-example/quick.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
-See the [Quick Start Guide]({{< ref "metadata/python-net/getting-started/quick-start-guide.md" >}}) for editing, removing, and exporting metadata.
+The same search finds the author of a PDF, the artist of a photo and the composer of an MP3: see [Find metadata properties]({{< ref "metadata/python-net/developer-guide/basic-usage/find-metadata-properties.md" >}}).
 
-------
+## Features
 
-{{< columns >}}
-<p><b>About GroupDocs.Metadata</b></p>
-<hr><p>OVERVIEW</p></hr>
-<ul>
-    <li><a href='{{< ref "/metadata/python-net/product-overview.md" >}}'>Product overview</a></li>
-    <li><a href='{{< ref "/metadata/python-net/getting-started/features-overview.md" >}}'>Main features</a></li>
-    <li><a href='{{< ref "/metadata/python-net/getting-started/supported-document-formats.md" >}}'>Supported file formats</a></li>
-</ul>
+- **Read** — every property a file carries, or one metadata standard at a time: document properties, EXIF, IPTC, XMP, Image Resource Blocks, ID3v1, ID3v2, APEv2, Lyrics3, and the packages of each format.
+- **Search** — find properties by name, value, or tag (person, time, content, legal...) with a Python predicate, across all formats at once.
+- **Edit** — set, add, and update properties, or whole EXIF, IPTC, and XMP packages.
+- **Remove** — remove the properties a predicate finds, or every property a file carries with one `sanitize()` call.
+- **Inspect** — read a file's format, MIME type, page count, size, and encryption, and a document's comments, revisions, fields, attachments, and digital signatures.
+- **Export** — save a file's metadata to XLSX, CSV, JSON, or XML.
+- **Command line** — show, export, and remove metadata with the `groupdocs-metadata` command, without writing a script.
 
-<p>GET STARTED</p>
-<ul>
-    <li><a href='{{< ref "/metadata/python-net/getting-started/system-requirements.md" >}}'>System requirements</a></li>
-    <li><a href='{{< ref "/metadata/python-net/getting-started/installation.md" >}}'>Installation</a></li>
-    <li><a href='{{< ref "/metadata/python-net/getting-started/evaluation-limitations-and-licensing.md" >}}'>Licensing</a></li>
-</ul>   
+## Supported File Formats
 
-<--->
+GroupDocs.Metadata supports 110+ file formats across documents, spreadsheets, presentations, diagrams, images, audio, video, e-mail, e-books, fonts, CAD drawings, archives, and more. For the complete list see [Supported Document Formats]({{< ref "metadata/python-net/getting-started/supported-document-formats.md" >}}).
 
-<p><b>Developer Guide</b></p>
-<hr><p>BASICS USAGE</p></hr>
-<ul>
-    <li><a href='{{< ref "metadata/python-net/developer-guide/basic-usage/get-document-info.md" >}}'>Extract basic format information</a></li>
-    <li><a href='{{< ref "metadata/python-net/developer-guide/basic-usage/find-metadata-properties.md" >}}'>Search for specific metadata properties</a></li>
-    <li><a href='{{< ref "metadata/python-net/developer-guide/basic-usage/set-metadata-properties.md" >}}'>Set specific metadata properties</a></li>
-    <li><a href='{{< ref "metadata/python-net/developer-guide/basic-usage/remove-metadata-properties.md" >}}'>Remove specific metadata properties</a></li>
-    <li><a href='{{< ref "metadata/python-net/developer-guide/basic-usage/clean-metadata.md" >}}'>Remove all detected metadata packages/properties</a></li>
-</ul>
+- **Microsoft Word** (DOC, DOCX, DOCM, DOT, DOTX, DOTM, ODT)
+- **Microsoft Excel** (XLS, XLSX, XLSB, XLSM, XLT, XLTX, XLTM, ODS)
+- **Microsoft PowerPoint** (PPT, PPTX, PPTM, PPS, PPSX, PPSM, POT, POTX, POTM)
+- **Microsoft Visio** (VSD, VSDX, VSS, VSX, VTX, VDX)
+- **Microsoft Project and OneNote** (MPP, MPT, ONE)
+- **PDF** (PDF)
+- **Images** (JPEG, PNG, GIF, BMP, TIFF, PSD, JPEG 2000, WebP, HEIC, HEIF, AVIF, DICOM, DjVu, EMF, WMF, SVG, CR2, DNG)
+- **Audio** (MP3, WAV, OGG)
+- **Video** (AVI, MOV, QT, MKV, MKA, MK3D, WEBM, FLV, ASF)
+- **E-mail and contacts** (EML, MSG, VCF, VCR)
+- **E-books** (EPUB, FB2, MOBI)
+- **Fonts** (TTF, TTC, OTF, OTC)
+- **CAD, GIS, and 3D** (DWG, DXF, GeoJSON, GML, GPX, KML, OSM, SHP, TopoJSON, 3DS, DAE, FBX, glTF, STL)
+- **Archives and torrents** (ZIP, ZIPX, 7Z, RAR, TAR, GZ, BZ2, XZ, ZST, JAR, AAR, CB7, CBR, CBT, CBZ, TORRENT)
 
-<p>API REFERENCE</p>
-<ul>
-    <li><a href="https://reference.groupdocs.com/metadata/python-net/">GroupDocs.Metadata for Python via .NET API Reference</a></li>
-</ul>
+## Getting Started
 
-<--->
+- [System Requirements]({{< ref "metadata/python-net/getting-started/system-requirements.md" >}}) — supported platforms and Python versions.
+- [Installation]({{< ref "metadata/python-net/getting-started/installation.md" >}}) — install the package from PyPI with `pip`.
+- [Hello, World!]({{< ref "metadata/python-net/getting-started/hello-world.md" >}}) — read the properties of a Word document in a few lines of code.
+- [Quick Start Guide]({{< ref "metadata/python-net/getting-started/quick-start-guide.md" >}}) — read, remove, and inspect metadata in under five minutes.
+- [Command Line Interface]({{< ref "metadata/python-net/getting-started/command-line-interface.md" >}}) — show, export, and remove metadata from the terminal.
 
-<p><b>Useful Resources</b></p>
-<hr><p>DEMOS AND EXAMPLES</p></hr>
-<ul>
-   <li><a href="https://products.groupdocs.app/metadata/total">Work with metadata online</a></li>
-    <li><a href="https://github.com/groupdocs-metadata/GroupDocs.Metadata-for-Python-via-.NET">Download examples and demos from GitHub</a></li>
-	<li><a href='{{< ref "/metadata/python-net/getting-started/how-to-run-examples.md" >}}'>How to run examples</a></li>
-</ul>
+## Developer Guide
 
-<p>VERSION HISTORY</p>
-<ul>
-    <li><a href='https://releases.groupdocs.com/metadata/python-net/release-notes/'>GroupDocs.Metadata for Python via .NET Release Notes</a></li>
-</ul>
+The [Developer Guide]({{< ref "metadata/python-net/developer-guide/_index.md" >}}) provides runnable code examples for every API feature: reading, searching, setting, adding, and removing properties, the EXIF, IPTC, and XMP standards, loading and saving files, and exporting metadata.
 
-<p>TECHNICAL SUPPORT</p>
-<ul>
-    <li><a href="https://forum.groupdocs.com/">Free Support Forum for GroupDocs Products</a></li>
-    <li><a href="https://helpdesk.groupdocs.com/">Paid Support Helpdesk for GroupDocs Products</a></li>
-</ul>
+## Technical Support
 
-{{< /columns >}}
+If you experience any issues or have suggestions, visit the [Technical Support]({{< ref "metadata/python-net/technical-support.md" >}}) page. The [free support forum](https://forum.groupdocs.com/c/metadata) is also available for questions answered directly by the development team.

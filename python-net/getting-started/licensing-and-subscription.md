@@ -1,14 +1,16 @@
 ---
-id: evaluation-limitations-and-licensing
-url: metadata/python-net/evaluation-limitations-and-licensing
-title: Evaluation Limitations and Licensing
-linkTitle: Licensing
+id: licensing-and-evaluation
+url: metadata/python-net/licensing-and-evaluation
+title: Licensing and Evaluation
+linkTitle: Licensing and Evaluation
 weight: 5
 description: "GroupDocs.Metadata for Python via .NET offers a Free Trial and a 30-day Temporary License for evaluation, plus several purchase plans."
 keywords: free, free trial, evaluation, license, temporary license, metered
 productName: GroupDocs.Metadata for Python via .NET
 hideChildren: False
 toc: True
+aliases:
+    - /metadata/python-net/evaluation-limitations-and-licensing/
 ---
 
 To study the API quickly, GroupDocs.Metadata offers a Free Trial and a 30-day Temporary License for evaluation, along with several purchase plans.

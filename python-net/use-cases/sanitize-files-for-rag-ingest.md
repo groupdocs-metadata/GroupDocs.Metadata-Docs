@@ -62,7 +62,7 @@ Keep inspection synchronous and side-effect free. Log property names and counts 
 ```python
 with Metadata(input_path) as metadata:
     info = metadata.get_document_info()
-    print(f"format={info.file_type.file_format}")
+    print(f"format={info.file_type.file_format.name}")
     print(f"pages={info.page_count}")
     print(f"encrypted={info.is_encrypted}")
 

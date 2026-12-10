@@ -81,7 +81,7 @@ After editing, save back to the original source or to a new destination — a pa
 - [Save to the original source]({{< ref "/metadata/python-net/developer-guide/advanced-usage/saving-files/save-a-modified-file-to-the-original-source.md" >}})
 
 {{< alert style="info" >}}
-Saving a modified file requires a license. Without a license, the library runs in evaluation mode — it reads only the first few properties of each package and `save()` raises an "Evaluation only" exception. See [Evaluation Limitations and Licensing]({{< ref "/metadata/python-net/getting-started/evaluation-limitations-and-licensing.md" >}}).
+Saving a modified file requires a license. Without a license, the library runs in evaluation mode — it reads only the first few properties of each package and `save()` raises an "Evaluation only" exception. See [Licensing and Evaluation]({{< ref "/metadata/python-net/getting-started/licensing-and-subscription.md" >}}).
 {{< /alert >}}
 
 ## Exporting Metadata

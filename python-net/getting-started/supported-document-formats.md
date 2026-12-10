@@ -2,7 +2,7 @@
 id: supported-document-formats
 url: metadata/python-net/supported-document-formats
 title: Supported Document Formats
-weight: 2
+weight: 4
 description: Supported file formats matrix for GroupDocs.Metadata for Python via .NET.
 keywords: metadata, supported formats, python-net
 productName: GroupDocs.Metadata for Python via .NET
@@ -10,8 +10,8 @@ hideChildren: True
 toc: true
 ---
 
-## 115+ Supported File Formats
-GroupDocs.Metadata for Python via .NET supports **115+ file formats**. Use the search box below to quickly find your format, or browse by category.
+## 110+ Supported File Formats
+GroupDocs.Metadata for Python via .NET supports **110+ file formats**. Use the search box below to quickly find your format, or browse by category.
 
 <div style="margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #007bff;">
   <div style="margin-bottom: 15px;">

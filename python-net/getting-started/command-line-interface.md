@@ -18,22 +18,26 @@ Installing the `groupdocs-metadata-net` package also puts a `groupdocs-metadata`
 
 The CLI ships inside the package, so no extra installation is needed. Make sure `groupdocs-metadata-net` 26.9 or later is installed (see [Installation]({{< ref "/metadata/python-net/getting-started/installation.md" >}})), then check the console script:
 
-{{< tabs "cli-version">}}
-{{< tab "Command" >}}
 ```bash
 groupdocs-metadata --version
 ```
-{{< /tab >}}
-{{< tab "Output" >}}
+
 ```text
-groupdocs-metadata 26.9.0
+groupdocs-metadata 26.12.0
 ```
-{{< /tab >}}
-{{< /tabs >}}
 
 {{< alert style="info" >}}
 If the `groupdocs-metadata` command is not found, the package's script directory is not on your `PATH`. The module form works everywhere and is equivalent: `python -m groupdocs.metadata`.
 {{< /alert >}}
+
+## Sample files
+
+The examples on this page use these sample files. Download them into one folder and run the commands from there:
+
+- [opening-photo.jpg](/metadata/python-net/_sample_files/getting-started/command-line-interface/opening-photo.jpg): a photo whose EXIF names its artist, Noor Haddad, with camera and exposure fields.
+- [supplier-agreement.docx](/metadata/python-net/_sample_files/getting-started/command-line-interface/supplier-agreement.docx): a Word agreement with an author, a manager, the company, a review comment and two tracked changes.
+- [press-release.pdf](/metadata/python-net/_sample_files/getting-started/command-line-interface/press-release.pdf): a PDF with a title, an author, keywords and an XMP packet.
+- [budget-2027.docx](/metadata/python-net/_sample_files/getting-started/command-line-interface/budget-2027.docx): a Word document protected with the password `123`.
 
 ## Commands
 
@@ -43,23 +47,18 @@ Run `groupdocs-metadata --help` for the full flag listing, or `groupdocs-metadat
 
 Print basic information about a file.
 
-{{< tabs "cli-info">}}
-{{< tab "Command" >}}
 ```bash
-groupdocs-metadata info photo.jpg
+groupdocs-metadata info opening-photo.jpg
 ```
-{{< /tab >}}
-{{< tab "Output" >}}
+
 ```text
 format:     JPEG
 extension:  .jpg
 mime_type:  image/jpeg
-size:       906062
+size:       63668
 pages:      1
 encrypted:  False
 ```
-{{< /tab >}}
-{{< /tabs >}}
 
 Add `--json` for machine-readable output.
 
@@ -67,73 +66,81 @@ Add `--json` for machine-readable output.
 
 List the metadata properties, one per line as `name = value  [tags]`. Where the engine can interpret a raw value, it is shown first with the raw value in parentheses.
 
-{{< tabs "cli-show">}}
-{{< tab "Command" >}}
 ```bash
-groupdocs-metadata show report.docx --tag person
+groupdocs-metadata show supplier-agreement.docx --tag person
 ```
-{{< /tab >}}
-{{< tab "Output" >}}
-```text
-Author = Emily Carter  [person.creator, document.built_in]
-LastSavedBy = New user  [person.editor, document.built_in]
-dc:creator = Emily Carter  [person.creator]
-CommentAuthor = Emily Carter  [person.creator]
-CommentAuthorInitials = EC  [person.creator]
-```
-{{< /tab >}}
-{{< /tabs >}}
 
-Without `--tag` every property is listed. `--json` prints a list of `{"name", "type", "value", "tags"}` objects (plus `"interpreted"` where there is one).
+```text
+Author = Lena Park  [person.creator, document.built_in]
+LastSavedBy = Amara Osei  [person.editor, document.built_in]
+Manager = Grace Holloway  [person.manager, corporate.manager, document.built_in]
+dc:creator = Lena Park  [person.creator]
+CommentAuthor = Amara Osei  [person.creator]
+CommentAuthorInitials = AO  [person.creator]
+```
+
+The number of properties, `# 6 properties` here, goes to standard error, so the output can be piped. Without `--tag` every property is listed. `--json` prints a list of `{"name", "type", "value", "tags"}` objects (plus `"interpreted"` where there is one).
 
 ### clean
 
-Remove every metadata property the engine detects.
+Remove every metadata property the engine can remove.
 
-{{< tabs "cli-clean">}}
-{{< tab "Command" >}}
 ```bash
-groupdocs-metadata clean report.docx                   # writes report.clean.docx
-groupdocs-metadata clean report.docx -o shared.docx    # choose the output
-groupdocs-metadata clean report.docx -o report.docx    # clean in place
+groupdocs-metadata clean supplier-agreement.docx                               # writes supplier-agreement.clean.docx
+groupdocs-metadata clean supplier-agreement.docx -o shared.docx                # choose the output
+groupdocs-metadata clean supplier-agreement.docx -o supplier-agreement.docx    # clean in place
 ```
-{{< /tab >}}
-{{< tab "Output" >}}
-```text
-removed 24 properties -> report.clean.docx
-```
-{{< /tab >}}
-{{< /tabs >}}
 
-The input is never overwritten unless `-o` names it.
+```text
+removed 30 properties -> supplier-agreement.clean.docx
+```
+
+The input is never overwritten unless `-o` names it. The review comment and the tracked changes stay: they are part of the document's content, so `show` still lists their author. Built-in properties, such as a Word document's company, are left empty rather than deleted.
 
 ### remove
 
 Remove only the properties that carry a tag.
 
 ```bash
-groupdocs-metadata remove photo.jpg --tag person.creator -o photo-anon.jpg
-groupdocs-metadata remove report.docx --tag person -o report-anon.docx
+groupdocs-metadata remove opening-photo.jpg --tag person.creator -o opening-photo-anon.jpg
+groupdocs-metadata remove supplier-agreement.docx --tag person -o supplier-agreement-anon.docx
 ```
 
-Some formats keep built-in properties such as a Word document's *Last saved by*: those are cleared rather than deleted, so `show` still lists them, empty.
+```text
+removed 1 properties -> opening-photo-anon.jpg
+removed 3 properties -> supplier-agreement-anon.docx
+```
+
+The photo loses its artist. The agreement loses its author, the last editor and the manager; `show supplier-agreement-anon.docx --tag person` then lists only the comment's author and initials, which `clean` leaves too.
 
 ### export
 
-Export every property to a file. The output extension picks the format — `json`, `csv`, `xlsx`, `xls` or `xml`; pass `--format` when the name does not say.
+Export every property to a file. The output extension picks the format — `json`, `csv`, `xlsx`, `xls` or `xml`; pass `--format` when the name does not say. The command prints the path it wrote.
 
 ```bash
-groupdocs-metadata export report.pdf -o metadata.json
-groupdocs-metadata export photo.jpg -o metadata.xlsx
+groupdocs-metadata export press-release.pdf -o metadata.json
+groupdocs-metadata export opening-photo.jpg -o metadata.xlsx
 ```
+
+The JSON file is a list of objects, one per property, each with a `Name` and a `Value` that holds the value's `Type` and `RawValue` (an XMP value adds its own fields, such as `Format`). A package, such as the PDF's XMP packet, is one of them as well, with the list of its properties as its value.
 
 ### list-formats
 
-List the file formats the engine supports — extension, format family and description.
+List the file formats the engine supports — extension, format family and description, one per line.
 
 ```bash
 groupdocs-metadata list-formats
 ```
+
+```text
+.3ds     THREE_DS         3DS File Format
+.7z      SEVEN_ZIP        7z Archive File Format
+.aar     AAR              Aar Archive File Format
+.asf     ASF              Advanced Systems Format File
+.avi     AVI              Audio Video Interleave File
+```
+
+The list has 114 lines.
 
 ## Tags
 
@@ -164,12 +171,21 @@ An unknown tag makes the command exit with code `2` and list the tags its catego
 Every command that opens a file also takes `--password` for protected documents:
 
 ```bash
-groupdocs-metadata --license GroupDocs.Metadata.lic show protected.docx --password "secret"
+groupdocs-metadata --license GroupDocs.Metadata.lic show budget-2027.docx --password 123 --tag person
 ```
 
+```text
+Author = Amara Osei  [person.creator, document.built_in]
+LastSavedBy = Amara Osei  [person.editor, document.built_in]
+```
+
+Without `--password` the command exits with code `1` and suggests passing one.
+
 {{< alert style="info" >}}
-The CLI also honours the `GROUPDOCS_LIC_PATH` environment variable — when it is set, the license is applied automatically and `--license` can be omitted. See [Evaluation Limitations and Licensing]({{< ref "/metadata/python-net/getting-started/evaluation-limitations-and-licensing.md" >}}).
+The CLI also honours the `GROUPDOCS_LIC_PATH` environment variable — when it is set, the license is applied automatically and `--license` can be omitted. See [Licensing and Evaluation]({{< ref "/metadata/python-net/getting-started/licensing-and-subscription.md" >}}).
 {{< /alert >}}
+
+Without a license the engine runs in [evaluation mode]({{< ref "/metadata/python-net/getting-started/licensing-and-subscription.md" >}}): `show` lists only part of the properties (14 of the agreement's 65), and `clean` and `remove` exit with code `1` and write nothing, because evaluation mode does not save files.
 
 Files are read through a stream, so a read-only input works for every command that does not overwrite it.
 

@@ -252,7 +252,7 @@ The pipeline only reads its inputs — originals stay untouched and defensible. 
 ## FAQ
 
 **Does this work for formats other than DOCX?**
-Yes — nothing in the pipeline names a format. The `Metadata` constructor detects the type, and the [product documentation](https://docs.groupdocs.com/metadata/python-net/) lists 115+ formats including PDF, XLSX, PPTX, images, and audio. The samples are DOCX because Office files carry the richest built-in property sets.
+Yes — nothing in the pipeline names a format. The `Metadata` constructor detects the type, and the [product documentation](https://docs.groupdocs.com/metadata/python-net/) lists 110+ formats including PDF, XLSX, PPTX, images, and audio. The samples are DOCX because Office files carry the richest built-in property sets.
 
 **Why do the detectors re-open files instead of reusing the extraction?**
 Each function stands alone so it can be lifted into another codebase, at the cost of two extra file opens. At scale, extract once per revision and filter the in-memory dicts. The classification logic stays identical.

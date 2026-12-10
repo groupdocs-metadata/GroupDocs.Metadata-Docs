@@ -54,42 +54,84 @@ GroupDocs.Metadata runs across multiple platforms and operating systems: **Windo
 
 ## Quick Example
 
-{{< tabs "quick-example">}}
-{{< tab "Read metadata" >}}
+Read every metadata property of a Word document with just a few lines of code:
+
+{{< tabs "product-overview-read-metadata" >}}
+{{< tab "read_metadata.py" >}}
 ```python
 from groupdocs.metadata import Metadata
 
 
-def quick_example():
-    """Read every metadata property from a document."""
+def show(value):
+    # .NET prints an array as its type name (System.Int32[]), so join its items
+    raw = value.raw_value
+    if value.type.name.endswith("_ARRAY") or value.type.name == "OBJECT":
+        return raw if isinstance(raw, bytes) else ", ".join(str(item) for item in raw)
+    return raw
+
+
+def read_metadata():
     with Metadata("./input.docx") as metadata:
         # `lambda p: True` matches every property in the file
         for prop in metadata.find_properties(lambda p: True):
-            print(f"{prop.name} = {prop.value}")
+            print(f"{prop.name} = {show(prop.value)}")
 
 
 if __name__ == "__main__":
-    quick_example()
+    read_metadata()
 ```
 {{< /tab >}}
-{{< tab "Remove all metadata" >}}
+{{< tab "input.docx" >}}
+{{< tab-text >}}
+`input.docx` is the sample file used in this example. Click [here](/metadata/python-net/_sample_files/product-overview/input.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "read-metadata.txt" >}}  
+```text
+FileType = GroupDocs.Metadata.Formats.Document.WordProcessingTypePackage
+DocumentProperties = GroupDocs.Metadata.Formats.Document.WordProcessingPackage
+DublinCore = GroupDocs.Metadata.Standards.DublinCore.DublinCorePackage
+InspectionPackage = GroupDocs.Metadata.Formats.Document.WordProcessingInspectionPackage
+DocumentStatistics = GroupDocs.Metadata.Formats.Document.DocumentStatistics
+FileFormat = 3
+MimeType = application/vnd.openxmlformats-officedocument.wordprocessingml.document
+Extension = .do
+[TRUNCATED]
+```
+[Download full output](/metadata/python-net/_output_files/product-overview/read_metadata/read-metadata.txt)
+{{< /tab >}}
+{{< /tabs >}}
+
+Remove every property a PDF carries and save a clean copy. Saving needs a license: set the `GROUPDOCS_LIC_PATH` environment variable to your license file, as [Licensing and Evaluation]({{< ref "/metadata/python-net/getting-started/licensing-and-subscription.md" >}}) describes.
+
+{{< tabs "product-overview-remove-metadata" >}}
+{{< tab "remove_all_metadata.py" >}}
 ```python
-from groupdocs.metadata import License, Metadata
+from groupdocs.metadata import Metadata
 
 
 def remove_all_metadata():
-    """Strip every property and save a clean copy (saving requires a license)."""
-    License().set_license("./GroupDocs.Metadata.lic")
-
     with Metadata("./input.pdf") as metadata:
+        # sanitize() removes every property it can and returns how many it removed
         removed = metadata.sanitize()
         print(f"Removed {removed} properties")
-        metadata.save("./clean.pdf")
+        metadata.save("./output.pdf")
 
 
 if __name__ == "__main__":
     remove_all_metadata()
 ```
+{{< /tab >}}
+{{< tab "input.pdf" >}}
+{{< tab-text >}}
+`input.pdf` is the sample file used in this example. Click [here](/metadata/python-net/_sample_files/product-overview/input.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.pdf" >}}  
+```text
+Binary file (PDF, 141 KB)
+```
+[Download full output](/metadata/python-net/_output_files/product-overview/remove_all_metadata/output.pdf)
 {{< /tab >}}
 {{< /tabs >}}
 
