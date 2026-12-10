@@ -2,1687 +2,254 @@
 id: supported-document-formats
 url: metadata/net/supported-document-formats
 title: Supported Document Formats
+linkTitle: Supported Document Formats
 weight: 2
-description: Supported file formats matrix for GroupDocs.Metadata for .NET.
-keywords: metadata, supported formats, net
+keywords: file formats, supported formats, metadata, GroupDocs.Metadata, EXIF, XMP, IPTC, Microsoft Office, PDF, images, audio, video, archives, CAD, email
+description: "Complete list of the 110+ file formats GroupDocs.Metadata for .NET reads metadata from, and which of them it can edit and remove metadata in: Microsoft Office, PDF, images, audio, video, archives, CAD, email, fonts, and more."
 productName: GroupDocs.Metadata for .NET
-hideChildren: True
-toc: true
+hideChildren: False
+toc: True
 ---
 
-## 115+ Supported File Formats
-GroupDocs.Metadata for .NET supports **115+ file formats**. Use the search box below to quickly find your format, or browse by category.
+{{< alert style="tip" >}}
 
-<div style="margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #007bff;">
-  <div style="margin-bottom: 15px;">
-    <input type="text" id="formatSearch" placeholder="🔍 Search for a file format (e.g., docx, pdf, png)..." 
-           style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 6px; font-size: 16px;">
-  </div>
-  <div id="searchResults" style="display: none; margin-top: 15px; padding: 10px; background: white; border-radius: 6px; border: 1px solid #ddd;">
-    <strong>Search Results:</strong>
-    <div id="resultsList"></div>
-  </div>
-</div>
+Need to check or clean the metadata of a file online? Try the [GroupDocs.Metadata App](https://products.groupdocs.app/metadata/total) to view and remove the metadata of DOCX, PDF, JPEG, and more.
 
-## 🚀 Quick Format Lookup
+{{< /alert >}}
 
-Each format may support different metadata capabilities:
-- ✅ Supported
-- ⚠️ Partially supported
-- ❌ Not supported
+This topic lists the file formats supported by GroupDocs.Metadata for .NET. For each format the table shows whether the format is detected automatically, and whether its metadata can be read, edited and removed. You can use the input below to filter supported formats by extension.
 
----
+To get the same list at run time, call `FileType.GetSupportedFileTypes()`.
 
-## Archive Formats
+{{< table-filter placeholder="Start typing to find file format" >}}
 
-| Format | Description | AutoDetection | Read | Edit | Remove | Remarks |
-|--------|-------------|------|------|------|------|---------|
-| `.7z` | 7z Archive File Format | ✅ | ✅ | ✅ | ✅ |  |
-| `.aar` | Aar Archive File Format | ✅ | ✅ | ❌ | ❌ |  |
-| `.bz2` | Bz2 Archive File Format | ✅ | ✅ | ❌ | ❌ |  |
-| `.cb7` | A CB7 file refers to Comic Book 7-Zip Archive | ✅ | ✅ | ✅ | ✅ |  |
-| `.cbr` | A Comic Book Archive (CBA) file | ✅ | ✅ | ❌ | ❌ |  |
-| `.cbt` | A Comic Book Archive (CBA) file | ✅ | ✅ | ❌ | ❌ |  |
-| `.cbz` | A Comic Book Archive (CBA) file | ✅ | ✅ | ✅ | ✅ |  |
-| `.gz` | Gzip Archive File Format | ✅ | ✅ | ❌ | ❌ |  |
-| `.jar` | Archive File Format | ✅ | ✅ | ✅ | ✅ |  |
-| `.rar` | Rar Archive File Format | ✅ | ✅ | ❌ | ❌ |  |
-| `.tar` | Tar Archive File Format | ✅ | ✅ | ❌ | ❌ |  |
-| `.xz` | Xz Archive File Format | ✅ | ✅ | ❌ | ❌ |  |
-| `.zip` | Archive File Format | ✅ | ✅ | ✅ | ✅ |  |
-| `.zipx` | Archive File Format | ✅ | ✅ | ✅ | ✅ |  |
-| `.zst` | Zstd Archive File Format | ✅ | ✅ | ❌ | ❌ |  |
+## Archive and compression file formats
 
----
+| Format | Description | Automatic format detection | Read | Edit | Remove |
+| --- | --- | :---: | :---: | :---: | :---: |
+| [7Z](https://docs.fileformat.com/compression/7z/) | 7-Zip Compressed File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| AAR | Android Archive | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |   |   |
+| [BZ2](https://docs.fileformat.com/compression/bz2) | Bzip2 Compressed File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |   |   |
+| [CB7](https://docs.fileformat.com/compression/cb7/) | Comic Book 7-Zip Archive | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [CBR](https://docs.fileformat.com/ebook/cbr/) | Comic Book RAR Archive | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |   |   |
+| CBT | Comic Book TAR Archive | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |   |   |
+| [CBZ](https://docs.fileformat.com/ebook/cbz/) | Comic Book ZIP Archive | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [GZ](https://docs.fileformat.com/compression/gz) | Gnu Zipped Archive | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |   |   |
+| [JAR](https://docs.fileformat.com/programming/jar/) | Java Archive | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [RAR](https://docs.fileformat.com/compression/rar) | WinRAR Compressed Archive | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |   |   |
+| [TAR](https://docs.fileformat.com/compression/tar) | Consolidated Unix File Archive | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |   |   |
+| [XZ](https://docs.fileformat.com/compression/xz/) | XZ Compressed Archive | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |   |   |
+| [ZIP](https://docs.fileformat.com/compression/zip) | Zipped File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [ZIPX](https://docs.fileformat.com/compression/zipx/) | Extended Zip File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [ZST](https://docs.fileformat.com/compression/zst/) | Zstandard Archive | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |   |   |
 
-## Audio Formats
+Refer to the following help topic for details on how to manage the metadata of these formats: [Working with ZIP archives](/metadata/net/working-with-zip-archives/).
 
-| Format | Description | AutoDetection | Read | Edit | Remove | Remarks |
-|--------|-------------|------|------|------|------|---------|
-| `.mp3` | MPEG-2 Audio Layer III | ✅ | ✅ | ✅ | ✅ |  |
-| `.ogg` | A ogg file | ✅ | ✅ | ✅ | ✅ |  |
-| `.wav` | Waveform Audio File Format | ✅ | ✅ | ✅ | ✅ |  |
+## Audio file formats
 
----
+| Format | Description | Automatic format detection | Read | Edit | Remove |
+| --- | --- | :---: | :---: | :---: | :---: |
+| [MP3](https://docs.fileformat.com/audio/mp3/) | MP3 Audio File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [OGG](https://docs.fileformat.com/audio/ogg/) | A ogg file | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [WAV](https://docs.fileformat.com/audio/wav/) | WAV Audio File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
 
-## Cad Formats
+Refer to the following help topic for details on how to manage the metadata of these formats: [Audio](/metadata/net/audio/).
 
-| Format | Description | AutoDetection | Read | Edit | Remove | Remarks |
-|--------|-------------|------|------|------|------|---------|
-| `.dwg` | AutoCAD Drawing Database File | ✅ | ✅ | ✅ | ✅ |  |
-| `.dxf` | Drawing Exchange Format File | ✅ | ✅ | ✅ | ✅ |  |
+## CAD and 3D file formats
 
----
+| Format | Description | Automatic format detection | Read | Edit | Remove |
+| --- | --- | :---: | :---: | :---: | :---: |
+| [3DS](https://docs.fileformat.com/3d/3ds/) | 3DS File Format | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |   |   |
+| [DAE](https://docs.fileformat.com/3d/dae/) | Dae File Format | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [DWG](https://docs.fileformat.com/cad/dwg/) | AutoCAD Drawing | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [DXF](https://docs.fileformat.com/cad/dxf/) | Drawing Exchange Format | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [FBX](https://docs.fileformat.com/3d/fbx/) | Fbx File Format | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [GLTF](https://docs.fileformat.com/3d/gltf/) | gLFT File Format | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [STL](https://docs.fileformat.com/cad/stl/) | Stereolithography File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |   |   |
 
-## Ebook Formats
+Refer to the following help topic for details on how to manage the metadata of these formats: [Working with CAD metadata](/metadata/net/working-with-cad-metadata/).
 
-| Format | Description | AutoDetection | Read | Edit | Remove | Remarks |
-|--------|-------------|------|------|------|------|---------|
-| `.epub` | Electronic Publication | ✅ | ✅ | ✅ | ✅ |  |
-| `.fb2` | A FictionBook 2.0 eBook file | ✅ | ✅ | ✅ | ✅ |  |
-| `.mobi` | A Mobi eBook file | ✅ | ✅ | ✅ | ✅ |  |
+## eBook file formats
 
----
+| Format | Description | Automatic format detection | Read | Edit | Remove |
+| --- | --- | :---: | :---: | :---: | :---: |
+| [EPUB](https://docs.fileformat.com/ebook/epub/) | Open EBook Format | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [FB2](https://docs.fileformat.com/ebook/fb2/) | FictionBook 2.0 File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [MOBI](https://docs.fileformat.com/ebook/mobi/) | Mobipocket EBook | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
 
-## Email Formats
+Refer to the following help topic for details on how to manage the metadata of these formats: [Working with metadata in EPUB E-Books](/metadata/net/working-with-metadata-in-epub-e-books/).
 
-| Format | Description | AutoDetection | Read | Edit | Remove | Remarks |
-|--------|-------------|------|------|------|------|---------|
-| `.eml` | Microsoft E-Mail Message | ✅ | ✅ | ✅ | ✅ |  |
-| `.msg` | Microsoft Outlook Mail Message | ✅ | ✅ | ✅ | ✅ |  |
+## Email file formats
 
----
+| Format | Description | Automatic format detection | Read | Edit | Remove |
+| --- | --- | :---: | :---: | :---: | :---: |
+| [EML](https://docs.fileformat.com/email/eml/) | Email Message | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [MSG](https://docs.fileformat.com/email/msg/) | Outlook Message Item File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
 
-## Excel Formats
+Refer to the following help topic for details on how to manage the metadata of these formats: [Working with saved Emails](/metadata/net/working-with-saved-emails/).
 
-| Format | Description | AutoDetection | Read | Edit | Remove | Remarks |
-|--------|-------------|------|------|------|------|---------|
-| `.ods` | OpenDocument Spreadsheet | ✅ | ✅ | ✅ | ✅ |  |
-| `.xls` | Microsoft Excel Spreadsheet | ✅ | ✅ | ✅ | ✅ |  |
-| `.xlsb` | Microsoft Excel Binary Spreadsheet | ✅ | ✅ | ✅ | ✅ |  |
-| `.xlsm` | Microsoft Excel Open XML Macro-Enabled Spreadsheet | ✅ | ✅ | ✅ | ✅ |  |
-| `.xlsx` | Microsoft Excel 2007-2010 Open XML Spreadsheet | ✅ | ✅ | ✅ | ✅ |  |
-| `.xlt` | Microsoft Excel Spreadsheet Template | ✅ | ✅ | ✅ | ✅ |  |
-| `.xltm` | Microsoft Excel Open XML Macro-Enabled Spreadsheet Template | ✅ | ✅ | ✅ | ✅ |  |
-| `.xltx` | Microsoft Excel Open XML Spreadsheet Template | ✅ | ✅ | ✅ | ✅ |  |
+## Font file formats
 
----
+| Format | Description | Automatic format detection | Read | Edit | Remove |
+| --- | --- | :---: | :---: | :---: | :---: |
+| OTC | OpenType Font Collection File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [OTF](https://docs.fileformat.com/font/otf/) | OpenType Font File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [TTC](https://docs.fileformat.com/font/ttc/) | TrueType Font Collection File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [TTF](https://docs.fileformat.com/font/ttf/) | TrueType Font File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
 
-## Font Formats
+Refer to the following help topic for details on how to manage the metadata of these formats: [Working with OpenType fonts](/metadata/net/working-with-opentype-fonts/).
 
-| Format | Description | AutoDetection | Read | Edit | Remove | Remarks |
-|--------|-------------|------|------|------|------|---------|
-| `.otc` | OpenType Font Collection File | ✅ | ✅ | ✅ | ✅ |  |
-| `.otf` | OpenType Font File | ✅ | ✅ | ✅ | ✅ |  |
-| `.ttc` | TrueType Font Collection File | ✅ | ✅ | ✅ | ✅ |  |
-| `.ttf` | TrueType Font File | ✅ | ✅ | ✅ | ✅ |  |
+## GIS file formats
 
----
+| Format | Description | Automatic format detection | Read | Edit | Remove |
+| --- | --- | :---: | :---: | :---: | :---: |
+| [GEOJSON](https://docs.fileformat.com/gis/geojson/) | GeoJson File Format | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |   |   |
+| [GML](https://docs.fileformat.com/gis/gml/) | Gml File Format | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |   |   |
+| [GPX](https://docs.fileformat.com/gis/gpx/) | Gpx File Format | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |   |   |
+| [KML](https://docs.fileformat.com/gis/kml/) | Kml File Format | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |   |   |
+| [OSM](https://docs.fileformat.com/gis/osm/) | Osm File Format | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |   |   |
+| [SHP](https://docs.fileformat.com/gis/shp/) | Shp File Format | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |   |   |
+| TOPOJSON | TopoJson File Format | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |   |   |
 
-## Gis Formats
+## Image file formats
 
-| Format | Description | AutoDetection | Read | Edit | Remove | Remarks |
-|--------|-------------|------|------|------|------|---------|
-| `.geojson` | GeoJson File Format | ✅ | ✅ | ❌ | ❌ |  |
-| `.gml` | Gml File Format | ✅ | ✅ | ❌ | ❌ |  |
-| `.gpx` | Gpx File Format | ✅ | ✅ | ❌ | ❌ |  |
-| `.kml` | Kml File Format | ✅ | ✅ | ❌ | ❌ |  |
-| `.osm` | Osm File Format | ✅ | ✅ | ❌ | ❌ |  |
-| `.shp` | Shp File Format | ✅ | ✅ | ❌ | ❌ |  |
-| `.topojson` | TopoJson File Format | ✅ | ✅ | ❌ | ❌ |  |
+| Format | Description | Automatic format detection | Read | Edit | Remove |
+| --- | --- | :---: | :---: | :---: | :---: |
+| [AVIF](https://docs.fileformat.com/image/avif/) | A avif file | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [BMP](https://docs.fileformat.com/image/bmp/) | Bitmap Image | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [CR2](https://docs.fileformat.com/image/cr2/) | Digital photography RAW format created by Canon | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [DICOM](https://docs.fileformat.com/image/dcm/) | DICOM Image | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [DJV](https://docs.fileformat.com/image/djvu/) | DjVu Image | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [DJVU](https://docs.fileformat.com/image/djvu/) | DjVu Image | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [DNG](https://docs.fileformat.com/image/dng/) | Digital Negative Image | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [EMF](https://docs.fileformat.com/image/emf/) | Enhanced Windows Metafile | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [GIF](https://docs.fileformat.com/image/gif/) | Graphical Interchange Format | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [HEIC](https://docs.fileformat.com/image/heic/) | High-Efficiency Container Image | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [HEIF](https://docs.fileformat.com/image/heif/) | High-Efficiency Container Image | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [J2K](https://docs.fileformat.com/image/j2k/) | JPEG 2000 Image | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [JP2](https://docs.fileformat.com/image/jp2/) | JPEG 2000 Core Image File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [JPE](https://docs.fileformat.com/image/jpeg/) | JPEG Image | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [JPEG](https://docs.fileformat.com/image/jpeg) | JPEG Image | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [JPF](https://docs.fileformat.com/image/jpf/) | JPEG 2000 Image | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [JPG](https://docs.fileformat.com/image/jpeg) | JPEG Image | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [JPM](https://docs.fileformat.com/image/jpm/) | JPEG 2000 Multi-layer Image Format | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [JPX](https://docs.fileformat.com/image/jpx/) | JPEG 2000 Image File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| MJ2 | JPEG 2000 Core Image File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [PNG](https://docs.fileformat.com/image/png/) | Portable Network Graphics | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [PSD](https://docs.fileformat.com/image/psd/) | Adobe Photoshop Document | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [SVG](https://docs.fileformat.com/page-description-language/svg/) | Scalable Vector Graphics File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [TIF](https://docs.fileformat.com/image/tiff/) | Tagged Image File Format | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [TIFF](https://docs.fileformat.com/image/tiff/) | Tagged Image File Format | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [WEBP](https://docs.fileformat.com/image/webp/) | WebP Image | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [WMF](https://docs.fileformat.com/image/wmf/) | Windows Metafile | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
 
----
+Refer to the following help topic for details on how to manage the metadata of these formats: [Images](/metadata/net/images/).
 
-## Image Formats
+## Note-taking file formats
 
-| Format | Description | AutoDetection | Read | Edit | Remove | Remarks |
-|--------|-------------|------|------|------|------|---------|
-| `.avif` | A avif file | ✅ | ✅ | ✅ | ✅ |  |
-| `.bmp` | Bitmap Picture | ✅ | ✅ | ✅ | ✅ |  |
-| `.cr2` | Digital photography RAW format created by Canon | ✅ | ✅ | ✅ | ✅ |  |
-| `.dicom` | DICOM Image | ✅ | ✅ | ✅ | ✅ |  |
-| `.djv` | DjVu Image | ✅ | ✅ | ✅ | ✅ |  |
-| `.djvu` | DjVu Image | ✅ | ✅ | ✅ | ✅ |  |
-| `.dng` | Digital Negative Specification | ✅ | ✅ | ✅ | ✅ |  |
-| `.emf` | Enhanced Windows Metafile | ✅ | ✅ | ✅ | ✅ |  |
-| `.gif` | Graphical Interchange Format File | ✅ | ✅ | ✅ | ✅ |  |
-| `.heic` | High-Efficiency Container Image | ✅ | ✅ | ✅ | ✅ |  |
-| `.heif` | High-Efficiency Container Image | ✅ | ✅ | ✅ | ✅ |  |
-| `.j2k` | JPEG 2000 Core Image File | ✅ | ✅ | ✅ | ✅ |  |
-| `.jp2` | JPEG 2000 Core Image File | ✅ | ✅ | ✅ | ✅ |  |
-| `.jpe` | JPEG Image | ✅ | ✅ | ✅ | ✅ |  |
-| `.jpeg` | JPEG Image | ✅ | ✅ | ✅ | ✅ |  |
-| `.jpf` | JPEG 2000 Core Image File | ✅ | ✅ | ✅ | ✅ |  |
-| `.jpg` | JPEG Image | ✅ | ✅ | ✅ | ✅ |  |
-| `.jpm` | JPEG 2000 Core Image File | ✅ | ✅ | ✅ | ✅ |  |
-| `.jpx` | JPEG 2000 Core Image File | ✅ | ✅ | ✅ | ✅ |  |
-| `.mj2` | JPEG 2000 Core Image File | ✅ | ✅ | ✅ | ✅ |  |
-| `.png` | Portable Network Graphics | ✅ | ✅ | ✅ | ✅ |  |
-| `.psd` | Adobe Photoshop Document | ✅ | ✅ | ✅ | ✅ |  |
-| `.svg` | A svg file | ✅ | ✅ | ✅ | ✅ |  |
-| `.tif` | GeoTIFF Image | ✅ | ✅ | ✅ | ✅ |  |
-| `.tiff` | Tagged Image File Format | ✅ | ✅ | ✅ | ✅ |  |
-| `.webp` | WebP Image | ✅ | ✅ | ✅ | ✅ |  |
-| `.wmf` | Windows Metafile | ✅ | ✅ | ✅ | ✅ |  |
+| Format | Description | Automatic format detection | Read | Edit | Remove |
+| --- | --- | :---: | :---: | :---: | :---: |
+| [ONE](https://docs.fileformat.com/note-taking/one/) | Microsoft OneNote Document | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
 
----
+Refer to the following help topic for details on how to manage the metadata of these formats: [Working with metadata in Note formats](/metadata/net/working-with-metadata-in-note-formats/).
 
-## OneNote Formats
+## PDF file formats
 
-| Format | Description | AutoDetection | Read | Edit | Remove | Remarks |
-|--------|-------------|------|------|------|------|---------|
-| `.one` | Microsoft OneNote File Format | ✅ | ✅ | ✅ | ✅ |  |
+| Format | Description | Automatic format detection | Read | Edit | Remove |
+| --- | --- | :---: | :---: | :---: | :---: |
+| [PDF](https://docs.fileformat.com/pdf/) | Adobe Portable Document Format | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
 
----
+Refer to the following help topic for details on how to manage the metadata of these formats: [Working with metadata in PDF documents](/metadata/net/working-with-metadata-in-pdf-documents/).
 
-## Other Formats
+## Presentation file formats
 
-| Format | Description | AutoDetection | Read | Edit | Remove | Remarks |
-|--------|-------------|------|------|------|------|---------|
-| `.mpp` | Microsoft Project File | ✅ | ✅ | ✅ | ✅ |  |
-| `.mpt` | Microsoft Project Template File | ✅ | ✅ | ✅ | ✅ |  |
-| `.torrent` | BitTorrent File | ✅ | ✅ | ✅ | ✅ |  |
-| `.vcf` | Virtual Card Format | ✅ | ✅ | ✅ | ✅ |  |
-| `.vcr` | Virtual Card Format | ✅ | ✅ | ✅ | ✅ |  |
+| Format | Description | Automatic format detection | Read | Edit | Remove |
+| --- | --- | :---: | :---: | :---: | :---: |
+| [POT](https://docs.fileformat.com/presentation/pot/) | Microsoft PowerPoint 97-2003 Template | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [POTM](https://docs.fileformat.com/presentation/potm/) | Microsoft PowerPoint Macro-Enabled Template | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [POTX](https://docs.fileformat.com/presentation/potx/) | Microsoft PowerPoint Template | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [PPS](https://docs.fileformat.com/presentation/pps/) | Microsoft PowerPoint 97-2003 Slide Show | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [PPSM](https://docs.fileformat.com/presentation/ppsm/) | Microsoft PowerPoint Macro-Enabled Slide Show | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [PPSX](https://docs.fileformat.com/presentation/ppsx/) | Microsoft PowerPoint Slide Show | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [PPT](https://docs.fileformat.com/presentation/ppt/) | Microsoft PowerPoint 97-2003 Presentation | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [PPTM](https://docs.fileformat.com/presentation/pptm/) | Microsoft PowerPoint Macro-Enabled Presentation | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [PPTX](https://docs.fileformat.com/presentation/pptx/) | Microsoft PowerPoint Presentation | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
 
----
+Refer to the following help topic for details on how to manage the metadata of these formats: [Working with metadata in Presentations](/metadata/net/working-with-metadata-in-presentations/).
 
-## Pdf Formats
+## Project management file formats
 
-| Format | Description | AutoDetection | Read | Edit | Remove | Remarks |
-|--------|-------------|------|------|------|------|---------|
-| `.pdf` | Portable Document Format | ✅ | ✅ | ✅ | ✅ |  |
+| Format | Description | Automatic format detection | Read | Edit | Remove |
+| --- | --- | :---: | :---: | :---: | :---: |
+| [MPP](https://docs.fileformat.com/project-management/mpp/) | Microsoft Project | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [MPT](https://docs.fileformat.com/project-management/mpt/) | Microsoft Project Template | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
 
----
+Refer to the following help topic for details on how to manage the metadata of these formats: [Working with metadata in ProjectManagement formats](/metadata/net/working-with-metadata-in-projectmanagement-formats/).
 
-## PowerPoint Formats
+## Spreadsheet file formats
 
-| Format | Description | AutoDetection | Read | Edit | Remove | Remarks |
-|--------|-------------|------|------|------|------|---------|
-| `.pot` | Microsoft PowerPoint 97-2003 Presentation | ✅ | ✅ | ✅ | ✅ |  |
-| `.potm` | Microsoft PowerPoint 97-2003 Macro-Enabled Presentation Template | ✅ | ✅ | ✅ | ✅ |  |
-| `.potx` | Microsoft PowerPoint Open XML Presentation Template | ✅ | ✅ | ✅ | ✅ |  |
-| `.pps` | Microsoft PowerPoint Presentation | ✅ | ✅ | ✅ | ✅ |  |
-| `.ppsm` | Microsoft PowerPoint 2007—2013 Macro-Enabled Presentation | ✅ | ✅ | ✅ | ✅ |  |
-| `.ppsx` | Microsoft PowerPoint Open XML Slide Show | ✅ | ✅ | ✅ | ✅ |  |
-| `.ppt` | Microsoft PowerPoint Presentation | ✅ | ✅ | ✅ | ✅ |  |
-| `.pptm` | Microsoft PowerPoint 2007—2013 Macro-Enabled Open XML Presentation | ✅ | ✅ | ✅ | ✅ |  |
-| `.pptx` | Microsoft PowerPoint Open XML Presentation | ✅ | ✅ | ✅ | ✅ |  |
+| Format | Description | Automatic format detection | Read | Edit | Remove |
+| --- | --- | :---: | :---: | :---: | :---: |
+| [ODS](https://docs.fileformat.com/spreadsheet/ods/) | OpenDocument Spreadsheet | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [XLS](https://docs.fileformat.com/spreadsheet/xls/) | Microsoft Excel 97-2003 Workbook | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [XLSB](https://docs.fileformat.com/spreadsheet/xlsb/) | Microsoft Excel Binary Workbook | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [XLSM](https://docs.fileformat.com/spreadsheet/xlsm/) | Microsoft Excel Macro-Enabled Workbook | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [XLSX](https://docs.fileformat.com/spreadsheet/xlsx/) | Microsoft Excel Workbook | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [XLT](https://docs.fileformat.com/spreadsheet/xlt/) | Microsoft Excel 97-2003 Template | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [XLTM](https://docs.fileformat.com/spreadsheet/xltm/) | Microsoft Excel Macro-Enabled Template | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [XLTX](https://docs.fileformat.com/spreadsheet/xltx/) | Microsoft Excel Template | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
 
----
+Refer to the following help topic for details on how to manage the metadata of these formats: [Working with metadata in Spreadsheets](/metadata/net/working-with-metadata-in-spreadsheets/).
 
-## ThreeD Formats
+## Video file formats
 
-| Format | Description | AutoDetection | Read | Edit | Remove | Remarks |
-|--------|-------------|------|------|------|------|---------|
-| `.3ds` | 3DS File Format | ✅ | ✅ | ❌ | ❌ |  |
-| `.dae` | Dae File Format | ✅ | ✅ | ✅ | ✅ |  |
-| `.fbx` | Fbx File Format | ✅ | ✅ | ✅ | ✅ |  |
-| `.gltf` | gLFT File Format | ✅ | ✅ | ✅ | ✅ |  |
-| `.stl` | Stl File Format | ✅ | ✅ | ❌ | ❌ |  |
+| Format | Description | Automatic format detection | Read | Edit | Remove |
+| --- | --- | :---: | :---: | :---: | :---: |
+| [ASF](https://docs.fileformat.com/video/wmv/) | Advanced Systems Format File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [AVI](https://docs.fileformat.com/video/avi/) | Audio Video Interleave File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [FLV](https://docs.fileformat.com/video/flv/) | Animate Video File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [MK3D](https://docs.fileformat.com/video/mk3d/) | Matroska 3D Video File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [MKA](https://docs.fileformat.com/audio/mka/) | Matroska Audio File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [MKV](https://docs.fileformat.com/video/mkv/) | Matroska Video File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [MOV](https://docs.fileformat.com/video/mov/) | Apple QuickTime Movie | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [QT](https://docs.fileformat.com/video/qt/) | Apple QuickTime Movie | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [WEBM](https://docs.fileformat.com/video/webm/) | Matroska Video File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
 
----
+Refer to the following help topic for details on how to manage the metadata of these formats: [Video](/metadata/net/video/).
 
-## Video Formats
+## Visio file formats
 
-| Format | Description | AutoDetection | Read | Edit | Remove | Remarks |
-|--------|-------------|------|------|------|------|---------|
-| `.asf` | Advanced Systems Format File | ✅ | ✅ | ✅ | ✅ |  |
-| `.avi` | Audio Video Interleave File | ✅ | ✅ | ✅ | ✅ |  |
-| `.flv` | Animate Video File | ✅ | ✅ | ✅ | ✅ |  |
-| `.mk3d` | Matroska 3D Video File | ✅ | ✅ | ✅ | ✅ |  |
-| `.mka` | Matroska Audio File | ✅ | ✅ | ✅ | ✅ |  |
-| `.mkv` | Matroska Video File | ✅ | ✅ | ✅ | ✅ |  |
-| `.mov` | Apple QuickTime Movie | ✅ | ✅ | ✅ | ✅ |  |
-| `.qt` | Apple QuickTime Movie | ✅ | ✅ | ✅ | ✅ |  |
-| `.webm` | Matroska Video File | ✅ | ✅ | ✅ | ✅ |  |
+| Format | Description | Automatic format detection | Read | Edit | Remove |
+| --- | --- | :---: | :---: | :---: | :---: |
+| [VDX](https://docs.fileformat.com/image/vdx/) | Visio Drawing XML File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [VSD](https://docs.fileformat.com/image/vsd/) | Visio 2003-2010 Drawing | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [VSDX](https://docs.fileformat.com/image/vsdx/) | Visio Drawing | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [VSS](https://docs.fileformat.com/image/vss/) | Visio 2003-2010 Stencil | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [VSX](https://docs.fileformat.com/image/vsx/) | Visio Stencil XML File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [VTX](https://docs.fileformat.com/image/vtx/) | Visio Template XML File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
 
----
+Refer to the following help topic for details on how to manage the metadata of these formats: [Working with metadata in Diagrams](/metadata/net/working-with-metadata-in-diagrams/).
 
-## Visio Formats
+## Word processing file formats
 
-| Format | Description | AutoDetection | Read | Edit | Remove | Remarks |
-|--------|-------------|------|------|------|------|---------|
-| `.vdx` | Visio Drawing XML File | ✅ | ✅ | ✅ | ✅ |  |
-| `.vsd` | Visio Drawing File | ✅ | ✅ | ✅ | ✅ |  |
-| `.vsdx` | Visio Drawing | ✅ | ✅ | ✅ | ✅ |  |
-| `.vss` | Visio Stencil File | ✅ | ✅ | ✅ | ✅ |  |
-| `.vsx` | Visio Stencil XML File | ✅ | ✅ | ✅ | ✅ |  |
-| `.vtx` | Visio Drawing Template File | ✅ | ✅ | ✅ | ✅ |  |
+| Format | Description | Automatic format detection | Read | Edit | Remove |
+| --- | --- | :---: | :---: | :---: | :---: |
+| [DOC](https://docs.fileformat.com/word-processing/doc/) | Microsoft Word 97-2003 Document | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [DOCM](https://docs.fileformat.com/word-processing/docm/) | Microsoft Word Macro-Enabled Document | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [DOCX](https://docs.fileformat.com/word-processing/docx/) | Microsoft Word Document | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [DOT](https://docs.fileformat.com/word-processing/dot/) | Microsoft Word 97-2003 Template | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [DOTM](https://docs.fileformat.com/word-processing/dotm/) | Microsoft Word Macro-Enabled Template | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [DOTX](https://docs.fileformat.com/word-processing/dotx/) | Microsoft Word Template | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [ODT](https://docs.fileformat.com/word-processing/odt/) | OpenDocument Text | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
 
----
+Refer to the following help topic for details on how to manage the metadata of these formats: [Working with metadata in WordProcessing documents](/metadata/net/working-with-metadata-in-wordprocessing-documents/).
 
-## Word Formats
+## Other file formats
 
-| Format | Description | AutoDetection | Read | Edit | Remove | Remarks |
-|--------|-------------|------|------|------|------|---------|
-| `.doc` | Microsoft Word Document | ✅ | ✅ | ✅ | ✅ |  |
-| `.docm` | Microsoft Word Open XML Macro-Enabled Document | ✅ | ✅ | ✅ | ✅ |  |
-| `.docx` | Microsoft Word Open XML Document | ✅ | ✅ | ✅ | ✅ |  |
-| `.dot` | Microsoft Word Document Template | ✅ | ✅ | ✅ | ✅ |  |
-| `.dotm` | Microsoft Word Open XML Macro-Enabled Document Template | ✅ | ✅ | ✅ | ✅ |  |
-| `.dotx` | Microsoft Word Open XML Document Template | ✅ | ✅ | ✅ | ✅ |  |
-| `.odt` | OpenDocument Text | ✅ | ✅ | ✅ | ✅ |  |
+| Format | Description | Automatic format detection | Read | Edit | Remove |
+| --- | --- | :---: | :---: | :---: | :---: |
+| [TORRENT](https://docs.fileformat.com/misc/torrent/) | BitTorrent File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| [VCF](https://docs.fileformat.com/email/vcf/) | vCard (Virtual Contact) File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
+| VCR | vCard File | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) | ![(tick)](/metadata/net/images/check-blue.png) |
 
----
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const searchInput = document.getElementById('formatSearch');
-    const searchResults = document.getElementById('searchResults');
-    const resultsList = document.getElementById('resultsList');
-
-    const formats = [
-  {
-    "ext": ".7z",
-    "name": "7z Archive File Format",
-    "category": "Archive",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".aar",
-    "name": "Aar Archive File Format",
-    "category": "Archive",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "❌",
-      "Remove": "❌"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ❌ | Remove: ❌"
-  },
-  {
-    "ext": ".bz2",
-    "name": "Bz2 Archive File Format",
-    "category": "Archive",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "❌",
-      "Remove": "❌"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ❌ | Remove: ❌"
-  },
-  {
-    "ext": ".cb7",
-    "name": "A CB7 file refers to Comic Book 7-Zip Archive",
-    "category": "Archive",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".cbr",
-    "name": "A Comic Book Archive (CBA) file",
-    "category": "Archive",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "❌",
-      "Remove": "❌"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ❌ | Remove: ❌"
-  },
-  {
-    "ext": ".cbt",
-    "name": "A Comic Book Archive (CBA) file",
-    "category": "Archive",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "❌",
-      "Remove": "❌"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ❌ | Remove: ❌"
-  },
-  {
-    "ext": ".cbz",
-    "name": "A Comic Book Archive (CBA) file",
-    "category": "Archive",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".gz",
-    "name": "Gzip Archive File Format",
-    "category": "Archive",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "❌",
-      "Remove": "❌"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ❌ | Remove: ❌"
-  },
-  {
-    "ext": ".jar",
-    "name": "Archive File Format",
-    "category": "Archive",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".rar",
-    "name": "Rar Archive File Format",
-    "category": "Archive",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "❌",
-      "Remove": "❌"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ❌ | Remove: ❌"
-  },
-  {
-    "ext": ".tar",
-    "name": "Tar Archive File Format",
-    "category": "Archive",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "❌",
-      "Remove": "❌"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ❌ | Remove: ❌"
-  },
-  {
-    "ext": ".xz",
-    "name": "Xz Archive File Format",
-    "category": "Archive",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "❌",
-      "Remove": "❌"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ❌ | Remove: ❌"
-  },
-  {
-    "ext": ".zip",
-    "name": "Archive File Format",
-    "category": "Archive",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".zipx",
-    "name": "Archive File Format",
-    "category": "Archive",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".zst",
-    "name": "Zstd Archive File Format",
-    "category": "Archive",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "❌",
-      "Remove": "❌"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ❌ | Remove: ❌"
-  },
-  {
-    "ext": ".mp3",
-    "name": "MPEG-2 Audio Layer III",
-    "category": "Audio",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".ogg",
-    "name": "A ogg file",
-    "category": "Audio",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".wav",
-    "name": "Waveform Audio File Format",
-    "category": "Audio",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".dwg",
-    "name": "AutoCAD Drawing Database File",
-    "category": "Cad",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".dxf",
-    "name": "Drawing Exchange Format File",
-    "category": "Cad",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".epub",
-    "name": "Electronic Publication",
-    "category": "Ebook",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".fb2",
-    "name": "A FictionBook 2.0 eBook file",
-    "category": "Ebook",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".mobi",
-    "name": "A Mobi eBook file",
-    "category": "Ebook",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".eml",
-    "name": "Microsoft E-Mail Message",
-    "category": "Email",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".msg",
-    "name": "Microsoft Outlook Mail Message",
-    "category": "Email",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".ods",
-    "name": "OpenDocument Spreadsheet",
-    "category": "Excel",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".xls",
-    "name": "Microsoft Excel Spreadsheet",
-    "category": "Excel",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".xlsb",
-    "name": "Microsoft Excel Binary Spreadsheet",
-    "category": "Excel",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".xlsm",
-    "name": "Microsoft Excel Open XML Macro-Enabled Spreadsheet",
-    "category": "Excel",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".xlsx",
-    "name": "Microsoft Excel 2007-2010 Open XML Spreadsheet",
-    "category": "Excel",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".xlt",
-    "name": "Microsoft Excel Spreadsheet Template",
-    "category": "Excel",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".xltm",
-    "name": "Microsoft Excel Open XML Macro-Enabled Spreadsheet Template",
-    "category": "Excel",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".xltx",
-    "name": "Microsoft Excel Open XML Spreadsheet Template",
-    "category": "Excel",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".otc",
-    "name": "OpenType Font Collection File",
-    "category": "Font",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".otf",
-    "name": "OpenType Font File",
-    "category": "Font",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".ttc",
-    "name": "TrueType Font Collection File",
-    "category": "Font",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".ttf",
-    "name": "TrueType Font File",
-    "category": "Font",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".geojson",
-    "name": "GeoJson File Format",
-    "category": "Gis",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "❌",
-      "Remove": "❌"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ❌ | Remove: ❌"
-  },
-  {
-    "ext": ".gml",
-    "name": "Gml File Format",
-    "category": "Gis",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "❌",
-      "Remove": "❌"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ❌ | Remove: ❌"
-  },
-  {
-    "ext": ".gpx",
-    "name": "Gpx File Format",
-    "category": "Gis",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "❌",
-      "Remove": "❌"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ❌ | Remove: ❌"
-  },
-  {
-    "ext": ".kml",
-    "name": "Kml File Format",
-    "category": "Gis",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "❌",
-      "Remove": "❌"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ❌ | Remove: ❌"
-  },
-  {
-    "ext": ".osm",
-    "name": "Osm File Format",
-    "category": "Gis",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "❌",
-      "Remove": "❌"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ❌ | Remove: ❌"
-  },
-  {
-    "ext": ".shp",
-    "name": "Shp File Format",
-    "category": "Gis",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "❌",
-      "Remove": "❌"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ❌ | Remove: ❌"
-  },
-  {
-    "ext": ".topojson",
-    "name": "TopoJson File Format",
-    "category": "Gis",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "❌",
-      "Remove": "❌"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ❌ | Remove: ❌"
-  },
-  {
-    "ext": ".avif",
-    "name": "A avif file",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".bmp",
-    "name": "Bitmap Picture",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".cr2",
-    "name": "Digital photography RAW format created by Canon",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".dicom",
-    "name": "DICOM Image",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".djv",
-    "name": "DjVu Image",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".djvu",
-    "name": "DjVu Image",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".dng",
-    "name": "Digital Negative Specification",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".emf",
-    "name": "Enhanced Windows Metafile",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".gif",
-    "name": "Graphical Interchange Format File",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".heic",
-    "name": "High-Efficiency Container Image",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".heif",
-    "name": "High-Efficiency Container Image",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".j2k",
-    "name": "JPEG 2000 Core Image File",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".jp2",
-    "name": "JPEG 2000 Core Image File",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".jpe",
-    "name": "JPEG Image",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".jpeg",
-    "name": "JPEG Image",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".jpf",
-    "name": "JPEG 2000 Core Image File",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".jpg",
-    "name": "JPEG Image",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".jpm",
-    "name": "JPEG 2000 Core Image File",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".jpx",
-    "name": "JPEG 2000 Core Image File",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".mj2",
-    "name": "JPEG 2000 Core Image File",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".png",
-    "name": "Portable Network Graphics",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".psd",
-    "name": "Adobe Photoshop Document",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".svg",
-    "name": "A svg file",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".tif",
-    "name": "GeoTIFF Image",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".tiff",
-    "name": "Tagged Image File Format",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".webp",
-    "name": "WebP Image",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".wmf",
-    "name": "Windows Metafile",
-    "category": "Image",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".one",
-    "name": "Microsoft OneNote File Format",
-    "category": "OneNote",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".mpp",
-    "name": "Microsoft Project File",
-    "category": "Other",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".mpt",
-    "name": "Microsoft Project Template File",
-    "category": "Other",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".torrent",
-    "name": "BitTorrent File",
-    "category": "Other",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".vcf",
-    "name": "Virtual Card Format",
-    "category": "Other",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".vcr",
-    "name": "Virtual Card Format",
-    "category": "Other",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".pdf",
-    "name": "Portable Document Format",
-    "category": "Pdf",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".pot",
-    "name": "Microsoft PowerPoint 97-2003 Presentation",
-    "category": "PowerPoint",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".potm",
-    "name": "Microsoft PowerPoint 97-2003 Macro-Enabled Presentation Template",
-    "category": "PowerPoint",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".potx",
-    "name": "Microsoft PowerPoint Open XML Presentation Template",
-    "category": "PowerPoint",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".pps",
-    "name": "Microsoft PowerPoint Presentation",
-    "category": "PowerPoint",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".ppsm",
-    "name": "Microsoft PowerPoint 2007—2013 Macro-Enabled Presentation",
-    "category": "PowerPoint",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".ppsx",
-    "name": "Microsoft PowerPoint Open XML Slide Show",
-    "category": "PowerPoint",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".ppt",
-    "name": "Microsoft PowerPoint Presentation",
-    "category": "PowerPoint",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".pptm",
-    "name": "Microsoft PowerPoint 2007—2013 Macro-Enabled Open XML Presentation",
-    "category": "PowerPoint",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".pptx",
-    "name": "Microsoft PowerPoint Open XML Presentation",
-    "category": "PowerPoint",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".3ds",
-    "name": "3DS File Format",
-    "category": "ThreeD",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "❌",
-      "Remove": "❌"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ❌ | Remove: ❌"
-  },
-  {
-    "ext": ".dae",
-    "name": "Dae File Format",
-    "category": "ThreeD",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".fbx",
-    "name": "Fbx File Format",
-    "category": "ThreeD",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".gltf",
-    "name": "gLFT File Format",
-    "category": "ThreeD",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".stl",
-    "name": "Stl File Format",
-    "category": "ThreeD",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "❌",
-      "Remove": "❌"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ❌ | Remove: ❌"
-  },
-  {
-    "ext": ".asf",
-    "name": "Advanced Systems Format File",
-    "category": "Video",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".avi",
-    "name": "Audio Video Interleave File",
-    "category": "Video",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".flv",
-    "name": "Animate Video File",
-    "category": "Video",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".mk3d",
-    "name": "Matroska 3D Video File",
-    "category": "Video",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".mka",
-    "name": "Matroska Audio File",
-    "category": "Video",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".mkv",
-    "name": "Matroska Video File",
-    "category": "Video",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".mov",
-    "name": "Apple QuickTime Movie",
-    "category": "Video",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".qt",
-    "name": "Apple QuickTime Movie",
-    "category": "Video",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".webm",
-    "name": "Matroska Video File",
-    "category": "Video",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".vdx",
-    "name": "Visio Drawing XML File",
-    "category": "Visio",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".vsd",
-    "name": "Visio Drawing File",
-    "category": "Visio",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".vsdx",
-    "name": "Visio Drawing",
-    "category": "Visio",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".vss",
-    "name": "Visio Stencil File",
-    "category": "Visio",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".vsx",
-    "name": "Visio Stencil XML File",
-    "category": "Visio",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".vtx",
-    "name": "Visio Drawing Template File",
-    "category": "Visio",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".doc",
-    "name": "Microsoft Word Document",
-    "category": "Word",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".docm",
-    "name": "Microsoft Word Open XML Macro-Enabled Document",
-    "category": "Word",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".docx",
-    "name": "Microsoft Word Open XML Document",
-    "category": "Word",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".dot",
-    "name": "Microsoft Word Document Template",
-    "category": "Word",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".dotm",
-    "name": "Microsoft Word Open XML Macro-Enabled Document Template",
-    "category": "Word",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".dotx",
-    "name": "Microsoft Word Open XML Document Template",
-    "category": "Word",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  },
-  {
-    "ext": ".odt",
-    "name": "OpenDocument Text",
-    "category": "Word",
-    "support": {
-      "AutoDetection": "✅",
-      "Read": "✅",
-      "Edit": "✅",
-      "Remove": "✅"
-    },
-    "supportSummary": "AutoDetection: ✅ | Read: ✅ | Edit: ✅ | Remove: ✅"
-  }
-];
-
-    function performSearch(query) {
-        if (!query || query.length < 2) {
-            searchResults.style.display = 'none';
-            return;
-        }
-        query = query.toLowerCase();
-        const matches = formats.filter(format =>
-            format.ext.toLowerCase().includes(query) ||
-            format.name.toLowerCase().includes(query) ||
-            format.category.toLowerCase().includes(query)
-        );
-        if (matches.length > 0) {
-            resultsList.innerHTML = matches.map(match => `
-                <div style="padding: 8px; margin: 5px 0; background: #f0f8ff; border-left: 3px solid #007bff; border-radius: 4px;">
-                    <strong>${match.ext}</strong> - ${match.name}
-                    <br><small>Category: ${match.category} | ${match.supportSummary}</small>
-                </div>
-            `).join('');
-            searchResults.style.display = 'block';
-        } else {
-            resultsList.innerHTML = '<div style="padding: 8px; color: #666;">No formats found matching your search.</div>';
-            searchResults.style.display = 'block';
-        }
-    }
-
-    searchInput.addEventListener('input', function(e) {
-        performSearch(e.target.value);
-    });
-
-    searchInput.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-            searchResults.style.display = 'none';
-            searchInput.value = '';
-        }
-    });
-
-    document.addEventListener('click', function(e) {
-        if (!e.target.closest('#formatSearch') && !e.target.closest('#searchResults')) {
-            searchResults.style.display = 'none';
-        }
-    });
-});
-</script>
+Refer to the following help topics for details on how to manage the metadata of these formats: [Working with TORRENT files](/metadata/net/working-with-torrent-files/), [Working with vCard metadata](/metadata/net/working-with-vcard-metadata/).
