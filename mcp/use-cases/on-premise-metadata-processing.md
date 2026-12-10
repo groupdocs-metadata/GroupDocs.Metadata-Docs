@@ -57,10 +57,10 @@ docker run --rm -i --user "$(id -u):$(id -g)" \
   -v /srv/licenses:/license:ro \
   -e GROUPDOCS_MCP_STORAGE_PATH=/data \
   -e GROUPDOCS_LICENSE_PATH=/license/GroupDocs.Metadata.lic \
-  ghcr.io/groupdocs-metadata/metadata-net-mcp:26.9.0
+  ghcr.io/groupdocs-metadata/metadata-net-mcp:26.12.1
 ```
 
-* Pin the tag (`:26.9.0`, not `:latest`).
+* Pin the tag (`:26.12.1`, not `:latest`).
 * `--user "$(id -u):$(id -g)"` (Linux) lets the container, which runs as a non-root user, write into a folder you own. A JSON client config runs no shell to expand it — write the numbers: `"--user", "1000:1000"`.
 * Licence read-only; mount only the folders the agent should reach.
 * Multi-arch images (linux/amd64 + linux/arm64) with all native dependencies included.

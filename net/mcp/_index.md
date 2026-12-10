@@ -15,7 +15,7 @@ Everything needed to **install and run** the GroupDocs.Metadata MCP server on th
 
 | The .NET build at a glance | |
 |---|---|
-| Package | [`GroupDocs.Metadata.Mcp`](https://www.nuget.org/packages/GroupDocs.Metadata.Mcp) (current **26.9.0**) |
+| Package | [`GroupDocs.Metadata.Mcp`](https://www.nuget.org/packages/GroupDocs.Metadata.Mcp) (current **26.12.1**) |
 | One-command run | `dnx GroupDocs.Metadata.Mcp --yes` |
 | Container images | `ghcr.io/groupdocs-metadata/metadata-net-mcp` · `groupdocs/metadata-net-mcp` |
 | Prerequisites | [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) for the NuGet channel, or Docker |

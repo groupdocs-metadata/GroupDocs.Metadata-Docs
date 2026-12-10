@@ -7,7 +7,7 @@ description: "The search_metadata MCP tool returns only the metadata properties 
 keywords: search_metadata MCP tool, find metadata property, filter document properties AI, metadata search agent
 productName: GroupDocs.Metadata MCP Server
 generated: true
-serverVersion: 26.9.0
+serverVersion: 26.12.1
 toc: True
 ---
 

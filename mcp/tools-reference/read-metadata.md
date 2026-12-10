@@ -7,7 +7,7 @@ description: "The read_metadata MCP tool reads every metadata property from a do
 keywords: read_metadata MCP tool, read document properties AI, EXIF reader MCP, XMP metadata agent
 productName: GroupDocs.Metadata MCP Server
 generated: true
-serverVersion: 26.9.0
+serverVersion: 26.12.1
 toc: True
 ---
 

@@ -115,8 +115,8 @@ Ask your agent *"what is the license status of the metadata server?"*. The [`get
   "licensed": true,
   "source": "metered-keys",
   "consumption": { "quantity": 1234.5678, "credit": 9642.0 },
-  "server": { "name": "GroupDocs.Metadata.Mcp", "version": "26.9.0" },
-  "engine": { "name": "GroupDocs.Metadata", "version": "26.6" }
+  "server": { "name": "GroupDocs.Metadata.Mcp", "version": "26.12.1" },
+  "engine": { "name": "GroupDocs.Metadata", "version": "26.11" }
 }
 ```
 

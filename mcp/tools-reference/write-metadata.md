@@ -7,7 +7,7 @@ description: "The write_metadata MCP tool sets, changes, or adds a single metada
 keywords: write_metadata MCP tool, set document author AI, edit document properties agent, add title metadata MCP
 productName: GroupDocs.Metadata MCP Server
 generated: true
-serverVersion: 26.9.0
+serverVersion: 26.12.1
 toc: True
 ---
 

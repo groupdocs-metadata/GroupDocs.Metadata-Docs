@@ -97,5 +97,6 @@ Every application shows a few properties for its own format. Choose this server 
 
 * [Quick start]({{< ref "metadata/mcp/getting-started/_index.md" >}}) · [Use cases]({{< ref "metadata/mcp/use-cases/_index.md" >}}) · [Troubleshooting & FAQ]({{< ref "metadata/mcp/troubleshooting-faq.md" >}})
 * GitHub: [server source](https://github.com/groupdocs-metadata/GroupDocs.Metadata.Mcp) · [installer](https://github.com/groupdocs/GroupDocs.Mcp.Installer) · [integration tests](https://github.com/groupdocs-metadata/GroupDocs.Metadata.Mcp.Tests)
-* [NuGet package](https://www.nuget.org/packages/GroupDocs.Metadata.Mcp) · [Docker image](https://github.com/orgs/groupdocs-metadata/packages/container/package/metadata-net-mcp) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.groupdocs-metadata/groupdocs-metadata-mcp)
+* [Product page](https://products.groupdocs.com/metadata/mcp/) · [NuGet package](https://www.nuget.org/packages/GroupDocs.Metadata.Mcp) · [Docker image](https://github.com/orgs/groupdocs-metadata/packages/container/package/metadata-net-mcp) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.groupdocs-metadata/groupdocs-metadata-mcp)
+* [Other GroupDocs MCP servers](https://docs.groupdocs.com/total/mcp/servers/) — every server with its version, install command and links
 * Questions: [Metadata forum](https://forum.groupdocs.com/c/metadata/9)

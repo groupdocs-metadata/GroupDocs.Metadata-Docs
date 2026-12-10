@@ -7,7 +7,7 @@ description: "The remove_metadata MCP tool strips metadata from a document — e
 keywords: remove_metadata MCP tool, strip metadata before sharing, clean document properties AI, remove EXIF GPS agent
 productName: GroupDocs.Metadata MCP Server
 generated: true
-serverVersion: 26.9.0
+serverVersion: 26.12.1
 toc: True
 ---
 

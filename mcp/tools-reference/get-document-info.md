@@ -7,7 +7,7 @@ description: "The get_document_info MCP tool returns file type, size, page count
 keywords: get_document_info MCP, check if document encrypted, file type page count MCP, lightweight document check
 productName: GroupDocs.Metadata MCP Server
 generated: true
-serverVersion: 26.9.0
+serverVersion: 26.12.1
 toc: True
 ---
 
