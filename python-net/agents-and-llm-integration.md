@@ -75,6 +75,16 @@ To connect your AI tool to the MCP server, add the GroupDocs endpoint to your MC
 
 See [https://docs.groupdocs.com/mcp](https://docs.groupdocs.com/mcp) for full setup instructions and the list of available tools.
 
+### GroupDocs.Metadata MCP server
+
+The documentation server helps an agent write code. The [GroupDocs.Metadata MCP server](https://docs.groupdocs.com/metadata/mcp/) is a separate tool for the opposite case: the agent itself works with a document's metadata. It reads, searches, sets and removes the properties of a PDF, Office, image, audio or video file on your machine, so an agent can answer who wrote a file or whether a photo carries GPS coordinates, or strip a document before it is shared, with nothing uploaded. Run it with Docker, or with `dnx GroupDocs.Metadata.Mcp --yes` when the .NET 10 SDK is installed:
+
+```bash
+docker run --rm -i -v $(pwd)/documents:/data ghcr.io/groupdocs-metadata/metadata-net-mcp:latest
+```
+
+Use the documentation server when an agent writes Python code against this library, and the Metadata MCP server when the agent works with documents. [SDK, Cloud or MCP?]({{< ref "metadata/python-net/sdk-cloud-mcp.md" >}}) compares the options.
+
 ## AGENTS.md — built into the package
 
 The `groupdocs-metadata-net` pip package includes an `AGENTS.md` file at `groupdocs/metadata/AGENTS.md`. AI coding assistants that scan installed packages (such as Claude Code, Cursor, and GitHub Copilot) can automatically discover the API surface, usage patterns, and troubleshooting tips.
@@ -475,3 +485,4 @@ The wheel tags state these floors (`manylinux_2_27_x86_64`, `macosx_12_0_x86_64`
 - [Quick Start Guide]({{< ref "metadata/python-net/getting-started/quick-start-guide" >}}) — your first metadata script in five minutes
 - [Developer Guide]({{< ref "metadata/python-net/developer-guide" >}}) — runnable examples for every API surface
 - [API Reference](https://reference.groupdocs.com/metadata/python-net) — full class and method documentation
+- [SDK, Cloud or MCP?]({{< ref "metadata/python-net/sdk-cloud-mcp.md" >}}) - which GroupDocs.Metadata product line fits your project

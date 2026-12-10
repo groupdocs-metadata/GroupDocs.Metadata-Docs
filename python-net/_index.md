@@ -102,6 +102,10 @@ GroupDocs.Metadata supports 110+ file formats across documents, spreadsheets, pr
 
 The [Developer Guide]({{< ref "metadata/python-net/developer-guide/_index.md" >}}) provides runnable code examples for every API feature: reading, searching, setting, adding, and removing properties, the EXIF, IPTC, and XMP standards, loading and saving files, and exporting metadata.
 
+## AI Agents & LLM Integration
+
+Using an AI coding assistant? The [AI Agents & LLM Integration]({{< ref "metadata/python-net/agents-and-llm-integration.md" >}}) page covers the bundled `AGENTS.md` reference, the GroupDocs MCP servers, and machine-readable documentation. [SDK, Cloud or MCP?]({{< ref "metadata/python-net/sdk-cloud-mcp.md" >}}) compares the ways to work with metadata from Python.
+
 ## Technical Support
 
 If you experience any issues or have suggestions, visit the [Technical Support]({{< ref "metadata/python-net/technical-support.md" >}}) page. The [free support forum](https://forum.groupdocs.com/c/metadata) is also available for questions answered directly by the development team.
