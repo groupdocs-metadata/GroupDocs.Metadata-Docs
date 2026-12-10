@@ -1,0 +1,23 @@
+{
+  "file": "metadata/net/_preview/eb4c233fb78c9127.xls",
+  "fileName": "input.xls",
+  "fileType": "xls",
+  "canPrint": false,
+  "searchTerm": null,
+  "pages": [
+    {
+      "number": 1,
+      "width": 793,
+      "height": 1122,
+      "pageUrl": "/metadata/net/_preview/eb4c233fb78c9127.xls/page-1.png",
+      "thumbUrl": "/metadata/net/_preview/eb4c233fb78c9127.xls/page-1.png"
+    },
+    {
+      "number": 2,
+      "width": 793,
+      "height": 1122,
+      "pageUrl": "/metadata/net/_preview/eb4c233fb78c9127.xls/page-2.png",
+      "thumbUrl": "/metadata/net/_preview/eb4c233fb78c9127.xls/page-2.png"
+    }
+  ]
+}

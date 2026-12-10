@@ -1,0 +1,19 @@
+Title
+Opening week prices
+Author
+Mateo Silva
+Copyright
+(C) 2026 Harbor Lane Provisions
+Creation Time
+2026-11-30T10:00:00Z
+Software
+Harbor Lane Press Kit 1.0
+Comment
+Prices valid at the North Pier trade counter from 1 to 7 December 2026. Trade customers only; volume discounts on request.
+Deflate
+Description
+Tableau des prix de la semaine d'ouverture, comptoir de North Pier
+Deflate
+False
+fr
+Description

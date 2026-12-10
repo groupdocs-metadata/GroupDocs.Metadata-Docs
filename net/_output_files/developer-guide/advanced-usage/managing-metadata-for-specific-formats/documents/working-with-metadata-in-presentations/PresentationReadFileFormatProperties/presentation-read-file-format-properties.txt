@@ -1,0 +1,4 @@
+Presentation
+Pptx
+application/vnd.openxmlformats-officedocument.presentationml.presentation
+.pptx

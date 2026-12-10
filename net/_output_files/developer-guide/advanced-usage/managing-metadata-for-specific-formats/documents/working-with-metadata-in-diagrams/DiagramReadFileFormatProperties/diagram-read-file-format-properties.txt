@@ -1,0 +1,4 @@
+Diagram
+Vdx
+application/vnd.visio
+.vdx

@@ -25,40 +25,69 @@ The following steps show how to read the ID3v2 tag in an MP3 file.
 3.  Get the ID3v2 tag by using the [Mp3RootPackage.ID3V2](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.audio/mp3rootpackage/properties/id3v2)property
 4.  If the ID3v2 tag is not null then check for all of its properties
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Audio.MP3.MP3ReadID3V2Tag**
 
+{{< tabs "mp3-read-id3-v2-tag" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.MP3WithID3V2))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Audio;
+// ...
+
+using (Metadata metadata = new Metadata("id3v2.mp3"))
 {
-	var root = metadata.GetRootPackage<MP3RootPackage>();
-	if (root.ID3V2 != null)
-	{
-		Console.WriteLine(root.ID3V2.Album);
-		Console.WriteLine(root.ID3V2.Artist);
-		Console.WriteLine(root.ID3V2.Band);
-		Console.WriteLine(root.ID3V2.Title);
-		Console.WriteLine(root.ID3V2.Composers);
-		Console.WriteLine(root.ID3V2.Copyright);
-		Console.WriteLine(root.ID3V2.Publisher);
-		Console.WriteLine(root.ID3V2.OriginalAlbum);
-		Console.WriteLine(root.ID3V2.MusicalKey);
+    var root = metadata.GetRootPackage<MP3RootPackage>();
+    if (root.ID3V2 != null)
+    {
+        Console.WriteLine(root.ID3V2.Album);
+        Console.WriteLine(root.ID3V2.Artist);
+        Console.WriteLine(root.ID3V2.Band);
+        Console.WriteLine(root.ID3V2.Title);
+        Console.WriteLine(root.ID3V2.Composers);
+        Console.WriteLine(root.ID3V2.Copyright);
+        Console.WriteLine(root.ID3V2.Publisher);
+        Console.WriteLine(root.ID3V2.OriginalAlbum);
+        Console.WriteLine(root.ID3V2.MusicalKey);
 
-		if (root.ID3V2.AttachedPictures != null)
-		{
-			foreach (var attachedPicture in root.ID3V2.AttachedPictures)
-			{
-				Console.WriteLine(attachedPicture.AttachedPictureType);
-				Console.WriteLine(attachedPicture.MimeType);
-				Console.WriteLine(attachedPicture.Description);
+        if (root.ID3V2.AttachedPictures != null)
+        {
+            foreach (var attachedPicture in root.ID3V2.AttachedPictures)
+            {
+                Console.WriteLine(attachedPicture.AttachedPictureType);
+                Console.WriteLine(attachedPicture.MimeType);
+                Console.WriteLine(attachedPicture.Description);
 
-				// ...
-			}
-		}
+                // ...
+            }
+        }
 
-		// ...
-	}
+        // ...
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "id3v2.mp3" >}}
+{{< tab-text >}}
+`id3v2.mp3` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/working-with-mp3-metadata/handling-the-id3v2-tag/id3v2.mp3) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "mp3-read-id3-v2-tag.txt" >}}  
+```text
+North Pier opening
+Ruth Okafor
+Harbor Lane Provisions
+Dock memo, opening day
+Ruth Okafor/Noor Haddad
+(C) 2026 Harbor Lane Provisions
+Harbor Lane Provisions
+North Pier voice memos
+C
+CoverFront
+[TRUNCATED]
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/working-with-mp3-metadata/handling-the-id3v2-tag/Mp3ReadId3V2Tag/mp3-read-id3-v2-tag.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Updating an ID3v2 tag
 
@@ -74,44 +103,80 @@ The following are the steps to update the ID3v2 tag in an MP3 file.
 
 The following code snippet shows how to update the ID3v2 tag in an MP3 file.
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Audio.MP3.MP3UpdateID3V2Tag**
 
+{{< tabs "mp3-update-id3-v2-tag" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.MP3WithID3V2))
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Audio;
+// ...
+
+using (Metadata metadata = new Metadata("id3v2.mp3"))
 {
-	var root = metadata.GetRootPackage<MP3RootPackage>();
-	if (root.ID3V2 == null)
-	{
-		root.ID3V2 = new ID3V2Tag();
-	}
+    var root = metadata.GetRootPackage<MP3RootPackage>();
+    if (root.ID3V2 == null)
+    {
+        root.ID3V2 = new ID3V2Tag();
+    }
 
-	root.ID3V2.Album = "test album";
-	root.ID3V2.Artist = "test artist";
-	root.ID3V2.Band = "test band";
-	root.ID3V2.TrackNumber = "1";
-	root.ID3V2.MusicalKey = "C#";
-	root.ID3V2.Title = "code sample";
-	root.ID3V2.Date = "2019";
+    root.ID3V2.Album = "test album";
+    root.ID3V2.Artist = "test artist";
+    root.ID3V2.Band = "test band";
+    root.ID3V2.TrackNumber = "1";
+    root.ID3V2.MusicalKey = "C#";
+    root.ID3V2.Title = "code sample";
+    root.ID3V2.Date = "2019";
 
-	// ...
-	metadata.Save(Constants.OutputMp3);
+    // ...
+    metadata.Save("./output.mp3");
 }
 ```
+{{< /tab >}}
+{{< tab "id3v2.mp3" >}}
+{{< tab-text >}}
+`id3v2.mp3` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/working-with-mp3-metadata/handling-the-id3v2-tag/id3v2.mp3) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.mp3" >}}  
+```text
+Binary file (MP3, 91 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/working-with-mp3-metadata/handling-the-id3v2-tag/Mp3UpdateId3V2Tag/output.mp3)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Removing an ID3v2 tag
 
 To remove the ID3v2 tag from an MP3 audio just assign null to the [Mp3RootPackage.ID3V2](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.audio/mp3rootpackage/properties/id3v2) property. The code sample below shows how to remove the ID3v2 tag from an MP3 file.
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Audio.MP3.MP3RemoveID3V2Tag**
 
+{{< tabs "mp3-remove-id3-v2-tag" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.MP3WithID3V2))
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Audio;
+// ...
+
+using (Metadata metadata = new Metadata("id3v2.mp3"))
 {
-	var root = metadata.GetRootPackage<MP3RootPackage>();
-	root.ID3V2 = null;
-	metadata.Save(Constants.OutputMp3);
+    var root = metadata.GetRootPackage<MP3RootPackage>();
+    root.ID3V2 = null;
+    metadata.Save("./output.mp3");
 }
 ```
+{{< /tab >}}
+{{< tab "id3v2.mp3" >}}
+{{< tab-text >}}
+`id3v2.mp3` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/working-with-mp3-metadata/handling-the-id3v2-tag/id3v2.mp3) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.mp3" >}}  
+```text
+Binary file (MP3, 86 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/working-with-mp3-metadata/handling-the-id3v2-tag/Mp3RemoveId3V2Tag/output.mp3)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

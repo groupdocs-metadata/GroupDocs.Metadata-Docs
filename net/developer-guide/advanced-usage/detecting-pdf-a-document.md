@@ -27,24 +27,37 @@ The following steps and C# code sample below show **how to detect PDF/A type of 
 2.  Extract the root metadata package
 3.  Read the [PdfAVersion](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.document/pdftypepackage/properties/pdfaversion) property from the [FileType](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.document/pdfrootpackage/properties/filetype) package
 
-**AdvancedUsage.DetectingPdfADocument**
 
+{{< tabs "detecting-pdf-a-document" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputPdf))
-{
-	var root = metadata.GetRootPackage<PdfRootPackage>();
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Document;
+// ...
 
-	if (root.FileType.PdfAVersion != PdfAVersion.None)
-	{
-		Console.WriteLine("The document is PDF/A compliant.");
-		Console.WriteLine("PDF/A version: {0}", root.FileType.PdfAVersion);
-	}
-	else
-	{
-		Console.WriteLine("The document is not PDF/A compliant.");
-	}
+using (Metadata metadata = new Metadata("input.pdf"))
+{
+    var root = metadata.GetRootPackage<PdfRootPackage>();
+
+    if (root.FileType.PdfAVersion != PdfAVersion.None)
+    {
+        Console.WriteLine("The document is PDF/A compliant.");
+        Console.WriteLine("PDF/A version: {0}", root.FileType.PdfAVersion);
+    }
+    else
+    {
+        Console.WriteLine("The document is not PDF/A compliant.");
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "input.pdf" >}}
+{{< tab-text >}}
+`input.pdf` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/detecting-pdf-a-document/input.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}
 
 The [PdfAVersion](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.document/pdftypepackage/properties/pdfaversion) property returns one of the predefined [PdfAVersion](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.document/pdfaversion) enumeration values, for example `PdfA1a`, `PdfA1b`, `PdfA2a`, `PdfA2b`, `PdfA2u`, `PdfA3a`, `PdfA3b`, `PdfA3u`, or `None` when the document does not conform to any PDF/A standard.
 
@@ -52,19 +65,32 @@ The [PdfAVersion](https://reference.groupdocs.com/net/metadata/groupdocs.metadat
 
 The code sample below shows how to retrieve detailed PDF/A conformance information alongside general PDF file format properties.
 
-**AdvancedUsage.DetectingPdfADocumentWithFileFormatInfo**
 
+{{< tabs "detecting-pdf-a-document-with-file-format-info" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputPdf))
-{
-	var root = metadata.GetRootPackage<PdfRootPackage>();
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Document;
+// ...
 
-	Console.WriteLine("File format : {0}", root.FileType.FileFormat);
-	Console.WriteLine("PDF version : {0}", root.FileType.Version);
-	Console.WriteLine("MIME type   : {0}", root.FileType.MimeType);
-	Console.WriteLine("PDF/A version: {0}", root.FileType.PdfAVersion);
+using (Metadata metadata = new Metadata("input.pdf"))
+{
+    var root = metadata.GetRootPackage<PdfRootPackage>();
+
+    Console.WriteLine("File format : {0}", root.FileType.FileFormat);
+    Console.WriteLine("PDF version : {0}", root.FileType.Version);
+    Console.WriteLine("MIME type   : {0}", root.FileType.MimeType);
+    Console.WriteLine("PDF/A version: {0}", root.FileType.PdfAVersion);
 }
 ```
+{{< /tab >}}
+{{< tab "input.pdf" >}}
+{{< tab-text >}}
+`input.pdf` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/detecting-pdf-a-document/input.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}
 
 {{< alert style="info" >}}
 PDF/A conformance information is stored in the document's XMP metadata under the `pdfaid` namespace. GroupDocs.Metadata reads this information automatically and exposes it through the `PdfAVersion` property, so you do not need to parse the XMP stream manually.

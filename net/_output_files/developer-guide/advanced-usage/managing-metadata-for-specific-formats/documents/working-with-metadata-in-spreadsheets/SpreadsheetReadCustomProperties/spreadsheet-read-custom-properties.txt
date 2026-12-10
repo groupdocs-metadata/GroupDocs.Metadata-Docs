@@ -1,0 +1,7 @@
+Region = Port Ellery coast
+Quarter = 4
+Final = False
+ReportOwner = Mateo Silva
+ReviewDate = 2026-12-15T09:30:00
+Text, ReportOwner = Mateo Silva
+DateTime, ReviewDate = 2026-12-15T09:30:00

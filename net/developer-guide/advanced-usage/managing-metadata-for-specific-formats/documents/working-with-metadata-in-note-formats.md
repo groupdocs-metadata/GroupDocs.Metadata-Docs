@@ -18,34 +18,69 @@ The inspection feature that is introduced in this section doesn't work with meta
 2.  Extract the root metadata package
 3.  Use the [InspectionPackage](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.document/noterootpackage/properties/inspectionpackage) property to inspect the document
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Document.Note.<WBR>NoteReadInspectionProperties**
 
+{{< tabs "note-read-inspection-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputOne))
-{
-	var root = metadata.GetRootPackage<NoteRootPackage>();
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Document;
+// ...
 
-	if (root.InspectionPackage.Pages != null)
-	{
-		foreach (var page in root.InspectionPackage.Pages)
-		{
-			Console.WriteLine(page.Title);
-			Console.WriteLine(page.Author);
-			Console.WriteLine(page.CreationTime);
-			Console.WriteLine(page.LastModificationTime);
-		}
-	}
+using (Metadata metadata = new Metadata("input.one"))
+{
+    var root = metadata.GetRootPackage<NoteRootPackage>();
+
+    if (root.InspectionPackage.Pages != null)
+    {
+        foreach (var page in root.InspectionPackage.Pages)
+        {
+            Console.WriteLine(page.Title);
+            Console.WriteLine(page.Author);
+            Console.WriteLine(page.CreationTime);
+            Console.WriteLine(page.LastModificationTime);
+        }
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "input.one" >}}
+{{< tab-text >}}
+`input.one` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-note-formats/input.one) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "note-read-inspection-properties.txt" >}}  
+```text
+Snag list
+Ruth Okafor
+11/27/2026 9:00:00 AM
+11/27/2026 3:00:00 PM
+Deliveries
+Ruth Okafor
+11/30/2026 7:30:00 AM
+11/30/2026 1:30:00 PM
+Opening-day handover
+Ruth Okafor
+[TRUNCATED]
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-note-formats/NoteReadInspectionProperties/note-read-inspection-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Reading document statistics
 
 Most office applications are able to display simple text statistics for loaded documents. It can be an estimated word count, page count, character count, etc. The GroupDocs.Metadata API provides similar functionality for some document formats. The following code sample demonstrates how to obtain the text statistics for a Note document.
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Document.Note.<WBR>NoteReadDocumentStatistics**
 
+{{< tabs "note-read-document-statistics" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputOne))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Document;
+// ...
+
+using (Metadata metadata = new Metadata("input.one"))
 {
     var root = metadata.GetRootPackage<NoteRootPackage>();
     Console.WriteLine(root.DocumentStatistics.CharacterCount);
@@ -53,6 +88,21 @@ using (Metadata metadata = new Metadata(Constants.InputOne))
     Console.WriteLine(root.DocumentStatistics.WordCount);
 }
 ```
+{{< /tab >}}
+{{< tab "input.one" >}}
+{{< tab-text >}}
+`input.one` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-note-formats/input.one) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "note-read-document-statistics.txt" >}}  
+```text
+520
+3
+96
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-note-formats/NoteReadDocumentStatistics/note-read-document-statistics.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

@@ -24,39 +24,68 @@ To access IPTC metadata in a file of any supported format, GroupDocs.Metadata pr
 
 The following code snippet gets IPTC properties of a JPEG image and displays them on the screen. 
 
-**AdvancedUsage.WorkingWithMetadataStandards.<WBR>Iptc.ReadBasicIptcProperties**
 
+{{< tabs "read-basic-iptc-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.JpegWithIptc))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Standards.Iptc;
+// ...
+
+using (Metadata metadata = new Metadata("iptc.jpg"))
 {
-	IIptc root = metadata.GetRootPackage() as IIptc;
-	if (root != null && root.IptcPackage != null)
-	{
-		if (root.IptcPackage.EnvelopeRecord != null)
-		{
-			Console.WriteLine(root.IptcPackage.EnvelopeRecord.DateSent);
-			Console.WriteLine(root.IptcPackage.EnvelopeRecord.Destination);
-			Console.WriteLine(root.IptcPackage.EnvelopeRecord.FileFormat);
-			Console.WriteLine(root.IptcPackage.EnvelopeRecord.FileFormatVersion);
+    IIptc root = metadata.GetRootPackage() as IIptc;
+    if (root != null && root.IptcPackage != null)
+    {
+        if (root.IptcPackage.EnvelopeRecord != null)
+        {
+            Console.WriteLine(root.IptcPackage.EnvelopeRecord.DateSent);
+            Console.WriteLine(root.IptcPackage.EnvelopeRecord.Destination);
+            Console.WriteLine(root.IptcPackage.EnvelopeRecord.FileFormat);
+            Console.WriteLine(root.IptcPackage.EnvelopeRecord.FileFormatVersion);
 
-			// ...
-		}
+            // ...
+        }
 
-		if (root.IptcPackage.ApplicationRecord != null)
-		{
-			Console.WriteLine(root.IptcPackage.ApplicationRecord.Headline);
-			Console.WriteLine(root.IptcPackage.ApplicationRecord.ByLine);
-			Console.WriteLine(root.IptcPackage.ApplicationRecord.ByLineTitle);
-			Console.WriteLine(root.IptcPackage.ApplicationRecord.CaptionAbstract);
-			Console.WriteLine(root.IptcPackage.ApplicationRecord.City);
-			Console.WriteLine(root.IptcPackage.ApplicationRecord.DateCreated);
-			Console.WriteLine(root.IptcPackage.ApplicationRecord.ReleaseDate);
+        if (root.IptcPackage.ApplicationRecord != null)
+        {
+            Console.WriteLine(root.IptcPackage.ApplicationRecord.Headline);
+            Console.WriteLine(root.IptcPackage.ApplicationRecord.ByLine);
+            Console.WriteLine(root.IptcPackage.ApplicationRecord.ByLineTitle);
+            Console.WriteLine(root.IptcPackage.ApplicationRecord.CaptionAbstract);
+            Console.WriteLine(root.IptcPackage.ApplicationRecord.City);
+            Console.WriteLine(root.IptcPackage.ApplicationRecord.DateCreated);
+            Console.WriteLine(root.IptcPackage.ApplicationRecord.ReleaseDate);
 
-			// ...
-		}
-	}
+            // ...
+        }
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "iptc.jpg" >}}
+{{< tab-text >}}
+`iptc.jpg` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/iptc.jpg) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "read-basic-iptc-properties.txt" >}}  
+```text
+12/16/2026 12:00:00 AM
+Port Ellery Times picture desk
+11
+2
+North Pier opens
+Noor Haddad
+Communications lead
+Produce crates ready for the first trucks at North Pier on opening day
+Port Ellery
+12/1/2026 12:00:00 AM
+[TRUNCATED]
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/ReadBasicIptcProperties/read-basic-iptc-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Reading all IPTC IIM datasets
 
@@ -66,10 +95,18 @@ In some cases, it's necessary to read all IPTC datasets (metadata properties) fr
 2.  Extract the IPTC metadata package using the [IIptc.IptcPackage](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.standards.iptc/iiptc/properties/iptcpackage) property
 3.  Iterate through all IPTC datasets
 
-**AdvancedUsage.WorkingWithMetadataStandards.<WBR>Iptc.ReadIptcDataSets**
 
+{{< tabs "read-iptc-data-sets" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.PsdWithIptc))
+using System;
+using System.Linq;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Common;
+using GroupDocs.Metadata.Standards.Iptc;
+// ...
+
+using (Metadata metadata = new Metadata("iptc.psd"))
 {
     IIptc root = metadata.GetRootPackage() as IIptc;
     if (root != null && root.IptcPackage != null)
@@ -89,12 +126,43 @@ using (Metadata metadata = new Metadata(Constants.PsdWithIptc))
             }
             else
             {
-                Console.WriteLine(dataSet.Value);
+                Console.WriteLine(Show(dataSet.Value));
             }
         }
     }
 }
+
+// An array prints as its type name (System.Int32[]), so print its items
+static object Show(PropertyValue value)
+{
+    if (value?.RawValue is byte[] bytes) return BitConverter.ToString(bytes);
+    if (value?.RawValue is Array array) return string.Join(", ", array.Cast<object>());
+    return value;
+}
 ```
+{{< /tab >}}
+{{< tab "iptc.psd" >}}
+{{< tab-text >}}
+`iptc.psd` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/iptc.psd) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "read-iptc-data-sets.txt" >}}  
+```text
+1
+0
+ModelVersion
+4
+1
+90
+CodedCharacterSet
+1B-25-47
+1
+5
+[TRUNCATED]
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/ReadIptcDataSets/read-iptc-data-sets.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Updating IPTC IIM properties
 
@@ -105,44 +173,63 @@ The GroupDocs.Metadata API facilitates the user to update IPTC metadata in a con
 3.  Assign values to desired IPTC properties
 4.  [Save]({{< ref "metadata/net/developer-guide/advanced-usage/saving-files/_index.md" >}}) the changes
 
-**AdvancedUsage.WorkingWithMetadataStandards.<WBR>Iptc.UpdateIptcProperties**
 
+{{< tabs "update-iptc-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputJpeg))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Standards.Iptc;
+// ...
+
+using (Metadata metadata = new Metadata("input.jpg"))
 {
-	IIptc root = metadata.GetRootPackage() as IIptc;
-	if (root != null)
-	{
-		// Set the IPTC package if it's missing
-		if (root.IptcPackage == null)
-		{
-			root.IptcPackage = new IptcRecordSet();
-		}
+    IIptc root = metadata.GetRootPackage() as IIptc;
+    if (root != null)
+    {
+        // Set the IPTC package if it's missing
+        if (root.IptcPackage == null)
+        {
+            root.IptcPackage = new IptcRecordSet();
+        }
 
-		if (root.IptcPackage.EnvelopeRecord == null)
-		{
-			root.IptcPackage.EnvelopeRecord = new IptcEnvelopeRecord();
-		}
-		root.IptcPackage.EnvelopeRecord.DateSent = DateTime.Now;
-		root.IptcPackage.EnvelopeRecord.ProductID = Guid.NewGuid().ToString();
+        if (root.IptcPackage.EnvelopeRecord == null)
+        {
+            root.IptcPackage.EnvelopeRecord = new IptcEnvelopeRecord();
+        }
+        root.IptcPackage.EnvelopeRecord.DateSent = DateTime.Now;
+        root.IptcPackage.EnvelopeRecord.ProductID = Guid.NewGuid().ToString();
 
-		// ...
+        // ...
 
-		if (root.IptcPackage.ApplicationRecord == null)
-		{
-			root.IptcPackage.ApplicationRecord = new IptcApplicationRecord();
-		}
-		root.IptcPackage.ApplicationRecord.ByLine = "GroupDocs";
-		root.IptcPackage.ApplicationRecord.Headline = "test";
-		root.IptcPackage.ApplicationRecord.ByLineTitle = "code sample";
-		root.IptcPackage.ApplicationRecord.ReleaseDate = DateTime.Today;
+        if (root.IptcPackage.ApplicationRecord == null)
+        {
+            root.IptcPackage.ApplicationRecord = new IptcApplicationRecord();
+        }
+        root.IptcPackage.ApplicationRecord.ByLine = "GroupDocs";
+        root.IptcPackage.ApplicationRecord.Headline = "test";
+        root.IptcPackage.ApplicationRecord.ByLineTitle = "code sample";
+        root.IptcPackage.ApplicationRecord.ReleaseDate = DateTime.Today;
 
-		// ...
+        // ...
 
-		metadata.Save(Constants.OutputJpeg);
-	}
+        metadata.Save("./output.jpg");
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "input.jpg" >}}
+{{< tab-text >}}
+`input.jpg` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/input.jpg) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.jpg" >}}  
+```text
+Binary file (JPG, 62 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/UpdateIptcProperties/output.jpg)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Adding or updating custom IPTC IIM datasets
 
@@ -154,39 +241,64 @@ The GroupDocs.Metadata API allows adding or updating custom datasets in an IPTC 
 4.  Add any number of custom datasets to the package (Please see the [IptcDataSet](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.standards.iptc/iptcdataset) class for more information)
 5.  [Save]({{< ref "metadata/net/developer-guide/advanced-usage/saving-files/_index.md" >}}) the changes
 
-**AdvancedUsage.WorkingWithMetadataStandards.<WBR>Iptc.SetCustomIptcDataSet**
 
+{{< tabs "set-custom-iptc-data-set" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.PsdWithIptc))
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Standards.Iptc;
+// ...
+
+using (Metadata metadata = new Metadata("iptc.psd"))
 {
-	IIptc root = metadata.GetRootPackage() as IIptc;
-	if (root != null)
-	{
-		// Set the IPTC package if it's missing
-		if (root.IptcPackage == null)
-		{
-			root.IptcPackage = new IptcRecordSet();
-		}
+    IIptc root = metadata.GetRootPackage() as IIptc;
+    if (root != null)
+    {
+        // Set the IPTC package if it's missing
+        if (root.IptcPackage == null)
+        {
+            root.IptcPackage = new IptcRecordSet();
+        }
 
-		// Add a know property using the DataSet API
-		root.IptcPackage.Set(new IptcDataSet((byte)IptcRecordType.ApplicationRecord, (byte)IptcApplicationRecordDataSet.BylineTitle, "test code sample"));
+        // Add a know property using the DataSet API
+        root.IptcPackage.Set(new IptcDataSet((byte)IptcRecordType.ApplicationRecord, (byte)IptcApplicationRecordDataSet.BylineTitle, "test code sample"));
 
-		// Add a custom IPTC DataSet
-		root.IptcPackage.Set(new IptcDataSet(255, 255, new byte[] { 1, 2, 3 }));
+        // Add a custom IPTC DataSet
+        root.IptcPackage.Set(new IptcDataSet(255, 255, new byte[] { 1, 2, 3 }));
 
-		metadata.Save(Constants.OutputPsd);
-	}
+        metadata.Save("./output.psd");
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "iptc.psd" >}}
+{{< tab-text >}}
+`iptc.psd` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/iptc.psd) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.psd" >}}  
+```text
+Binary file (PSD, 262 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/SetCustomIptcDataSet/output.psd)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Adding repeatable IPTC IIM datasets
 
 According to the [IPTC IIM specification](https://www.iptc.org/std/IIM/4.2/specification/IIMV4.2.pdf) some datasets can be added to a record multiple times. The code snippet below demonstrates how to add a repeatable dataset to a record.
 
-**AdvancedUsage.WorkingWithMetadataStandards.<WBR>Iptc.AddRepeatableIptcDataSet**
 
+{{< tabs "add-repeatable-iptc-data-set" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.PsdWithIptc))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Common;
+using GroupDocs.Metadata.Standards.Iptc;
+// ...
+
+using (Metadata metadata = new Metadata("iptc.psd"))
 {
     IIptc root = (IIptc)metadata.GetRootPackage();
     // Set the IPTC package if it's missing
@@ -197,38 +309,69 @@ using (Metadata metadata = new Metadata(Constants.PsdWithIptc))
     root.IptcPackage.Add(new IptcDataSet((byte)IptcRecordType.ApplicationRecord, (byte)IptcApplicationRecordDataSet.Keywords, "keyword 1"));
     root.IptcPackage.Add(new IptcDataSet((byte)IptcRecordType.ApplicationRecord, (byte)IptcApplicationRecordDataSet.Keywords, "keyword 2"));
     root.IptcPackage.Add(new IptcDataSet((byte)IptcRecordType.ApplicationRecord, (byte)IptcApplicationRecordDataSet.Keywords, "keyword 3"));
-    metadata.Save(Constants.OutputPsd);
+    metadata.Save("./output.psd");
 }
- 
+
 // Check the output file
-using (Metadata metadata = new Metadata(Constants.OutputPsd))
+using (Metadata metadata = new Metadata("./output.psd"))
 {
-    IIptc root = (IIptc)metadata.GetRootPackage();
-    var keywordsProperty = root.IptcPackage.ApplicationRecord[(byte)IptcApplicationRecordDataSet.Keywords];
+    IIptc saved = (IIptc)metadata.GetRootPackage();
+    var keywordsProperty = saved.IptcPackage.ApplicationRecord[(byte)IptcApplicationRecordDataSet.Keywords];
     foreach (var value in keywordsProperty.Value.ToArray<PropertyValue>())
     {
         Console.WriteLine(value);
     }
 }
 ```
+{{< /tab >}}
+{{< tab "iptc.psd" >}}
+{{< tab-text >}}
+`iptc.psd` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/iptc.psd) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.psd" >}}  
+```text
+Binary file (PSD, 262 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/AddRepeatableIptcDataSet/output.psd)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Removing IPTC IIM metadata
 
 To remove the IPTC package from a file just assign null to the [IIptc.IptcPackage](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.standards.iptc/iiptc/properties/iptcpackage) property. The code sample below shows how to remove IPTC metadata from a file.
 
-**AdvancedUsage.WorkingWithMetadataStandards.<WBR>Iptc.RemoveIptcMetadata**
 
+{{< tabs "remove-iptc-metadata" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.JpegWithIptc))
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Standards.Iptc;
+// ...
+
+using (Metadata metadata = new Metadata("iptc.jpg"))
 {
-	IIptc root = metadata.GetRootPackage() as IIptc;
-	if (root != null)
-	{
-		root.IptcPackage = null;
-		metadata.Save(Constants.OutputJpeg);
-	}
+    IIptc root = metadata.GetRootPackage() as IIptc;
+    if (root != null)
+    {
+        root.IptcPackage = null;
+        metadata.Save("./output.jpg");
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "iptc.jpg" >}}
+{{< tab-text >}}
+`iptc.jpg` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/iptc.jpg) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.jpg" >}}  
+```text
+Binary file (JPG, 82 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/RemoveIptcMetadata/output.jpg)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

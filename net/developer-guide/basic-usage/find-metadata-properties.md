@@ -25,22 +25,42 @@ The following steps and C# code sample below show **how to search for specific m
 3.  Pass the predicate to the [FindProperties](https://reference.groupdocs.com/net/metadata/groupdocs.metadata/metadata/methods/findproperties) method
 4.  Iterate through the found properties
 
-**BasicUsage.FindMetadataProperties**
 
+{{< tabs "find-metadata-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-// Constants.InputPptx is an absolute or relative path to your document. Ex: @"C:\Docs\source.pptx"
-using (Metadata metadata = new Metadata(Constants.InputPptx))
-{
-	// Fetch all the properties satisfying the predicate:
-	// property contains the name of the last document editor OR the date/time the document was last modified
-	var properties = metadata.FindProperties(p => p.Tags.Contains(Tags.Person.Editor) || p.Tags.Contains(Tags.Time.Modified));
+using System;
+using System.Linq;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Tagging;
+// ...
 
-	foreach (var property in properties)
-	{
-		Console.WriteLine("Property name: {0}, Property value: {1}", property.Name, property.Value);
-	}
+using (Metadata metadata = new Metadata("input.pptx"))
+{
+    // Fetch all the properties satisfying the predicate:
+    // property contains the name of the last document editor OR the date/time the document was last modified
+    var properties = metadata.FindProperties(p => p.Tags.Contains(Tags.Person.Editor) || p.Tags.Contains(Tags.Time.Modified));
+
+    foreach (var property in properties)
+    {
+        Console.WriteLine("Property name: {0}, Property value: {1}", property.Name, property.Value);
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "input.pptx" >}}
+{{< tab-text >}}
+`input.pptx` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/basic-usage/find-metadata-properties/input.pptx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "find-metadata-properties.txt" >}}  
+```text
+Property name: lastsavedby, Property value: Mateo Silva
+Property name: lastsavedtime, Property value: 11/30/2026 16:45:00
+```
+[Download full output](/metadata/net/_output_files/developer-guide/basic-usage/find-metadata-properties/FindMetadataProperties/find-metadata-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 As a result, we obtain all metadata properties containing the name of the person last edited the document and all properties that store the date/time the document was last edited.
 

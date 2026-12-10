@@ -1,0 +1,7 @@
+Gif
+89a
+LittleEndian
+image/gif
+.gif
+600
+150

@@ -10,21 +10,32 @@ hideChildren: False
 ---
 This example demonstrates how to load a password-protected document.
 
-**AdvancedUsage.LoadingFiles.LoadPasswordProtectedDocument**
 
+{{< tabs "load-password-protected-document" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Options;
+// ...
+
 // Specify the password
 var loadOptions = new LoadOptions
 {
-	Password = "123"
+    Password = "123"
 };
 
-// Constants.ProtectedDocx is an absolute or relative path to your document. Ex: @"C:\Docs\source.docx"
-using (var metadata = new Metadata(Constants.ProtectedDocx, loadOptions))
+using (var metadata = new Metadata("protected.docx", loadOptions))
 {
-	// Extract, edit or remove metadata here
+    // Extract, edit or remove metadata here
 }
 ```
+{{< /tab >}}
+{{< tab "protected.docx" >}}
+{{< tab-text >}}
+`protected.docx` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/loading-files/load-a-password-protected-document/protected.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

@@ -1,0 +1,30 @@
+noor.haddad@harborlane.example
+Press kit: North Pier distribution centre opens
+leah.morgan@portellerytimes.example
+press-release.pdf
+opening-photo.jpg
+X-Unsent = 1
+From = "Noor Haddad" <noor.haddad@harborlane.example>
+Subject = Press kit: North Pier distribution centre opens
+Date = Wed, 16 Dec 2026 09:00:00 +0000
+Message-ID = <press-kit-20261216.0900@harborlane.example>
+Priority = Normal
+X-Priority = Normal
+Importance = Normal
+To = "Leah Morgan" <leah.morgan@portellerytimes.example>
+Cc = "Harbor Lane press office" <press@harborlane.example>
+Reply-To = "Harbor Lane press office" <press@harborlane.example>
+Organization = Harbor Lane Provisions
+MIME-Version = 1.0
+Dear Leah,
+
+Please find attached our press release on the opening of the North Pier distribution centre, with a photo of the loading docks on opening day. More photos are in the press kit on our website.
+
+Grace Holloway is available for an interview this week.
+
+Best regards,
+Noor Haddad
+Communications lead, Harbor Lane Provisions
++1 555 0142 318
+
+12/16/2026 11:01:00 AM

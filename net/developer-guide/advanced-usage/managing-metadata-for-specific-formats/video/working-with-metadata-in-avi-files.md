@@ -19,34 +19,66 @@ The following are the steps to read the header of an AVI file.
 3.  Extract  the native metadata package using [AviRootPackage.Header](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.video/avirootpackage/properties/header)
 4.  Read the AVI header properties
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Video.Avi.AviReadHeaderProperties**
 
+{{< tabs "avi-read-header-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputAvi))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Video;
+// ...
+
+using (Metadata metadata = new Metadata("input.avi"))
 {
-	var root = metadata.GetRootPackage<AviRootPackage>();
+    var root = metadata.GetRootPackage<AviRootPackage>();
 
-	Console.WriteLine(root.Header.AviHeaderFlags);
-	Console.WriteLine(root.Header.Height);
-	Console.WriteLine(root.Header.Width);
-	Console.WriteLine(root.Header.TotalFrames);
-	Console.WriteLine(root.Header.InitialFrames);
-	Console.WriteLine(root.Header.MaxBytesPerSec);
-	Console.WriteLine(root.Header.PaddingGranularity);
-	Console.WriteLine(root.Header.Streams);
+    Console.WriteLine(root.Header.AviHeaderFlags);
+    Console.WriteLine(root.Header.Height);
+    Console.WriteLine(root.Header.Width);
+    Console.WriteLine(root.Header.TotalFrames);
+    Console.WriteLine(root.Header.InitialFrames);
+    Console.WriteLine(root.Header.MaxBytesPerSec);
+    Console.WriteLine(root.Header.PaddingGranularity);
+    Console.WriteLine(root.Header.Streams);
 
-	// ...
+    // ...
 }
 ```
+{{< /tab >}}
+{{< tab "input.avi" >}}
+{{< tab-text >}}
+`input.avi` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/video/working-with-metadata-in-avi-files/input.avi) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "avi-read-header-properties.txt" >}}  
+```text
+HasIndex, IsInterleaved, TrustCkType
+270
+480
+91
+0
+31000
+0
+2
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/video/working-with-metadata-in-avi-files/AviReadHeaderProperties/avi-read-header-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Extract RIFF INFO chunk metadata
 
 The AVI format is derived from the RIFF container which acts as a wrapper for various audio and video coding formats. As a derivative of RIFF, AVI files can be tagged with metadata in the INFO chunk. The chunk may include information such as the title of the work, the author, the creation date, and copyright information. Here is an example of how the RIFF INFO metadata can be extracted:
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Video.Avi.AviReadInfoMetadata**
 
+{{< tabs "avi-read-info-metadata" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputAvi))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Video;
+// ...
+
+using (Metadata metadata = new Metadata("input.avi"))
 {
     var root = metadata.GetRootPackage<AviRootPackage>();
     if (root.RiffInfoPackage != null)
@@ -58,11 +90,30 @@ using (Metadata metadata = new Metadata(Constants.InputAvi))
         Console.WriteLine(root.RiffInfoPackage.Software);
         Console.WriteLine(root.RiffInfoPackage.Engineer);
         Console.WriteLine(root.RiffInfoPackage.Genre);
- 
+
         // ...
     }
 }
 ```
+{{< /tab >}}
+{{< tab "input.avi" >}}
+{{< tab-text >}}
+`input.avi` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/video/working-with-metadata-in-avi-files/input.avi) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "avi-read-info-metadata.txt" >}}  
+```text
+Noor Haddad
+The opening day in nine seconds
+(C) 2026 Harbor Lane Provisions
+2026-12-01
+Harbor Lane Press Kit 1.0
+Ruth Okafor
+Documentary
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/video/working-with-metadata-in-avi-files/AviReadInfoMetadata/avi-read-info-metadata.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Working with XMP metadata
 

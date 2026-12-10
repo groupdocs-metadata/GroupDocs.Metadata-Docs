@@ -1,0 +1,6 @@
+Png
+BigEndian
+image/png
+.png
+640
+400

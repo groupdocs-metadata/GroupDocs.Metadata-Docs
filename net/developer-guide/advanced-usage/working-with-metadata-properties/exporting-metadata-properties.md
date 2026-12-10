@@ -10,20 +10,39 @@ hideChildren: False
 ---
 This example demonstrates how to export metadata properties to an Excel workbook. For more information please refer to the [ExportManager](https://reference.groupdocs.com/metadata/net/groupdocs.metadata.export/exportmanager) class.
 
-**AdvancedUsage.ExportingMetadataProperties**
 
+{{< tabs "exporting-metadata-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(@"D:\input.doc"))
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Common;
+using GroupDocs.Metadata.Export;
+// ...
+
+using (Metadata metadata = new Metadata("input.pdf"))
 {
-	RootMetadataPackage root = metadata.GetRootPackage();
-	if (root != null)
-	{
-		// Initialize the export manager with the root metadata package to export the whole metadata tree
-		ExportManager manager = new ExportManager(root);
-		manager.Export(@"D:\export.xls", ExportFormat.Xls);
-	}
-} 
+    RootMetadataPackage root = metadata.GetRootPackage();
+    if (root != null)
+    {
+        // Initialize the export manager with the root metadata package to export the whole metadata tree
+        ExportManager manager = new ExportManager(root);
+        manager.Export("./export.xls", ExportFormat.Xls);
+    }
+}
 ```
+{{< /tab >}}
+{{< tab "input.pdf" >}}
+{{< tab-text >}}
+`input.pdf` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/working-with-metadata-properties/exporting-metadata-properties/input.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "export.xls" >}}  
+```text
+Binary file (XLS, 9 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/working-with-metadata-properties/exporting-metadata-properties/ExportingMetadataProperties/export.xls)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

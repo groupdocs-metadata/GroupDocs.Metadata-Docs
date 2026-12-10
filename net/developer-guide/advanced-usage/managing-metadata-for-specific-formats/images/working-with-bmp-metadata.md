@@ -19,20 +19,43 @@ The following are the steps to read the header of a BMP file.
 3.  Extract  the native metadata package using [BmpRootPackage.BmpHeader](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.image/bmprootpackage/properties/bmpheader)
 4.  Read the BMP header properties
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Image.Bmp.BmpReadHeaderProperties**
 
+{{< tabs "bmp-read-header-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputBmp))
-{
-	var root = metadata.GetRootPackage<BmpRootPackage>();
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Image;
+// ...
 
-	Console.WriteLine(root.BmpHeader.BitsPerPixel);
-	Console.WriteLine(root.BmpHeader.ColorsImportant);
-	Console.WriteLine(root.BmpHeader.HeaderSize);
-	Console.WriteLine(root.BmpHeader.ImageSize);
-	Console.WriteLine(root.BmpHeader.Planes);
+using (Metadata metadata = new Metadata("input.bmp"))
+{
+    var root = metadata.GetRootPackage<BmpRootPackage>();
+
+    Console.WriteLine(root.BmpHeader.BitsPerPixel);
+    Console.WriteLine(root.BmpHeader.ColorsImportant);
+    Console.WriteLine(root.BmpHeader.HeaderSize);
+    Console.WriteLine(root.BmpHeader.ImageSize);
+    Console.WriteLine(root.BmpHeader.Planes);
 }
 ```
+{{< /tab >}}
+{{< tab "input.bmp" >}}
+{{< tab-text >}}
+`input.bmp` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-bmp-metadata/input.bmp) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "bmp-read-header-properties.txt" >}}  
+```text
+24
+0
+40
+240000
+1
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-bmp-metadata/BmpReadHeaderProperties/bmp-read-header-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

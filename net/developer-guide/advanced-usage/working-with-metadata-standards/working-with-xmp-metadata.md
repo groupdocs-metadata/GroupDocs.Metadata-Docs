@@ -23,50 +23,79 @@ To access XMP metadata in a file of any supported format, GroupDocs.Metadata pro
 
 The following code snippet gets XMP properties of a PNG image and displays them on the screen. 
 
-**AdvancedUsage.WorkingWithMetadataStandards.<WBR>Xmp.ReadXmpProperties**
 
+{{< tabs "read-xmp-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.PngWithXmp))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Standards.Xmp;
+// ...
+
+using (Metadata metadata = new Metadata("xmp.png"))
 {
-	IXmp root = metadata.GetRootPackage() as IXmp;
-	if (root != null && root.XmpPackage != null)
-	{
-		if (root.XmpPackage.Schemes.XmpBasic != null)
-		{
-			Console.WriteLine(root.XmpPackage.Schemes.XmpBasic.CreatorTool);
-			Console.WriteLine(root.XmpPackage.Schemes.XmpBasic.CreateDate);
-			Console.WriteLine(root.XmpPackage.Schemes.XmpBasic.ModifyDate);
-			Console.WriteLine(root.XmpPackage.Schemes.XmpBasic.Label);
-			Console.WriteLine(root.XmpPackage.Schemes.XmpBasic.Nickname);
+    IXmp root = metadata.GetRootPackage() as IXmp;
+    if (root != null && root.XmpPackage != null)
+    {
+        if (root.XmpPackage.Schemes.XmpBasic != null)
+        {
+            Console.WriteLine(root.XmpPackage.Schemes.XmpBasic.CreatorTool);
+            Console.WriteLine(root.XmpPackage.Schemes.XmpBasic.CreateDate);
+            Console.WriteLine(root.XmpPackage.Schemes.XmpBasic.ModifyDate);
+            Console.WriteLine(root.XmpPackage.Schemes.XmpBasic.Label);
+            Console.WriteLine(root.XmpPackage.Schemes.XmpBasic.Nickname);
 
-			// ...
-		}
+            // ...
+        }
 
-		if (root.XmpPackage.Schemes.DublinCore != null)
-		{
-			Console.WriteLine(root.XmpPackage.Schemes.DublinCore.Format);
-			Console.WriteLine(root.XmpPackage.Schemes.DublinCore.Coverage);
-			Console.WriteLine(root.XmpPackage.Schemes.DublinCore.Identifier);
-			Console.WriteLine(root.XmpPackage.Schemes.DublinCore.Source);
+        if (root.XmpPackage.Schemes.DublinCore != null)
+        {
+            Console.WriteLine(root.XmpPackage.Schemes.DublinCore.Format);
+            Console.WriteLine(root.XmpPackage.Schemes.DublinCore.Coverage);
+            Console.WriteLine(root.XmpPackage.Schemes.DublinCore.Identifier);
+            Console.WriteLine(root.XmpPackage.Schemes.DublinCore.Source);
 
-			// ...
-		}
+            // ...
+        }
 
-		if (root.XmpPackage.Schemes.Photoshop != null)
-		{
-			Console.WriteLine(root.XmpPackage.Schemes.Photoshop.ColorMode);
-			Console.WriteLine(root.XmpPackage.Schemes.Photoshop.IccProfile);
-			Console.WriteLine(root.XmpPackage.Schemes.Photoshop.Country);
-			Console.WriteLine(root.XmpPackage.Schemes.Photoshop.City);
-			Console.WriteLine(root.XmpPackage.Schemes.Photoshop.DateCreated);
+        if (root.XmpPackage.Schemes.Photoshop != null)
+        {
+            Console.WriteLine(root.XmpPackage.Schemes.Photoshop.ColorMode);
+            Console.WriteLine(root.XmpPackage.Schemes.Photoshop.IccProfile);
+            Console.WriteLine(root.XmpPackage.Schemes.Photoshop.Country);
+            Console.WriteLine(root.XmpPackage.Schemes.Photoshop.City);
+            Console.WriteLine(root.XmpPackage.Schemes.Photoshop.DateCreated);
 
-			// ... 
-		}
+            // ...
+        }
 
-		// ...
-	}
+        // ...
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "xmp.png" >}}
+{{< tab-text >}}
+`xmp.png` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata/xmp.png) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "read-xmp-properties.txt" >}}  
+```text
+Harbor Lane Press Kit 1.0
+11/24/2026 4:00:00 PM
+12/16/2026 11:00:00 AM
+Approved
+north-pier-opening
+image/png
+Port Ellery, North Pier
+HLP-POSTER-2026-12
+
+Rgb
+[TRUNCATED]
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata/ReadXmpProperties/read-xmp-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 Here is a full list of supported XMP schemes:
 
@@ -95,103 +124,160 @@ The GroupDocs.Metadata API facilitates the user to update XMP metadata in a conv
 3.  Assign values to desired XMP properties
 4.  [Save]({{< ref "metadata/net/developer-guide/advanced-usage/saving-files/_index.md" >}}) the changes
 
-**AdvancedUsage.WorkingWithMetadataStandards.<WBR>Xmp.UpdateXmpProperties**
 
+{{< tabs "update-xmp-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.GifWithXmp))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Standards.Xmp;
+using GroupDocs.Metadata.Standards.Xmp.Schemes;
+// ...
+
+using (Metadata metadata = new Metadata("xmp.gif"))
 {
-	IXmp root = metadata.GetRootPackage() as IXmp;
-	if (root != null && root.XmpPackage != null)
-	{
-		// if there is no such scheme in the XMP package we should create it
-		if (root.XmpPackage.Schemes.DublinCore == null)
-		{
-			root.XmpPackage.Schemes.DublinCore = new XmpDublinCorePackage();
-		}
-		root.XmpPackage.Schemes.DublinCore.Format = "image/gif";
-		root.XmpPackage.Schemes.DublinCore.SetRights("Copyright (C) 2011-2019 GroupDocs. All Rights Reserved");
-		root.XmpPackage.Schemes.DublinCore.SetSubject("test");
+    IXmp root = metadata.GetRootPackage() as IXmp;
+    if (root != null && root.XmpPackage != null)
+    {
+        // if there is no such scheme in the XMP package we should create it
+        if (root.XmpPackage.Schemes.DublinCore == null)
+        {
+            root.XmpPackage.Schemes.DublinCore = new XmpDublinCorePackage();
+        }
+        root.XmpPackage.Schemes.DublinCore.Format = "image/gif";
+        root.XmpPackage.Schemes.DublinCore.SetRights("Copyright (C) 2011-2019 GroupDocs. All Rights Reserved");
+        root.XmpPackage.Schemes.DublinCore.SetSubject("test");
 
-		if (root.XmpPackage.Schemes.CameraRaw == null)
-		{
-			root.XmpPackage.Schemes.CameraRaw = new XmpCameraRawPackage();
-		}
-		root.XmpPackage.Schemes.CameraRaw.Shadows = 50;
-		root.XmpPackage.Schemes.CameraRaw.AutoBrightness = true;
-		root.XmpPackage.Schemes.CameraRaw.AutoExposure = true;
-		root.XmpPackage.Schemes.CameraRaw.CameraProfile = "test";
-		root.XmpPackage.Schemes.CameraRaw.Exposure = 0.0001;
+        if (root.XmpPackage.Schemes.CameraRaw == null)
+        {
+            root.XmpPackage.Schemes.CameraRaw = new XmpCameraRawPackage();
+        }
+        root.XmpPackage.Schemes.CameraRaw.Shadows = 50;
+        root.XmpPackage.Schemes.CameraRaw.AutoBrightness = true;
+        root.XmpPackage.Schemes.CameraRaw.AutoExposure = true;
+        root.XmpPackage.Schemes.CameraRaw.CameraProfile = "test";
+        root.XmpPackage.Schemes.CameraRaw.Exposure = 0.0001;
 
-		// If you don't want to keep the old values just replace the whole scheme
-		root.XmpPackage.Schemes.XmpBasic = new XmpBasicPackage();
-		root.XmpPackage.Schemes.XmpBasic.CreateDate = DateTime.Today;
-		root.XmpPackage.Schemes.XmpBasic.BaseUrl = "https://groupdocs.com";
-		root.XmpPackage.Schemes.XmpBasic.Rating = 5;
-		root.XmpPackage.Schemes.BasicJobTicket = new XmpBasicJobTicketPackage();
+        // If you don't want to keep the old values just replace the whole scheme
+        root.XmpPackage.Schemes.XmpBasic = new XmpBasicPackage();
+        root.XmpPackage.Schemes.XmpBasic.CreateDate = DateTime.Today;
+        root.XmpPackage.Schemes.XmpBasic.BaseUrl = "https://groupdocs.com";
+        root.XmpPackage.Schemes.XmpBasic.Rating = 5;
+        root.XmpPackage.Schemes.BasicJobTicket = new XmpBasicJobTicketPackage();
 
-		// Set a complex type property
-		root.XmpPackage.Schemes.BasicJobTicket.Jobs = new[]
-		{
-			new XmpJob
-			{
-				ID = "1",
-				Name = "test job",
-				Url = "https://groupdocs.com"
-			},
-		};
+        // Set a complex type property
+        root.XmpPackage.Schemes.BasicJobTicket.Jobs = new[]
+        {
+            new XmpJob
+            {
+                ID = "1",
+                Name = "test job",
+                Url = "https://groupdocs.com"
+            },
+        };
 
-		// ... 
+        // ...
 
-		metadata.Save(Constants.OutputGif);
-	}
+        metadata.Save("./output.gif");
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "xmp.gif" >}}
+{{< tab-text >}}
+`xmp.gif` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata/xmp.gif) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.gif" >}}  
+```text
+Binary file (GIF, 15 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata/UpdateXmpProperties/output.gif)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Adding a custom XMP package
 
 The GroupDocs.Metadata API provides access to a number of commonly used XMP schemes. But it also allows you to create fully custom XMP packages containing user-defined properties. The example below demonstrates how to create and add a custom XMP package to a file.
 
-**AdvancedUsage.WorkingWithMetadataStandards.<WBR>Xmp.AddCustomXmpPackage**
 
+{{< tabs "add-custom-xmp-package" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputJpeg))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Standards.Xmp;
+// ...
+
+using (Metadata metadata = new Metadata("input.jpg"))
 {
-	IXmp root = metadata.GetRootPackage() as IXmp;
-	if (root != null)
-	{
-		var packet = new XmpPacketWrapper();
-		
-		var custom = new XmpPackage("gd", "https://groupdocs.com");
-		custom.Set("gd:Copyright", "Copyright (C) 2011-2019 GroupDocs. All Rights Reserved.");
-		custom.Set("gd:CreationDate", DateTime.Today);
-		custom.Set("gd:Company", XmpArray.From(new [] { "Aspose", "GroupDocs" }, XmpArrayType.Ordered));
-		packet.AddPackage(custom);
+    IXmp root = metadata.GetRootPackage() as IXmp;
+    if (root != null)
+    {
+        var packet = new XmpPacketWrapper();
 
-		root.XmpPackage = packet;
+        var custom = new XmpPackage("gd", "https://groupdocs.com");
+        custom.Set("gd:Copyright", "Copyright (C) 2011-2019 GroupDocs. All Rights Reserved.");
+        custom.Set("gd:CreationDate", DateTime.Today);
+        custom.Set("gd:Company", XmpArray.From(new [] { "Aspose", "GroupDocs" }, XmpArrayType.Ordered));
+        packet.AddPackage(custom);
 
-		metadata.Save(Constants.OutputJpeg);
-	}
+        root.XmpPackage = packet;
+
+        metadata.Save("./output.jpg");
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "input.jpg" >}}
+{{< tab-text >}}
+`input.jpg` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata/input.jpg) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.jpg" >}}  
+```text
+Binary file (JPG, 63 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata/AddCustomXmpPackage/output.jpg)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Removing XMP metadata
 
 To remove the XMP package from a file just assign null to the [IXmp.XmpPackage](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.standards.xmp/ixmp/properties/xmppackage) property. The code sample below shows how to remove XMP metadata from a file.
 
-**AdvancedUsage.WorkingWithMetadataStandards.<WBR>Xmp.AddCustomXmpPackage**
 
+{{< tabs "remove-xmp-metadata" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.JpegWithXmp))
-{
-	IXmp root = metadata.GetRootPackage() as IXmp;
-	if (root != null)
-	{
-		root.XmpPackage = null;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Standards.Xmp;
+// ...
 
-		metadata.Save(Constants.OutputJpeg);
-	}
+using (Metadata metadata = new Metadata("xmp.jpg"))
+{
+    IXmp root = metadata.GetRootPackage() as IXmp;
+    if (root != null)
+    {
+        root.XmpPackage = null;
+
+        metadata.Save("./output.jpg");
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "xmp.jpg" >}}
+{{< tab-text >}}
+`xmp.jpg` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata/xmp.jpg) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.jpg" >}}  
+```text
+Binary file (JPG, 107 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata/RemoveXmpMetadata/output.jpg)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

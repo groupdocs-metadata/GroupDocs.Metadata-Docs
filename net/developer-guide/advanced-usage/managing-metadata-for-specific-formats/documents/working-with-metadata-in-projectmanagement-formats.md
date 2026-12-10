@@ -16,32 +16,65 @@ To access built-in metadata of a ProjectManagement document, please use the [Do
 
 The following code snippet extracts built-in metadata properties and displays them on the screen.
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Document.ProjectManagement.<WBR>ProjectManagementReadBuiltInProperties**
 
+{{< tabs "project-management-read-built-in-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputMpp))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Document;
+// ...
+
+using (Metadata metadata = new Metadata("input.mpp"))
 {
-	var root = metadata.GetRootPackage<ProjectManagementRootPackage>();
+    var root = metadata.GetRootPackage<ProjectManagementRootPackage>();
 
-	Console.WriteLine(root.DocumentProperties.Author);
-	Console.WriteLine(root.DocumentProperties.CreationDate);
-	Console.WriteLine(root.DocumentProperties.Company);
-	Console.WriteLine(root.DocumentProperties.Category);
-	Console.WriteLine(root.DocumentProperties.Keywords);
-	Console.WriteLine(root.DocumentProperties.Revision);
-	Console.WriteLine(root.DocumentProperties.Subject);
+    Console.WriteLine(root.DocumentProperties.Author);
+    Console.WriteLine(root.DocumentProperties.CreationDate);
+    Console.WriteLine(root.DocumentProperties.Company);
+    Console.WriteLine(root.DocumentProperties.Category);
+    Console.WriteLine(root.DocumentProperties.Keywords);
+    Console.WriteLine(root.DocumentProperties.Revision);
+    Console.WriteLine(root.DocumentProperties.Subject);
 
-	// ... 
+    // ...
 }
 ```
+{{< /tab >}}
+{{< tab "input.mpp" >}}
+{{< tab-text >}}
+`input.mpp` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-projectmanagement-formats/input.mpp) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "project-management-read-built-in-properties.txt" >}}  
+```text
+Jonas Weber
+8/31/2026 8:00:00 AM
+Harbor Lane Provisions
+Projects
+fit-out; North Pier; plan
+12
+Fit-out of the North Pier distribution centre
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-projectmanagement-formats/ProjectManagementReadBuiltInProperties/project-management-read-built-in-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Reading custom metadata properties
 
 If you need to extract custom metadata properties of a ProjectManagement document please follow the code sample below.
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Document.ProjectManagement.<WBR>ProjectManagementReadCustomProperties**
 
+{{< tabs "project-management-read-custom-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputMpp))
+using System;
+using System.Linq;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Document;
+using GroupDocs.Metadata.Tagging;
+// ...
+
+using (Metadata metadata = new Metadata("input.mpp"))
 {
     var root = metadata.GetRootPackage<ProjectManagementRootPackage>();
     var customProperties = root.DocumentProperties.FindProperties(p => !p.Tags.Contains(Tags.Document.BuiltIn));
@@ -51,50 +84,101 @@ using (Metadata metadata = new Metadata(Constants.InputMpp))
     }
 }
 ```
+{{< /tab >}}
+{{< tab "input.mpp" >}}
+{{< tab-text >}}
+`input.mpp` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-projectmanagement-formats/input.mpp) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "project-management-read-custom-properties.txt" >}}  
+```text
+Budget = 4.3
+Site = North Pier distribution centre
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-projectmanagement-formats/ProjectManagementReadCustomProperties/project-management-read-custom-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Updating built-in metadata properties
 
 Updating any built-in document properties is as simple as getting them. The following code sample demonstrates how to update built-in metadata properties in a ProjectManagement document.
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Document.ProjectManagement.<WBR>ProjectManagementUpdateBuiltInProperties**
 
+{{< tabs "project-management-update-built-in-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputMpp))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Document;
+// ...
+
+using (Metadata metadata = new Metadata("input.mpp"))
 {
-	var root = metadata.GetRootPackage<ProjectManagementRootPackage>();
+    var root = metadata.GetRootPackage<ProjectManagementRootPackage>();
 
-	root.DocumentProperties.Author = "test author";
-	root.DocumentProperties.CreationDate = DateTime.Now;
-	root.DocumentProperties.Company = "GroupDocs";
-	root.DocumentProperties.Comments = "test comment";
-	root.DocumentProperties.Keywords = "metadata, built-in, update";
+    root.DocumentProperties.Author = "test author";
+    root.DocumentProperties.CreationDate = DateTime.Now;
+    root.DocumentProperties.Company = "GroupDocs";
+    root.DocumentProperties.Comments = "test comment";
+    root.DocumentProperties.Keywords = "metadata, built-in, update";
 
-	// ... 
+    // ...
 
-	metadata.Save(Constants.OutputMpp);
+    metadata.Save("./output.mpp");
 }
 ```
+{{< /tab >}}
+{{< tab "input.mpp" >}}
+{{< tab-text >}}
+`input.mpp` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-projectmanagement-formats/input.mpp) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.mpp" >}}  
+```text
+Binary file (MPP, 181 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-projectmanagement-formats/ProjectManagementUpdateBuiltInProperties/output.mpp)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Adding or updating custom metadata properties
 
 The GroupDocs.Metadata API also allows adding and updating custom metadata properties in a ProjectManagement document. Please check the code sample below.
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Document.ProjectManagement.<WBR>ProjectManagementUpdateCustomProperties**
 
+{{< tabs "project-management-update-custom-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputMpp))
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Document;
+// ...
+
+using (Metadata metadata = new Metadata("input.mpp"))
 {
     var root = metadata.GetRootPackage<ProjectManagementRootPackage>();
- 
+
     root.DocumentProperties.Set("customProperty1", "some value");
     root.DocumentProperties.Set("customProperty2", 7);
     root.DocumentProperties.Set("customProperty3", true);
- 
+
     // ...
- 
-    metadata.Save(Constants.OutputMpp);
+
+    metadata.Save("./output.mpp");
 }
 ```
+{{< /tab >}}
+{{< tab "input.mpp" >}}
+{{< tab-text >}}
+`input.mpp` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-projectmanagement-formats/input.mpp) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.mpp" >}}  
+```text
+Binary file (MPP, 182 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-projectmanagement-formats/ProjectManagementUpdateCustomProperties/output.mpp)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

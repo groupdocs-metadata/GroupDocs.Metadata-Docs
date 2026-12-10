@@ -19,24 +19,43 @@ The following are the steps to read the native DICOM metadata.
 3.  Extract  the native metadata package using [DicomRootPackage.DicomPackage](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.image/dicomrootpackage/properties/dicompackage)
 4.  Read the DICOM metadata properties
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Image.Dicom.DicomReadNativeMetadataProperties**
 
+{{< tabs "dicom-read-native-metadata-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputDicom))
-{
-	var root = metadata.GetRootPackage<DicomRootPackage>();
-	if (root.DicomPackage != null)
-	{
-		Console.WriteLine(root.DicomPackage.BitsAllocated);
-		Console.WriteLine(root.DicomPackage.LengthValue);
-		Console.WriteLine(root.DicomPackage.DicomFound);
-		Console.WriteLine(root.DicomPackage.HeaderOffset);
-		Console.WriteLine(root.DicomPackage.NumberOfFrames);
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Image;
+// ...
 
-		// ...
-	}
+using (Metadata metadata = new Metadata("input.dicom"))
+{
+    var root = metadata.GetRootPackage<DicomRootPackage>();
+    if (root.DicomPackage != null)
+    {
+        Console.WriteLine(root.DicomPackage.BitsAllocated);
+        Console.WriteLine(root.DicomPackage.HeaderOffset);
+        Console.WriteLine(root.DicomPackage.NumberOfFrames);
+
+        // ...
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "input.dicom" >}}
+{{< tab-text >}}
+`input.dicom` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-dicom-metadata/input.dicom) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "dicom-read-native-metadata-properties.txt" >}}  
+```text
+16
+1012
+1
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-dicom-metadata/DicomReadNativeMetadataProperties/dicom-read-native-metadata-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

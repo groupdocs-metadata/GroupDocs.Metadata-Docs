@@ -19,22 +19,51 @@ The following are the steps to extract QuickTime atoms from a MOV video.
 3.  Extract  the native metadata package using [MovRootPackage.MovPackage](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.video/movrootpackage/properties/movpackage)
 4.  Read the QuickTime atoms
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Video.Mov.MovReadQuickTimeAtoms**
 
+{{< tabs "mov-read-quick-time-atoms" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputMov))
-{
-	var root = metadata.GetRootPackage<MovRootPackage>();
-	foreach (var atom in root.MovPackage.Atoms)
-	{
-		Console.WriteLine(atom.Type);
-		Console.WriteLine(atom.Offset);
-		Console.WriteLine(atom.Size);
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Video;
+// ...
 
-		// ...
-	}
+using (Metadata metadata = new Metadata("input.mov"))
+{
+    var root = metadata.GetRootPackage<MovRootPackage>();
+    foreach (var atom in root.MovPackage.Atoms)
+    {
+        Console.WriteLine(atom.Type);
+        Console.WriteLine(atom.Offset);
+        Console.WriteLine(atom.Size);
+
+        // ...
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "input.mov" >}}
+{{< tab-text >}}
+`input.mov` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/video/working-with-metadata-in-mov-files/input.mov) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "mov-read-quick-time-atoms.txt" >}}  
+```text
+ftyp
+0
+20
+wide
+20
+8
+mdat
+28
+220470
+moov
+[TRUNCATED]
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/video/working-with-metadata-in-mov-files/MovReadQuickTimeAtoms/mov-read-quick-time-atoms.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

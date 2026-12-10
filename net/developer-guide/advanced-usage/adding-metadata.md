@@ -13,27 +13,39 @@ Adding metadata properties is the most sophisticated feature of the GroupDocs.Me
 1.  Only existing metadata packages will be affected. No new packages are added during this operation
 2.  There should be a known metadata property in the package structure that fits the search condition but is actually missing in the package. All properties supported by a certain package are usually defined in the specification of a particular metadata standard
 
-**AdvancedUsage.AddingMetadata**
 
+{{< tabs "adding-metadata" >}}
+{{< tab "C#" >}}
 ```csharp
-foreach (string file in Directory.GetFiles(Constants.InputPath))
+using System;
+using System.Linq;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Common;
+using GroupDocs.Metadata.Tagging;
+// ...
+
+using (Metadata metadata = new Metadata("input.docx"))
 {
-	using (Metadata metadata = new Metadata(file))
-	{
-		if (metadata.FileFormat != FileFormat.Unknown && !metadata.GetDocumentInfo().IsEncrypted)
-		{
-			Console.WriteLine();
-			Console.WriteLine(file);
+    // Add a property containing the file last printing date
+    var affected = metadata.AddProperties(p => p.Tags.Contains(Tags.Time.Printed), new PropertyValue(DateTime.Now));
+    Console.WriteLine("Affected properties: {0}", affected);
 
-			// Add a property containing the file last printing date
-			var affected = metadata.AddProperties(p => p.Tags.Contains(Tags.Time.Printed), new PropertyValue(DateTime.Now));
-			Console.WriteLine("Affected properties: {0}", affected);
-
-			metadata.Save(Path.Combine(Constants.OutputPath, "output" + Path.GetExtension(file)));
-		}
-	}
+    metadata.Save("./output.docx");
 }
 ```
+{{< /tab >}}
+{{< tab "input.docx" >}}
+{{< tab-text >}}
+`input.docx` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/adding-metadata/input.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.docx" >}}  
+```text
+Binary file (DOCX, 10 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/adding-metadata/AddingMetadata/output.docx)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

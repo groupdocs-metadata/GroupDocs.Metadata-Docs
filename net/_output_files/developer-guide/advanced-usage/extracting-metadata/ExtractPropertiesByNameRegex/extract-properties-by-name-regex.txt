@@ -1,0 +1,7 @@
+All properties whose names match the following regex: ^author|company|(.+date.*)$
+Author = Lena Park
+Company = Harbor Lane Provisions
+Renewal notice date = 11/30/2027 00:00:00
+RevisionDateTime = 12/08/2026 16:00:00
+RevisionDateTime = 12/08/2026 16:00:00
+CommentCreatedDate = 12/08/2026 15:00:00

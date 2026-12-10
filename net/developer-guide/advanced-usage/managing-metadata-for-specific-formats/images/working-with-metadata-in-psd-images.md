@@ -19,24 +19,54 @@ The code sample below demonstrates how to extract image resource blocks (buildin
 3.  Extract the [ImageResourcePackage](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.image/imageresourcepackage) instance and obtain a list of [ImageResourceBlock](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.image/imageresourceblock) objects
 4.  Iterate trough the collection of resource blocks
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Image.Psd.PsdReadImageResourceBlocks**
 
+{{< tabs "psd-read-image-resource-blocks" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.PsdWithIrb))
+using System;
+using System.Linq;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Image;
+// ...
+
+using (Metadata metadata = new Metadata("irb.psd"))
 {
-	var root = metadata.GetRootPackage<PsdRootPackage>();
-	if (root.ImageResourcePackage != null)
-	{
-		foreach (var block in root.ImageResourcePackage.ToList())
-		{
-			Console.WriteLine(block.Signature);
-			Console.WriteLine(block.ID);
-			Console.WriteLine(block.Name);
-			Console.WriteLine(block.Data);
-		}
-	}
+    var root = metadata.GetRootPackage<PsdRootPackage>();
+    if (root.ImageResourcePackage != null)
+    {
+        foreach (var block in root.ImageResourcePackage.ToList())
+        {
+            Console.WriteLine(block.Signature);
+            Console.WriteLine(block.ID);
+            Console.WriteLine(block.Name);
+            Console.WriteLine("{0} bytes", block.Data.Length);
+        }
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "irb.psd" >}}
+{{< tab-text >}}
+`irb.psd` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-metadata-in-psd-images/irb.psd) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "psd-read-image-resource-blocks.txt" >}}  
+```text
+8BIM
+ResolutionInfo
+
+16 bytes
+8BIM
+VersionInfoPhotoshop6
+
+117 bytes
+8BIM
+Iptc
+[TRUNCATED]
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-metadata-in-psd-images/PsdReadImageResourceBlocks/psd-read-image-resource-blocks.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Reading the image header and information about PSD layers
 
@@ -49,33 +79,55 @@ The following are the steps to read the header of a PSD file and extract informa
 3.  Extract  the native metadata package using the [PsdRootPackage.PsdPackage](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.image/psdrootpackage/properties/psdpackage) property
 4.  Read the PSD header and layer information
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Image.Psd.PsdReadNativeMetadataProperties**
 
+{{< tabs "psd-read-native-metadata-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.PsdWithIptc))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Image;
+// ...
+
+using (Metadata metadata = new Metadata("iptc.psd"))
 {
-	var root = metadata.GetRootPackage<PsdRootPackage>();
+    var root = metadata.GetRootPackage<PsdRootPackage>();
 
-	Console.WriteLine(root.PsdPackage.ChannelCount);
-	Console.WriteLine(root.PsdPackage.ColorMode);
-	Console.WriteLine(root.PsdPackage.Compression);
-	Console.WriteLine(root.PsdPackage.PhotoshopVersion);
+    Console.WriteLine(root.PsdPackage.ChannelCount);
+    Console.WriteLine(root.PsdPackage.ColorMode);
+    Console.WriteLine(root.PsdPackage.Compression);
+    Console.WriteLine(root.PsdPackage.PhotoshopVersion);
 
-	foreach (var layer in root.PsdPackage.Layers)
-	{
-		Console.WriteLine(layer.Name);
-		Console.WriteLine(layer.BitsPerPixel);
-		Console.WriteLine(layer.ChannelCount);
-		Console.WriteLine(layer.Flags);
-		Console.WriteLine(layer.Height);
-		Console.WriteLine(layer.Width);
+    foreach (var layer in root.PsdPackage.Layers)
+    {
+        Console.WriteLine(layer.Name);
+        Console.WriteLine(layer.BitsPerPixel);
+        Console.WriteLine(layer.ChannelCount);
+        Console.WriteLine(layer.Flags);
+        Console.WriteLine(layer.Height);
+        Console.WriteLine(layer.Width);
 
-		// ...
-	}
+        // ...
+    }
 
-	// ...
+    // ...
 }
 ```
+{{< /tab >}}
+{{< tab "iptc.psd" >}}
+{{< tab-text >}}
+`iptc.psd` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-metadata-in-psd-images/iptc.psd) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "psd-read-native-metadata-properties.txt" >}}  
+```text
+3
+Rgb
+Rle
+6
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-metadata-in-psd-images/PsdReadNativeMetadataProperties/psd-read-native-metadata-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Working with XMP metadata
 

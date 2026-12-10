@@ -1,0 +1,30 @@
+{
+  "file": "metadata/net/_preview/44f7cc33f2e24391.docx",
+  "fileName": "output.docx",
+  "fileType": "docx",
+  "canPrint": false,
+  "searchTerm": null,
+  "pages": [
+    {
+      "number": 1,
+      "width": 595,
+      "height": 841,
+      "pageUrl": "/metadata/net/_preview/44f7cc33f2e24391.docx/page-1.png",
+      "thumbUrl": "/metadata/net/_preview/44f7cc33f2e24391.docx/page-1.png"
+    },
+    {
+      "number": 2,
+      "width": 595,
+      "height": 841,
+      "pageUrl": "/metadata/net/_preview/44f7cc33f2e24391.docx/page-2.png",
+      "thumbUrl": "/metadata/net/_preview/44f7cc33f2e24391.docx/page-2.png"
+    },
+    {
+      "number": 3,
+      "width": 595,
+      "height": 841,
+      "pageUrl": "/metadata/net/_preview/44f7cc33f2e24391.docx/page-3.png",
+      "thumbUrl": "/metadata/net/_preview/44f7cc33f2e24391.docx/page-3.png"
+    }
+  ]
+}

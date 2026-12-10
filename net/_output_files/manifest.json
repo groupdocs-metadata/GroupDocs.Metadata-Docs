@@ -1,0 +1,968 @@
+{
+  "adding-metadata": {
+    "type": "file",
+    "file": "output.docx",
+    "path": "developer-guide/advanced-usage/adding-metadata/AddingMetadata/output.docx",
+    "preview": "Binary file (DOCX, 10 KB)",
+    "function": "AddingMetadata"
+  },
+  "extract-content-properties": {
+    "type": "text",
+    "file": "extract-content-properties.txt",
+    "path": "developer-guide/advanced-usage/extracting-metadata/ExtractContentProperties/extract-content-properties.txt",
+    "preview": "The metadata properties describing some characteristics of the file content: title, keywords, language, etc.\nFileFormat = 3\nMimeType = application/vnd.openxmlformats-officedocument.wordprocessingml.document\nWordProcessingFileFormat = 3\nCategory = Contracts\nComments = Sent to Northwind for signature on 9 December 2026\nContentStatus = Final draft\nKeywords = supply agreement; coffee; 2027; Northwind\nRevisionNumber = 7\nSubject = Supply of roasted and green coffee to North Pier, 2027\n[TRUNCATED]",
+    "function": "ExtractContentProperties"
+  },
+  "extract-date-properties-of-a-year": {
+    "type": "text",
+    "file": "extract-date-properties-of-a-year.txt",
+    "path": "developer-guide/advanced-usage/extracting-metadata/ExtractDatePropertiesOfAYear/extract-date-properties-of-a-year.txt",
+    "preview": "All datetime properties with the year value equal to 2026\nCreateTime = 11/25/2026 10:00:00\nLastSavedTime = 12/09/2026 11:00:00\nRevisionDateTime = 12/08/2026 16:00:00\nRevisionDateTime = 12/08/2026 16:00:00\nCommentCreatedDate = 12/08/2026 15:00:00",
+    "function": "ExtractDatePropertiesOfAYear"
+  },
+  "extract-properties-by-name-regex": {
+    "type": "text",
+    "file": "extract-properties-by-name-regex.txt",
+    "path": "developer-guide/advanced-usage/extracting-metadata/ExtractPropertiesByNameRegex/extract-properties-by-name-regex.txt",
+    "preview": "All properties whose names match the following regex: ^author|company|(.+date.*)$\nAuthor = Lena Park\nCompany = Harbor Lane Provisions\nRenewal notice date = 11/30/2027 00:00:00\nRevisionDateTime = 12/08/2026 16:00:00\nRevisionDateTime = 12/08/2026 16:00:00\nCommentCreatedDate = 12/08/2026 15:00:00",
+    "function": "ExtractPropertiesByNameRegex"
+  },
+  "getting-known-property-descriptors": {
+    "type": "text",
+    "file": "getting-known-property-descriptors.txt",
+    "path": "developer-guide/advanced-usage/getting-known-property-descriptors/GettingKnownPropertyDescriptors/getting-known-property-descriptors.txt",
+    "preview": "Author\nString\nFull\nPersonCreator\nDocumentPropertyTypeBuiltIn\n\nBytes\nInteger\nFull\nDesignationMeasure\n[TRUNCATED]",
+    "function": "GettingKnownPropertyDescriptors"
+  },
+  "loading-file-of-specific-format": {
+    "type": "text",
+    "file": "loading-file-of-specific-format.txt",
+    "path": "developer-guide/advanced-usage/loading-files/load-a-file-of-a-specific-format/LoadingFileOfSpecificFormat/loading-file-of-specific-format.txt",
+    "preview": "Mateo Silva",
+    "function": "LoadingFileOfSpecificFormat"
+  },
+  "load-from-local-disk": {
+    "type": "text",
+    "file": "load-from-local-disk.txt",
+    "path": "developer-guide/advanced-usage/loading-files/load-from-a-local-disk/LoadFromLocalDisk/load-from-local-disk.txt",
+    "preview": "Loaded WordProcessing (10311 bytes)",
+    "function": "LoadFromLocalDisk"
+  },
+  "wav-read-native-metadata-properties": {
+    "type": "text",
+    "file": "wav-read-native-metadata-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/handling-metadata-in-wav-files/WavReadNativeMetadataProperties/wav-read-native-metadata-properties.txt",
+    "preview": "1\n16\n2\n44100\n1\n22050",
+    "function": "WavReadNativeMetadataProperties"
+  },
+  "wav-read-info-metadata": {
+    "type": "text",
+    "file": "wav-read-info-metadata.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/handling-metadata-in-wav-files/WavReadInfoMetadata/wav-read-info-metadata.txt",
+    "preview": "Ruth Okafor\nRecorded at the North Pier dock on 1 December 2026\n(C) 2026 Harbor Lane Provisions\n2026-12-01\nWindows speech synthesizer",
+    "function": "WavReadInfoMetadata"
+  },
+  "mp3-read-mpeg-audio-metadata": {
+    "type": "text",
+    "file": "mp3-read-mpeg-audio-metadata.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/working-with-mp3-metadata/handling-mpeg-audio-metadata/Mp3ReadMpegAudioMetadata/mp3-read-mpeg-audio-metadata.txt",
+    "preview": "64\nMono\nNone\n22050\n5408\n3",
+    "function": "Mp3ReadMpegAudioMetadata"
+  },
+  "mp3-read-ape-tag": {
+    "type": "text",
+    "file": "mp3-read-ape-tag.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/working-with-mp3-metadata/handling-the-apev2-tag/Mp3ReadApeTag/mp3-read-ape-tag.txt",
+    "preview": "North Pier opening\nOpening jingle\nHarbor Lane Provisions\nNoor Haddad\n(C) 2026 Harbor Lane Provisions\nJingle\nEnglish",
+    "function": "Mp3ReadApeTag"
+  },
+  "mp3-remove-ape-tag": {
+    "type": "file",
+    "file": "output.mp3",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/working-with-mp3-metadata/handling-the-apev2-tag/Mp3RemoveApeTag/output.mp3",
+    "preview": "Binary file (MP3, 24 KB)",
+    "function": "Mp3RemoveApeTag"
+  },
+  "mp3-read-id3-v1-tag": {
+    "type": "text",
+    "file": "mp3-read-id3-v1-tag.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/working-with-mp3-metadata/handling-the-id3v1-tag/Mp3ReadId3V1Tag/mp3-read-id3-v1-tag.txt",
+    "preview": "North Pier opening\nHarbor Lane Provisions\nOpening jingle\nID3v1.1\nPlayed at the North Pier ope",
+    "function": "Mp3ReadId3V1Tag"
+  },
+  "mp3-update-id3-v1-tag": {
+    "type": "file",
+    "file": "output.mp3",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/working-with-mp3-metadata/handling-the-id3v1-tag/Mp3UpdateId3V1Tag/output.mp3",
+    "preview": "Binary file (MP3, 24 KB)",
+    "function": "Mp3UpdateId3V1Tag"
+  },
+  "mp3-remove-id3-v1-tag": {
+    "type": "file",
+    "file": "output.mp3",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/working-with-mp3-metadata/handling-the-id3v1-tag/Mp3RemoveId3V1Tag/output.mp3",
+    "preview": "Binary file (MP3, 24 KB)",
+    "function": "Mp3RemoveId3V1Tag"
+  },
+  "mp3-read-id3-v2-tag": {
+    "type": "text",
+    "file": "mp3-read-id3-v2-tag.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/working-with-mp3-metadata/handling-the-id3v2-tag/Mp3ReadId3V2Tag/mp3-read-id3-v2-tag.txt",
+    "preview": "North Pier opening\nRuth Okafor\nHarbor Lane Provisions\nDock memo, opening day\nRuth Okafor/Noor Haddad\n(C) 2026 Harbor Lane Provisions\nHarbor Lane Provisions\nNorth Pier voice memos\nC\nCoverFront\n[TRUNCATED]",
+    "function": "Mp3ReadId3V2Tag"
+  },
+  "mp3-update-id3-v2-tag": {
+    "type": "file",
+    "file": "output.mp3",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/working-with-mp3-metadata/handling-the-id3v2-tag/Mp3UpdateId3V2Tag/output.mp3",
+    "preview": "Binary file (MP3, 91 KB)",
+    "function": "Mp3UpdateId3V2Tag"
+  },
+  "mp3-remove-id3-v2-tag": {
+    "type": "file",
+    "file": "output.mp3",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/working-with-mp3-metadata/handling-the-id3v2-tag/Mp3RemoveId3V2Tag/output.mp3",
+    "preview": "Binary file (MP3, 86 KB)",
+    "function": "Mp3RemoveId3V2Tag"
+  },
+  "mp3-read-lyrics-tag": {
+    "type": "text",
+    "file": "mp3-read-lyrics-tag.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/working-with-mp3-metadata/handling-the-lyrics-tag/Mp3ReadLyricsTag/mp3-read-lyrics-tag.txt",
+    "preview": "[00:00]Harbor Lane, North Pier\n[00:01]Open from today\n[00:02]Fresh along the coast\nNorth Pier opening\nHarbor Lane Provisions\nOpening jingle\nIND = 11\nLYR = [00:00]Harbor Lane, North Pier\n[00:01]Open from today\n[00:02]Fresh along the coast\n[TRUNCATED]",
+    "function": "Mp3ReadLyricsTag"
+  },
+  "mp3-update-lyrics-tag": {
+    "type": "file",
+    "file": "output.mp3",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/working-with-mp3-metadata/handling-the-lyrics-tag/Mp3UpdateLyricsTag/output.mp3",
+    "preview": "Binary file (MP3, 24 KB)",
+    "function": "Mp3UpdateLyricsTag"
+  },
+  "mp3-remove-lyrics-tag": {
+    "type": "file",
+    "file": "output.mp3",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/working-with-mp3-metadata/handling-the-lyrics-tag/Mp3RemoveLyricsTag/output.mp3",
+    "preview": "Binary file (MP3, 24 KB)",
+    "function": "Mp3RemoveLyricsTag"
+  },
+  "diagram-read-file-format-properties": {
+    "type": "text",
+    "file": "diagram-read-file-format-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-diagrams/DiagramReadFileFormatProperties/diagram-read-file-format-properties.txt",
+    "preview": "Diagram\nVdx\napplication/vnd.visio\n.vdx",
+    "function": "DiagramReadFileFormatProperties"
+  },
+  "diagram-read-built-in-properties": {
+    "type": "text",
+    "file": "diagram-read-built-in-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-diagrams/DiagramReadBuiltInProperties/diagram-read-built-in-properties.txt",
+    "preview": "Jonas Weber\nHarbor Lane Provisions\ncold store; North Pier; layout\nen-US\n9/7/2026 8:00:00 AM\nSite plans",
+    "function": "DiagramReadBuiltInProperties"
+  },
+  "diagram-read-custom-properties": {
+    "type": "text",
+    "file": "diagram-read-custom-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-diagrams/DiagramReadCustomProperties/diagram-read-custom-properties.txt",
+    "preview": "Site = North Pier distribution centre\nRevision = C",
+    "function": "DiagramReadCustomProperties"
+  },
+  "diagram-read-document-statistics": {
+    "type": "text",
+    "file": "diagram-read-document-statistics.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-diagrams/DiagramReadDocumentStatistics/diagram-read-document-statistics.txt",
+    "preview": "2",
+    "function": "DiagramReadDocumentStatistics"
+  },
+  "diagram-update-built-in-properties": {
+    "type": "file",
+    "file": "output.vdx",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-diagrams/DiagramUpdateBuiltInProperties/output.vdx",
+    "preview": "Binary file (VDX, 23 KB)",
+    "function": "DiagramUpdateBuiltInProperties"
+  },
+  "diagram-update-custom-properties": {
+    "type": "file",
+    "file": "output.vsdx",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-diagrams/DiagramUpdateCustomProperties/output.vsdx",
+    "preview": "Binary file (VSDX, 10 KB)",
+    "function": "DiagramUpdateCustomProperties"
+  },
+  "note-read-inspection-properties": {
+    "type": "text",
+    "file": "note-read-inspection-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-note-formats/NoteReadInspectionProperties/note-read-inspection-properties.txt",
+    "preview": "Snag list\nRuth Okafor\n11/27/2026 9:00:00 AM\n11/27/2026 3:00:00 PM\nDeliveries\nRuth Okafor\n11/30/2026 7:30:00 AM\n11/30/2026 1:30:00 PM\nOpening-day handover\nRuth Okafor\n[TRUNCATED]",
+    "function": "NoteReadInspectionProperties"
+  },
+  "note-read-document-statistics": {
+    "type": "text",
+    "file": "note-read-document-statistics.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-note-formats/NoteReadDocumentStatistics/note-read-document-statistics.txt",
+    "preview": "520\n3\n96",
+    "function": "NoteReadDocumentStatistics"
+  },
+  "pdf-read-file-format-properties": {
+    "type": "text",
+    "file": "pdf-read-file-format-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-pdf-documents/PdfReadFileFormatProperties/pdf-read-file-format-properties.txt",
+    "preview": "Pdf\n1.7\napplication/pdf\n.pdf",
+    "function": "PdfReadFileFormatProperties"
+  },
+  "pdf-read-built-in-properties": {
+    "type": "text",
+    "file": "pdf-read-built-in-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-pdf-documents/PdfReadBuiltInProperties/pdf-read-built-in-properties.txt",
+    "preview": "Noor Haddad\n12/15/2026 9:00:00 AM\nPress release\nAspose.Words for .NET 26.11.0\nNorth Pier; opening; Harbor Lane Provisions; press release",
+    "function": "PdfReadBuiltInProperties"
+  },
+  "pdf-read-inspection-properties": {
+    "type": "text",
+    "file": "pdf-read-inspection-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-pdf-documents/PdfReadInspectionProperties/pdf-read-inspection-properties.txt",
+    "preview": "Countersigned copy for the contracts archive. Original with Northwind.\n1\n\n\n3\n\n\n3\nprice-schedule-2027.csv\ntext/csv\n[TRUNCATED]",
+    "function": "PdfReadInspectionProperties"
+  },
+  "pdf-read-document-statistics": {
+    "type": "text",
+    "file": "pdf-read-document-statistics.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-pdf-documents/PdfReadDocumentStatistics/pdf-read-document-statistics.txt",
+    "preview": "1221\n2\n198",
+    "function": "PdfReadDocumentStatistics"
+  },
+  "pdf-update-built-in-properties": {
+    "type": "file",
+    "file": "output.pdf",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-pdf-documents/PdfUpdateBuiltInProperties/output.pdf",
+    "preview": "Binary file (PDF, 143 KB)",
+    "function": "PdfUpdateBuiltInProperties"
+  },
+  "pdf-update-custom-properties": {
+    "type": "file",
+    "file": "output.pdf",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-pdf-documents/PdfUpdateCustomProperties/output.pdf",
+    "preview": "Binary file (PDF, 143 KB)",
+    "function": "PdfUpdateCustomProperties"
+  },
+  "pdf-update-inspection-properties": {
+    "type": "file",
+    "file": "output.pdf",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-pdf-documents/PdfUpdateInspectionProperties/output.pdf",
+    "preview": "Binary file (PDF, 616 KB)",
+    "function": "PdfUpdateInspectionProperties"
+  },
+  "presentation-read-file-format-properties": {
+    "type": "text",
+    "file": "presentation-read-file-format-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-presentations/PresentationReadFileFormatProperties/presentation-read-file-format-properties.txt",
+    "preview": "Presentation\nPptx\napplication/vnd.openxmlformats-officedocument.presentationml.presentation\n.pptx",
+    "function": "PresentationReadFileFormatProperties"
+  },
+  "presentation-read-built-in-properties": {
+    "type": "text",
+    "file": "presentation-read-built-in-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-presentations/PresentationReadBuiltInProperties/presentation-read-built-in-properties.txt",
+    "preview": "Grace Holloway\n11/26/2026 10:00:00 AM\nHarbor Lane Provisions\nPresentations\nNorth Pier; opening; board\n12/8/2026 8:00:00 AM\nAspose.Slides for .NET",
+    "function": "PresentationReadBuiltInProperties"
+  },
+  "presentation-read-custom-properties": {
+    "type": "text",
+    "file": "presentation-read-custom-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-presentations/PresentationReadCustomProperties/presentation-read-custom-properties.txt",
+    "preview": "Audience = Board of directors\nMeeting = 12/15/2026 09:30:00\nVersion = 3",
+    "function": "PresentationReadCustomProperties"
+  },
+  "presentation-read-inspection-properties": {
+    "type": "text",
+    "file": "presentation-read-inspection-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-presentations/PresentationReadInspectionProperties/presentation-read-inspection-properties.txt",
+    "preview": "Mateo Silva\nCoffee is up 12% on November - worth saying at the board.\n11/30/2026 1:45:00 PM\n4\n\n6\n261",
+    "function": "PresentationReadInspectionProperties"
+  },
+  "presentation-read-document-statistics": {
+    "type": "text",
+    "file": "presentation-read-document-statistics.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-presentations/PresentationReadDocumentStatistics/presentation-read-document-statistics.txt",
+    "preview": "1431\n6\n126",
+    "function": "PresentationReadDocumentStatistics"
+  },
+  "presentation-update-built-in-properties": {
+    "type": "file",
+    "file": "output.pptx",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-presentations/PresentationUpdateBuiltInProperties/output.pptx",
+    "preview": "Binary file (PPTX, 140 KB)",
+    "function": "PresentationUpdateBuiltInProperties"
+  },
+  "presentation-update-custom-properties": {
+    "type": "file",
+    "file": "output.ppt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-presentations/PresentationUpdateCustomProperties/output.ppt",
+    "preview": "Binary file (PPT, 166 KB)",
+    "function": "PresentationUpdateCustomProperties"
+  },
+  "presentation-update-inspection-properties": {
+    "type": "file",
+    "file": "output.ppt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-presentations/PresentationUpdateInspectionProperties/output.ppt",
+    "preview": "Binary file (PPT, 161 KB)",
+    "function": "PresentationUpdateInspectionProperties"
+  },
+  "project-management-read-built-in-properties": {
+    "type": "text",
+    "file": "project-management-read-built-in-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-projectmanagement-formats/ProjectManagementReadBuiltInProperties/project-management-read-built-in-properties.txt",
+    "preview": "Jonas Weber\n8/31/2026 8:00:00 AM\nHarbor Lane Provisions\nProjects\nfit-out; North Pier; plan\n12\nFit-out of the North Pier distribution centre",
+    "function": "ProjectManagementReadBuiltInProperties"
+  },
+  "project-management-read-custom-properties": {
+    "type": "text",
+    "file": "project-management-read-custom-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-projectmanagement-formats/ProjectManagementReadCustomProperties/project-management-read-custom-properties.txt",
+    "preview": "Budget = 4.3\nSite = North Pier distribution centre",
+    "function": "ProjectManagementReadCustomProperties"
+  },
+  "project-management-update-built-in-properties": {
+    "type": "file",
+    "file": "output.mpp",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-projectmanagement-formats/ProjectManagementUpdateBuiltInProperties/output.mpp",
+    "preview": "Binary file (MPP, 181 KB)",
+    "function": "ProjectManagementUpdateBuiltInProperties"
+  },
+  "project-management-update-custom-properties": {
+    "type": "file",
+    "file": "output.mpp",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-projectmanagement-formats/ProjectManagementUpdateCustomProperties/output.mpp",
+    "preview": "Binary file (MPP, 182 KB)",
+    "function": "ProjectManagementUpdateCustomProperties"
+  },
+  "spreadsheet-read-file-format-properties": {
+    "type": "text",
+    "file": "spreadsheet-read-file-format-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-spreadsheets/SpreadsheetReadFileFormatProperties/spreadsheet-read-file-format-properties.txt",
+    "preview": "Spreadsheet\nXlsx\napplication/vnd.openxmlformats-officedocument.spreadsheetml.sheet\n.xlsx",
+    "function": "SpreadsheetReadFileFormatProperties"
+  },
+  "spreadsheet-read-built-in-properties": {
+    "type": "text",
+    "file": "spreadsheet-read-built-in-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-spreadsheets/SpreadsheetReadBuiltInProperties/spreadsheet-read-built-in-properties.txt",
+    "preview": "Mateo Silva\n10/1/2026 9:00:00 AM\nHarbor Lane Provisions\nSales reports\nsales; Q4 2026; North Pier\nen-US\nSales report",
+    "function": "SpreadsheetReadBuiltInProperties"
+  },
+  "spreadsheet-read-custom-properties": {
+    "type": "text",
+    "file": "spreadsheet-read-custom-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-spreadsheets/SpreadsheetReadCustomProperties/spreadsheet-read-custom-properties.txt",
+    "preview": "Region = Port Ellery coast\nQuarter = 4\nFinal = False\nReportOwner = Mateo Silva\nReviewDate = 2026-12-15T09:30:00\nText, ReportOwner = Mateo Silva\nDateTime, ReviewDate = 2026-12-15T09:30:00",
+    "function": "SpreadsheetReadCustomProperties"
+  },
+  "spreadsheet-read-inspection-properties": {
+    "type": "text",
+    "file": "spreadsheet-read-inspection-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-spreadsheets/SpreadsheetReadInspectionProperties/spreadsheet-read-inspection-properties.txt",
+    "preview": "Amara Osei\nTies to the management accounts for December.\n1\n7\n5\nWorkings\n3",
+    "function": "SpreadsheetReadInspectionProperties"
+  },
+  "spreadsheet-update-built-in-properties": {
+    "type": "file",
+    "file": "output.xlsx",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-spreadsheets/SpreadsheetUpdateBuiltInProperties/output.xlsx",
+    "preview": "Binary file (XLSX, 17 KB)",
+    "function": "SpreadsheetUpdateBuiltInProperties"
+  },
+  "spreadsheet-update-custom-properties": {
+    "type": "file",
+    "file": "output.xls",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-spreadsheets/SpreadsheetUpdateCustomProperties/output.xls",
+    "preview": "Binary file (XLS, 17 KB)",
+    "function": "SpreadsheetUpdateCustomProperties"
+  },
+  "spreadsheet-update-inspection-properties": {
+    "type": "file",
+    "file": "output.xlsx",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-spreadsheets/SpreadsheetUpdateInspectionProperties/output.xlsx",
+    "preview": "Binary file (XLSX, 15 KB)",
+    "function": "SpreadsheetUpdateInspectionProperties"
+  },
+  "word-processing-read-file-format-properties": {
+    "type": "text",
+    "file": "word-processing-read-file-format-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/WordProcessingReadFileFormatProperties/word-processing-read-file-format-properties.txt",
+    "preview": "WordProcessing\nDoc\napplication/msword\n.doc",
+    "function": "WordProcessingReadFileFormatProperties"
+  },
+  "word-processing-read-built-in-properties": {
+    "type": "text",
+    "file": "word-processing-read-built-in-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/WordProcessingReadBuiltInProperties/word-processing-read-built-in-properties.txt",
+    "preview": "Lena Park\n11/25/2026 10:00:00 AM\nHarbor Lane Provisions\nContracts\nsupply agreement; coffee; 2027; Northwind",
+    "function": "WordProcessingReadBuiltInProperties"
+  },
+  "word-processing-read-custom-properties": {
+    "type": "text",
+    "file": "word-processing-read-custom-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/WordProcessingReadCustomProperties/word-processing-read-custom-properties.txt",
+    "preview": "Approved = True\nDepartment = Warehouse\nEdition = 2\nEffective date = 12/01/2026 00:00:00\nTraining hours = 7.5",
+    "function": "WordProcessingReadCustomProperties"
+  },
+  "word-processing-read-inspection-properties": {
+    "type": "text",
+    "file": "word-processing-read-inspection-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/WordProcessingReadInspectionProperties/word-processing-read-inspection-properties.txt",
+    "preview": "Amara Osei\n12/8/2026 3:00:00 PM\nPrices agreed with Alex Chen on 4 December.\nAmara Osei\n12/8/2026 4:00:00 PM\nDeletion\nAmara Osei\n12/8/2026 4:00:00 PM\nInsertion",
+    "function": "WordProcessingReadInspectionProperties"
+  },
+  "word-processing-read-document-statistics": {
+    "type": "text",
+    "file": "word-processing-read-document-statistics.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/WordProcessingReadDocumentStatistics/word-processing-read-document-statistics.txt",
+    "preview": "0\n1\n0",
+    "function": "WordProcessingReadDocumentStatistics"
+  },
+  "word-processing-read-dublin-core-properties": {
+    "type": "text",
+    "file": "word-processing-read-dublin-core-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/WordProcessingReadDublinCoreProperties/word-processing-read-dublin-core-properties.txt",
+    "preview": "Lena Park\n\nSent to Northwind for signature on 9 December 2026",
+    "function": "WordProcessingReadDublinCoreProperties"
+  },
+  "word-processing-update-built-in-properties": {
+    "type": "file",
+    "file": "output.doc",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/WordProcessingUpdateBuiltInProperties/output.doc",
+    "preview": "Binary file (DOC, 13 KB)",
+    "function": "WordProcessingUpdateBuiltInProperties"
+  },
+  "word-processing-update-custom-properties": {
+    "type": "file",
+    "file": "output.docx",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/WordProcessingUpdateCustomProperties/output.docx",
+    "preview": "Binary file (DOCX, 10 KB)",
+    "function": "WordProcessingUpdateCustomProperties"
+  },
+  "word-processing-update-inspection-properties": {
+    "type": "file",
+    "file": "output.doc",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/WordProcessingUpdateInspectionProperties/output.doc",
+    "preview": "Binary file (DOC, 13 KB)",
+    "function": "WordProcessingUpdateInspectionProperties"
+  },
+  "word-processing-update-document-statistics": {
+    "type": "file",
+    "file": "output.doc",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/WordProcessingUpdateDocumentStatistics/output.doc",
+    "preview": "Binary file (DOC, 13 KB)",
+    "function": "WordProcessingUpdateDocumentStatistics"
+  },
+  "image-read-file-format-properties": {
+    "type": "text",
+    "file": "image-read-file-format-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/extracting-common-image-information/ImageReadFileFormatProperties/image-read-file-format-properties.txt",
+    "preview": "Png\nBigEndian\nimage/png\n.png\n640\n400",
+    "function": "ImageReadFileFormatProperties"
+  },
+  "bmp-read-header-properties": {
+    "type": "text",
+    "file": "bmp-read-header-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-bmp-metadata/BmpReadHeaderProperties/bmp-read-header-properties.txt",
+    "preview": "24\n0\n40\n240000\n1",
+    "function": "BmpReadHeaderProperties"
+  },
+  "dicom-read-native-metadata-properties": {
+    "type": "text",
+    "file": "dicom-read-native-metadata-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-dicom-metadata/DicomReadNativeMetadataProperties/dicom-read-native-metadata-properties.txt",
+    "preview": "16\n1012\n1",
+    "function": "DicomReadNativeMetadataProperties"
+  },
+  "gif-read-file-format-properties": {
+    "type": "text",
+    "file": "gif-read-file-format-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-metadata-in-gif-images/GifReadFileFormatProperties/gif-read-file-format-properties.txt",
+    "preview": "Gif\n89a\nLittleEndian\nimage/gif\n.gif\n600\n150",
+    "function": "GifReadFileFormatProperties"
+  },
+  "jpeg-read-image-resource-blocks": {
+    "type": "text",
+    "file": "jpeg-read-image-resource-blocks.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-metadata-in-jpeg-images/_index/JpegReadImageResourceBlocks/jpeg-read-image-resource-blocks.txt",
+    "preview": "8BIM\nResolutionInfo\n\n16 bytes\n8BIM\nIptc\n\n541 bytes\n8BIM\nCaptionDigestPhotoshop7\n[TRUNCATED]",
+    "function": "JpegReadImageResourceBlocks"
+  },
+  "jpeg-remove-image-resource-blocks": {
+    "type": "file",
+    "file": "output.jpg",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-metadata-in-jpeg-images/_index/JpegRemoveImageResourceBlocks/output.jpg",
+    "preview": "Binary file (JPG, 47 KB)",
+    "function": "JpegRemoveImageResourceBlocks"
+  },
+  "jpeg-detect-barcodes": {
+    "type": "text",
+    "file": "jpeg-detect-barcodes.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-metadata-in-jpeg-images/_index/JpegDetectBarcodes/jpeg-detect-barcodes.txt",
+    "preview": "Code128",
+    "function": "JpegDetectBarcodes"
+  },
+  "maker-note-read-properties-as-tiff-tags": {
+    "type": "text",
+    "file": "maker-note-read-properties-as-tiff-tags.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-metadata-in-jpeg-images/extracting-makernote-metadata/MakerNoteReadPropertiesAsTiffTags/maker-note-read-properties-as-tiff-tags.txt",
+    "preview": "1 = 92, 2, 0, 3, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 3, 18, 3, 0, 12289, 3, 0, 61, 70, 24, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0\n6 = Canon EOS 5D Mark IV\n7 = Firmware Version 1.3.3\n8 = 1170042\n9 = Noor Haddad\n12 = 43021004\n16 = 2147484489",
+    "function": "MakerNoteReadPropertiesAsTiffTags"
+  },
+  "maker-note-read-canon-properties": {
+    "type": "text",
+    "file": "maker-note-read-canon-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-metadata-in-jpeg-images/extracting-makernote-metadata/MakerNoteReadCanonProperties/maker-note-read-canon-properties.txt",
+    "preview": "Firmware Version 1.3.3\nCanon EOS 5D Mark IV\nNoor Haddad\n2147484489\n12289\n18\n1\n0",
+    "function": "MakerNoteReadCanonProperties"
+  },
+  "maker-note-read-nikon-properties": {
+    "type": "text",
+    "file": "maker-note-read-nikon-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-metadata-in-jpeg-images/extracting-makernote-metadata/MakerNoteReadNikonProperties/maker-note-read-nikon-properties.txt",
+    "preview": "COLOR\nNORMAL      \nBuilt-in,TTL       \nAF-S  \nFINE   \nNORMAL",
+    "function": "MakerNoteReadNikonProperties"
+  },
+  "maker-note-read-panasonic-properties": {
+    "type": "text",
+    "file": "maker-note-read-panasonic-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-metadata-in-jpeg-images/extracting-makernote-metadata/MakerNoteReadPanasonicProperties/maker-note-read-panasonic-properties.txt",
+    "preview": "0000000\nNO-ACCESSORY\n2\n06HG2210417\nLUMIX G VARIO 12-60/F3.5-5.6",
+    "function": "MakerNoteReadPanasonicProperties"
+  },
+  "maker-note-read-sony-properties": {
+    "type": "text",
+    "file": "maker-note-read-sony-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-metadata-in-jpeg-images/extracting-makernote-metadata/MakerNoteReadSonyProperties/maker-note-read-sony-properties.txt",
+    "preview": "Vivid\n1\n1\n1\n2",
+    "function": "MakerNoteReadSonyProperties"
+  },
+  "jpeg2000-read-comments": {
+    "type": "text",
+    "file": "jpeg2000-read-comments.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-metadata-in-jpeg2000-images/Jpeg2000ReadComments/jpeg2000-read-comments.txt",
+    "preview": "Scanned at the North Pier dock by Ruth Okafor\nDelivery note DN-NW-26-1187",
+    "function": "Jpeg2000ReadComments"
+  },
+  "png-read-text-chunks": {
+    "type": "text",
+    "file": "png-read-text-chunks.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-metadata-in-png-images/PngReadTextChunks/png-read-text-chunks.txt",
+    "preview": "Title\nOpening week prices\nAuthor\nMateo Silva\nCopyright\n(C) 2026 Harbor Lane Provisions\nCreation Time\n2026-11-30T10:00:00Z\nSoftware\nHarbor Lane Press Kit 1.0\n[TRUNCATED]",
+    "function": "PngReadTextChunks"
+  },
+  "psd-read-image-resource-blocks": {
+    "type": "text",
+    "file": "psd-read-image-resource-blocks.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-metadata-in-psd-images/PsdReadImageResourceBlocks/psd-read-image-resource-blocks.txt",
+    "preview": "8BIM\nResolutionInfo\n\n16 bytes\n8BIM\nVersionInfoPhotoshop6\n\n117 bytes\n8BIM\nIptc\n[TRUNCATED]",
+    "function": "PsdReadImageResourceBlocks"
+  },
+  "psd-read-native-metadata-properties": {
+    "type": "text",
+    "file": "psd-read-native-metadata-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-metadata-in-psd-images/PsdReadNativeMetadataProperties/psd-read-native-metadata-properties.txt",
+    "preview": "3\nRgb\nRle\n6",
+    "function": "PsdReadNativeMetadataProperties"
+  },
+  "cad-read-native-metadata-properties": {
+    "type": "text",
+    "file": "cad-read-native-metadata-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-cad-metadata/CadReadNativeMetadataProperties/cad-read-native-metadata-properties.txt",
+    "preview": "Ac1027\n\n\n9/10/2026 8:00:00 AM\nhttps://www.harborlane.example/sites/north-pier/\n\nJonas Weber",
+    "function": "CadReadNativeMetadataProperties"
+  },
+  "cad-update-dxf-properties": {
+    "type": "file",
+    "file": "output.dxf",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-cad-metadata/CadUpdateDxfProperties/output.dxf",
+    "preview": "Binary file (DXF, 10 KB)",
+    "function": "CadUpdateDxfProperties"
+  },
+  "epub-read-native-metadata-properties": {
+    "type": "text",
+    "file": "epub-read-native-metadata-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-metadata-in-epub-e-books/EpubReadNativeMetadataProperties/epub-read-native-metadata-properties.txt",
+    "preview": "3.0\nurn:uuid:6f1c2b9e-4d3a-4e8f-9b7a-2c5d8e1f0a42\n57169\nWhat every member of the North Pier warehouse team needs on day one: shifts, the cold store, safety.\nNorth Pier staff handbook",
+    "function": "EpubReadNativeMetadataProperties"
+  },
+  "epub-update-native-metadata-properties": {
+    "type": "file",
+    "file": "output.epub",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-metadata-in-epub-e-books/EpubUpdateNativeMetadataProperties/output.epub",
+    "preview": "Binary file (EPUB, 52 KB)",
+    "function": "EpubUpdateNativeMetadataProperties"
+  },
+  "epub-read-dublin-core-properties": {
+    "type": "text",
+    "file": "epub-read-dublin-core-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-metadata-in-epub-e-books/EpubReadDublinCoreProperties/epub-read-dublin-core-properties.txt",
+    "preview": "(C) 2026 Harbor Lane Provisions. For staff use.\nHarbor Lane Provisions\nNorth Pier staff handbook\nRuth Okafor\nen\n2026-11-20",
+    "function": "EpubReadDublinCoreProperties"
+  },
+  "epub-update-dublin-core-properties": {
+    "type": "file",
+    "file": "output.epub",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-metadata-in-epub-e-books/EpubUpdateDublinCoreProperties/output.epub",
+    "preview": "Binary file (EPUB, 52 KB)",
+    "function": "EpubUpdateDublinCoreProperties"
+  },
+  "open-type-read-native-metadata-properties": {
+    "type": "text",
+    "file": "open-type-read-native-metadata-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-opentype-fonts/OpenTypeReadNativeMetadataProperties/open-type-read-native-metadata-properties.txt",
+    "preview": "9/7/2026 8:00:00 AM\nLeftToRightAndNeutrals\nEditableEmbedding\nBaselineAtY0\nHarbor Lane Sans\n72090\nRegular\nHarbor Lane Sans Regular\n{X=50, Y=0, Width=470, Height=700}\n1\n[TRUNCATED]",
+    "function": "OpenTypeReadNativeMetadataProperties"
+  },
+  "eml-read-native-metadata-properties": {
+    "type": "text",
+    "file": "eml-read-native-metadata-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-saved-emails/EmlReadNativeMetadataProperties/eml-read-native-metadata-properties.txt",
+    "preview": "noor.haddad@harborlane.example\nPress kit: North Pier distribution centre opens\nleah.morgan@portellerytimes.example\npress-release.pdf\nopening-photo.jpg\nX-Unsent = 1\nFrom = \"Noor Haddad\" <noor.haddad@harborlane.example>\nSubject = Press kit: North Pier distribution centre opens\nDate = Wed, 16 Dec 2026 09:00:00 +0000\nMessage-ID = <press-kit-20261216.0900@harborlane.example>\n[TRUNCATED]",
+    "function": "EmlReadNativeMetadataProperties"
+  },
+  "msg-read-native-metadata-properties": {
+    "type": "text",
+    "file": "msg-read-native-metadata-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-saved-emails/MsgReadNativeMetadataProperties/msg-read-native-metadata-properties.txt",
+    "preview": "noor.haddad@harborlane.example\nPress kit: North Pier distribution centre opens\nleah.morgan@portellerytimes.example\npress-release.pdf\nopening-photo.jpg\nX-Unsent = 1\nFrom = \"Noor Haddad\" <noor.haddad@harborlane.example>\nSubject = Press kit: North Pier distribution centre opens\nDate = Wed, 16 Dec 2026 09:00:00 +0000\nMessage-ID = <press-kit-20261216.0900@harborlane.example>\n[TRUNCATED]",
+    "function": "MsgReadNativeMetadataProperties"
+  },
+  "email-remove-attachments": {
+    "type": "file",
+    "file": "output.eml",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-saved-emails/EmailRemoveAttachments/output.eml",
+    "preview": "Binary file (EML, 6 KB)",
+    "function": "EmailRemoveAttachments"
+  },
+  "email-update-email-fields": {
+    "type": "file",
+    "file": "output.eml",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-saved-emails/EmailUpdateEmailFields/output.eml",
+    "preview": "Binary file (EML, 287 KB)",
+    "function": "EmailUpdateEmailFields"
+  },
+  "torrent-read-native-metadata-properties": {
+    "type": "text",
+    "file": "torrent-read-native-metadata-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-torrent-files/TorrentReadNativeMetadataProperties/torrent-read-native-metadata-properties.txt",
+    "preview": "https://tracker.harborlane.example/announce\nHarbor Lane Provisions - North Pier press kit, 16 December 2026\nHarbor Lane Press Kit 1.0\n12/16/2026 8:00:00 AM\nnorth-pier-press-kit\\press-release.pdf\n146325\nnorth-pier-press-kit\\photos\\opening-photo.jpg\n63668\nnorth-pier-press-kit\\photos\\captioned-photo.jpg\n84216\n[TRUNCATED]",
+    "function": "TorrentReadNativeMetadataProperties"
+  },
+  "torrent-update-native-metadata-properties": {
+    "type": "text",
+    "file": "torrent-update-native-metadata-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-torrent-files/TorrentUpdateNativeMetadataProperties/torrent-update-native-metadata-properties.txt",
+    "preview": "https://tracker.harborlane.example/announce\nHarbor Lane Provisions - North Pier press kit, 16 December 2026\nHarbor Lane Press Kit 1.0\n12/16/2026 8:00:00 AM\nnorth-pier-press-kit\\press-release.pdf\n146325\nnorth-pier-press-kit\\photos\\opening-photo.jpg\n63668\nnorth-pier-press-kit\\photos\\captioned-photo.jpg\n84216\n[TRUNCATED]",
+    "function": "TorrentUpdateNativeMetadataProperties"
+  },
+  "v-card-read-card-properties": {
+    "type": "text",
+    "file": "v-card-read-card-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-vcard-metadata/VCardReadCardProperties/v-card-read-card-properties.txt",
+    "preview": "Haddad;Noor;;;\nNoor Haddad\nnoor.haddad@harborlane.example\npress@harborlane.example\n+1 555 0142 318\n+1 555 0142 319\n;;18 Quayside Road;Port Ellery;;;\nHolloway;Grace;;;\nGrace Holloway\ngrace.holloway@harborlane.example\n[TRUNCATED]",
+    "function": "VCardReadCardProperties"
+  },
+  "v-card-filter-card-properties": {
+    "type": "text",
+    "file": "v-card-filter-card-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-vcard-metadata/VCardFilterCardProperties/v-card-filter-card-properties.txt",
+    "preview": "+1 555 0142 318\nnoor.haddad@harborlane.example\n+1 555 0142 301\ngrace.holloway@harborlane.example",
+    "function": "VCardFilterCardProperties"
+  },
+  "zip-update-archive-comment": {
+    "type": "file",
+    "file": "output.zip",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-zip-archives/ZipUpdateArchiveComment/output.zip",
+    "preview": "Binary file (ZIP, 249 KB)",
+    "function": "ZipUpdateArchiveComment"
+  },
+  "zip-remove-archive-comment": {
+    "type": "file",
+    "file": "output.zip",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-zip-archives/ZipRemoveArchiveComment/output.zip",
+    "preview": "Binary file (ZIP, 249 KB)",
+    "function": "ZipRemoveArchiveComment"
+  },
+  "asf-read-native-metadata-properties": {
+    "type": "text",
+    "file": "asf-read-native-metadata-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/video/working-with-metadata-in-asf-files/AsfReadNativeMetadataProperties/asf-read-native-metadata-properties.txt",
+    "preview": "Creation date: 12/1/2026 6:00:00 AM\nFile id: 00000000-0000-0000-0000-000000000000\nFlags: Seekable\nCodec type: Video\nDescription: \nCodec information: ??\nwmv2\nCodec type: Audio\nDescription: \nCodec information: s\n[TRUNCATED]",
+    "function": "AsfReadNativeMetadataProperties"
+  },
+  "avi-read-header-properties": {
+    "type": "text",
+    "file": "avi-read-header-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/video/working-with-metadata-in-avi-files/AviReadHeaderProperties/avi-read-header-properties.txt",
+    "preview": "HasIndex, IsInterleaved, TrustCkType\n270\n480\n91\n0\n31000\n0\n2",
+    "function": "AviReadHeaderProperties"
+  },
+  "avi-read-info-metadata": {
+    "type": "text",
+    "file": "avi-read-info-metadata.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/video/working-with-metadata-in-avi-files/AviReadInfoMetadata/avi-read-info-metadata.txt",
+    "preview": "Noor Haddad\nThe opening day in nine seconds\n(C) 2026 Harbor Lane Provisions\n2026-12-01\nHarbor Lane Press Kit 1.0\nRuth Okafor\nDocumentary",
+    "function": "AviReadInfoMetadata"
+  },
+  "flv-read-header-properties": {
+    "type": "text",
+    "file": "flv-read-header-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/video/working-with-metadata-in-flv-files/FlvReadHeaderProperties/flv-read-header-properties.txt",
+    "preview": "1\nTrue\nTrue\n5",
+    "function": "FlvReadHeaderProperties"
+  },
+  "matroska-read-native-metadata-properties": {
+    "type": "text",
+    "file": "matroska-read-native-metadata-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/video/working-with-metadata-in-matroska-mkv-files/MatroskaReadNativeMetadataProperties/matroska-read-native-metadata-properties.txt",
+    "preview": "DocType: matroska\nDocTypeReadVersion: 2\nDocTypeVersion: 4\nReadVersion: 1\nVersion: 1\nDateUtc: 12/31/2000 11:59:58 PM\nDuration: 9050\nMuxingApp: Lavf\nSegmentFilename: \nSegmentUid: \n[TRUNCATED]",
+    "function": "MatroskaReadNativeMetadataProperties"
+  },
+  "matroska-read-subtitles": {
+    "type": "text",
+    "file": "matroska-read-subtitles.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/video/working-with-metadata-in-matroska-mkv-files/MatroskaReadSubtitles/matroska-read-subtitles.txt",
+    "preview": "eng\nTimecode=00:00:00, Duration=00:00:03\nNorth Pier at dawn, 1 December 2026\nTimecode=00:00:03, Duration=00:00:03\nThe first deliveries come in\nTimecode=00:00:06, Duration=00:00:03\nCoffee for the whole coast",
+    "function": "MatroskaReadSubtitles"
+  },
+  "mov-read-quick-time-atoms": {
+    "type": "text",
+    "file": "mov-read-quick-time-atoms.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/video/working-with-metadata-in-mov-files/MovReadQuickTimeAtoms/mov-read-quick-time-atoms.txt",
+    "preview": "ftyp\n0\n20\nwide\n20\n8\nmdat\n28\n220470\nmoov\n[TRUNCATED]",
+    "function": "MovReadQuickTimeAtoms"
+  },
+  "removing-metadata": {
+    "type": "file",
+    "file": "output.docx",
+    "path": "developer-guide/advanced-usage/removing-metadata/RemovingMetadata/output.docx",
+    "preview": "Binary file (DOCX, 10 KB)",
+    "function": "RemovingMetadata"
+  },
+  "save-file-to-specified-location": {
+    "type": "file",
+    "file": "output.jpg",
+    "path": "developer-guide/advanced-usage/saving-files/save-a-modified-file-to-a-specified-location/SaveFileToSpecifiedLocation/output.jpg",
+    "preview": "Binary file (JPG, 62 KB)",
+    "function": "SaveFileToSpecifiedLocation"
+  },
+  "save-file-to-original-source": {
+    "type": "file",
+    "file": "input.ppt",
+    "path": "developer-guide/advanced-usage/saving-files/save-a-modified-file-to-the-original-source/SaveFileToOriginalSource/input.ppt",
+    "preview": "Binary file (PPT, 166 KB)",
+    "function": "SaveFileToOriginalSource"
+  },
+  "traverse-whole-metadata-tree": {
+    "type": "text",
+    "file": "traverse-whole-metadata-tree.txt",
+    "path": "developer-guide/advanced-usage/traverse-a-whole-metadata-tree/TraverseWholeMetadataTree/traverse-whole-metadata-tree.txt",
+    "preview": "Root\n Name: FileType, Value: GroupDocs.Metadata.Formats.Image.ImageTypePackage\n  FileFormat\n   Name: FileFormat, Value: 9\n   Name: MimeType, Value: image/jpeg\n   Name: Extension, Value: .jpg\n   Name: ByteOrder, Value: 1\n   Name: Width, Value: 800\n   Name: Height, Value: 533\n Name: Xmp, Value: GroupDocs.Metadata.Standards.Xmp.XmpPacketWrapper\n[TRUNCATED]",
+    "function": "TraverseWholeMetadataTree"
+  },
+  "updating-metadata": {
+    "type": "file",
+    "file": "output.docx",
+    "path": "developer-guide/advanced-usage/updating-metadata/UpdatingMetadata/output.docx",
+    "preview": "Binary file (DOCX, 10 KB)",
+    "function": "UpdatingMetadata"
+  },
+  "read-interpreted-exposure-program": {
+    "type": "text",
+    "file": "read-interpreted-exposure-program.txt",
+    "path": "developer-guide/advanced-usage/working-with-interpreted-values/ReadInterpretedExposureProgram/read-interpreted-exposure-program.txt",
+    "preview": "3\nAperture priority",
+    "function": "ReadInterpretedExposureProgram"
+  },
+  "working-with-interpreted-values": {
+    "type": "text",
+    "file": "working-with-interpreted-values.txt",
+    "path": "developer-guide/advanced-usage/working-with-interpreted-values/WorkingWithInterpretedValues/working-with-interpreted-values.txt",
+    "preview": "FileFormat\n9\nJpeg\nByteOrder\n1\nBigEndian\nOrientation\n1\nHorizontal (normal)\nXResolution\n[TRUNCATED]",
+    "function": "WorkingWithInterpretedValues"
+  },
+  "exporting-metadata-properties": {
+    "type": "file",
+    "file": "export.xls",
+    "path": "developer-guide/advanced-usage/working-with-metadata-properties/exporting-metadata-properties/ExportingMetadataProperties/export.xls",
+    "preview": "Binary file (XLS, 9 KB)",
+    "function": "ExportingMetadataProperties"
+  },
+  "extract-using-type": {
+    "type": "text",
+    "file": "extract-using-type.txt",
+    "path": "developer-guide/advanced-usage/working-with-metadata-properties/extracting-property-values/ExtractUsingType/extract-using-type.txt",
+    "preview": "application/vnd.openxmlformats-officedocument.wordprocessingml.document.docxLena ParkContractsSent to Northwind for signature on 9 December 2026Harbor Lane ProvisionsFinal draft11/25/2026 10:00:00 AMsupply agreement; coffee; 2027; NorthwindAmara Osei12/9/2026 11:00:00 AMGrace HollowayMicrosoft Office WordSupply of roasted and green coffee to North Pier, 2027Normal.dotSupply agreement 2027HL-2027-01411/30/2027 12:00:00 AMFinal draftAlex ChenSupply agreement 2027Supply of roasted and green coffee \n[TRUNCATED]",
+    "function": "ExtractUsingType"
+  },
+  "read-basic-exif-properties": {
+    "type": "text",
+    "file": "read-basic-exif-properties.txt",
+    "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/ReadBasicExifProperties/read-basic-exif-properties.txt",
+    "preview": "Noor Haddad\n(C) 2026 Harbor Lane Provisions. All rights reserved.\nThe North Pier distribution centre on opening day, 1 December 2026\nHarbor Lane Studio\nHL Press Camera 2\nHarbor Lane Press Kit 1.0\n640\n427\nHLS-2-004417\nNoor Haddad\n[TRUNCATED]",
+    "function": "ReadBasicExifProperties"
+  },
+  "read-exif-tags": {
+    "type": "text",
+    "file": "read-exif-tags.txt",
+    "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/ReadExifTags/read-exif-tags.txt",
+    "preview": "ImageDescription = The North Pier distribution centre on opening day, 1 December 2026\nMake = Harbor Lane Studio\nModel = HL Press Camera 2\nOrientation = 1\nXResolution = 300\nYResolution = 300\nResolutionUnit = 2\nSoftware = Harbor Lane Press Kit 1.0\nDateTime = 2026:12:01 07:42:18\nArtist = Noor Haddad\n[TRUNCATED]",
+    "function": "ReadExifTags"
+  },
+  "read-specific-exif-tag": {
+    "type": "text",
+    "file": "read-specific-exif-tag.txt",
+    "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/ReadSpecificExifTag/read-specific-exif-tag.txt",
+    "preview": "Software: Harbor Lane Press Kit 1.0\nComment: Opening day, loading dock 3, first trucks out at 06:00",
+    "function": "ReadSpecificExifTag"
+  },
+  "update-exif-properties": {
+    "type": "file",
+    "file": "output.jpg",
+    "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/UpdateExifProperties/output.jpg",
+    "preview": "Binary file (JPG, 55 KB)",
+    "function": "UpdateExifProperties"
+  },
+  "set-custom-exif-tag": {
+    "type": "file",
+    "file": "output.tiff",
+    "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/SetCustomExifTag/output.tiff",
+    "preview": "Binary file (TIFF, 169 KB)",
+    "function": "SetCustomExifTag"
+  },
+  "remove-exif-metadata": {
+    "type": "file",
+    "file": "output.jpg",
+    "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/RemoveExifMetadata/output.jpg",
+    "preview": "Binary file (JPG, 54 KB)",
+    "function": "RemoveExifMetadata"
+  },
+  "read-basic-iptc-properties": {
+    "type": "text",
+    "file": "read-basic-iptc-properties.txt",
+    "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/ReadBasicIptcProperties/read-basic-iptc-properties.txt",
+    "preview": "12/16/2026 12:00:00 AM\nPort Ellery Times picture desk\n11\n2\nNorth Pier opens\nNoor Haddad\nCommunications lead\nProduce crates ready for the first trucks at North Pier on opening day\nPort Ellery\n12/1/2026 12:00:00 AM\n[TRUNCATED]",
+    "function": "ReadBasicIptcProperties"
+  },
+  "read-iptc-data-sets": {
+    "type": "text",
+    "file": "read-iptc-data-sets.txt",
+    "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/ReadIptcDataSets/read-iptc-data-sets.txt",
+    "preview": "1\n0\nModelVersion\n4\n1\n90\nCodedCharacterSet\n1B-25-47\n1\n5\n[TRUNCATED]",
+    "function": "ReadIptcDataSets"
+  },
+  "update-iptc-properties": {
+    "type": "file",
+    "file": "output.jpg",
+    "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/UpdateIptcProperties/output.jpg",
+    "preview": "Binary file (JPG, 62 KB)",
+    "function": "UpdateIptcProperties"
+  },
+  "set-custom-iptc-data-set": {
+    "type": "file",
+    "file": "output.psd",
+    "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/SetCustomIptcDataSet/output.psd",
+    "preview": "Binary file (PSD, 262 KB)",
+    "function": "SetCustomIptcDataSet"
+  },
+  "add-repeatable-iptc-data-set": {
+    "type": "file",
+    "file": "output.psd",
+    "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/AddRepeatableIptcDataSet/output.psd",
+    "preview": "Binary file (PSD, 262 KB)",
+    "function": "AddRepeatableIptcDataSet"
+  },
+  "remove-iptc-metadata": {
+    "type": "file",
+    "file": "output.jpg",
+    "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-iptc-iim-metadata/RemoveIptcMetadata/output.jpg",
+    "preview": "Binary file (JPG, 82 KB)",
+    "function": "RemoveIptcMetadata"
+  },
+  "read-xmp-properties": {
+    "type": "text",
+    "file": "read-xmp-properties.txt",
+    "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata/ReadXmpProperties/read-xmp-properties.txt",
+    "preview": "Harbor Lane Press Kit 1.0\n11/24/2026 4:00:00 PM\n12/16/2026 11:00:00 AM\nApproved\nnorth-pier-opening\nimage/png\nPort Ellery, North Pier\nHLP-POSTER-2026-12\n\nRgb\n[TRUNCATED]",
+    "function": "ReadXmpProperties"
+  },
+  "update-xmp-properties": {
+    "type": "file",
+    "file": "output.gif",
+    "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata/UpdateXmpProperties/output.gif",
+    "preview": "Binary file (GIF, 15 KB)",
+    "function": "UpdateXmpProperties"
+  },
+  "add-custom-xmp-package": {
+    "type": "file",
+    "file": "output.jpg",
+    "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata/AddCustomXmpPackage/output.jpg",
+    "preview": "Binary file (JPG, 63 KB)",
+    "function": "AddCustomXmpPackage"
+  },
+  "remove-xmp-metadata": {
+    "type": "file",
+    "file": "output.jpg",
+    "path": "developer-guide/advanced-usage/working-with-metadata-standards/working-with-xmp-metadata/RemoveXmpMetadata/output.jpg",
+    "preview": "Binary file (JPG, 107 KB)",
+    "function": "RemoveXmpMetadata"
+  },
+  "clean-metadata": {
+    "type": "file",
+    "file": "output.pdf",
+    "path": "developer-guide/basic-usage/clean-metadata/CleanMetadata/output.pdf",
+    "preview": "Binary file (PDF, 141 KB)",
+    "function": "CleanMetadata"
+  },
+  "find-metadata-properties": {
+    "type": "text",
+    "file": "find-metadata-properties.txt",
+    "path": "developer-guide/basic-usage/find-metadata-properties/FindMetadataProperties/find-metadata-properties.txt",
+    "preview": "Property name: lastsavedby, Property value: Mateo Silva\nProperty name: lastsavedtime, Property value: 11/30/2026 16:45:00",
+    "function": "FindMetadataProperties"
+  },
+  "generate-file-preview": {
+    "type": "file",
+    "file": "result_1.png",
+    "path": "developer-guide/basic-usage/generate-document-preview/GenerateFilePreview/result_1.png",
+    "preview": "Binary file (PNG, 25 KB)",
+    "function": "GenerateFilePreview"
+  },
+  "get-document-info": {
+    "type": "text",
+    "file": "get-document-info.txt",
+    "path": "developer-guide/basic-usage/get-document-info/GetDocumentInfo/get-document-info.txt",
+    "preview": "File format: Spreadsheet\nFile extension: .xlsx\nMIME Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\nNumber of pages: 2\nDocument size: 17561 bytes\nIs document encrypted: False",
+    "function": "GetDocumentInfo"
+  },
+  "remove-metadata-properties": {
+    "type": "file",
+    "file": "output.docx",
+    "path": "developer-guide/basic-usage/remove-metadata-properties/RemoveMetadataProperties/output.docx",
+    "preview": "Binary file (DOCX, 10 KB)",
+    "function": "RemoveMetadataProperties"
+  },
+  "set-metadata-properties": {
+    "type": "file",
+    "file": "output.vsdx",
+    "path": "developer-guide/basic-usage/set-metadata-properties/SetMetadataProperties/output.vsdx",
+    "preview": "Binary file (VSDX, 10 KB)",
+    "function": "SetMetadataProperties"
+  },
+  "quick-example": {
+    "type": "text",
+    "file": "quick.txt",
+    "path": "_index/QuickExample/quick.txt",
+    "preview": "Author: Lena Park\nLastSavedBy: Amara Osei\nManager: Grace Holloway\ndc:creator: Lena Park\nCommentAuthor: Amara Osei\nCommentAuthorInitials: AO",
+    "function": "QuickExample"
+  },
+  "zip-read-native-metadata-properties": {
+    "type": "text",
+    "file": "zip-read-native-metadata-properties.txt",
+    "path": "developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-zip-archives/ZipReadNativeMetadataProperties/zip-read-native-metadata-properties.txt",
+    "preview": "Harbor Lane Provisions - North Pier press kit, 16 December 2026\n5\npress-release.pdf\n122627\nDeflated\n0\n12/16/2026 8:00:00 AM\n146325\npress-release.pdf\nphotos/opening-photo.jpg\n[TRUNCATED]",
+    "function": "ZipReadNativeMetadataProperties"
+  }
+}

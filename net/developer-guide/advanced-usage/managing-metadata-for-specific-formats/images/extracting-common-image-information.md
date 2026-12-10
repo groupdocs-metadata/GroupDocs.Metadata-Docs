@@ -14,21 +14,45 @@ For all supported image formats the GroupDocs.Metadata API allows extracting com
 2.  Extract the root metadata package
 3.  Use the [FileType](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.image/imagerootpackage/properties/filetype) property to obtain file format information
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Image.ImageReadFileFormatProperties**
 
+{{< tabs "image-read-file-format-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputPng))
-{
-	var root = metadata.GetRootPackage<ImageRootPackage>();
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Image;
+// ...
 
-	Console.WriteLine(root.FileType.FileFormat);
-	Console.WriteLine(root.FileType.ByteOrder);
-	Console.WriteLine(root.FileType.MimeType);
-	Console.WriteLine(root.FileType.Extension);
-	Console.WriteLine(root.FileType.Width);
-	Console.WriteLine(root.FileType.Height);
+using (Metadata metadata = new Metadata("input.png"))
+{
+    var root = metadata.GetRootPackage<ImageRootPackage>();
+
+    Console.WriteLine(root.FileType.FileFormat);
+    Console.WriteLine(root.FileType.ByteOrder);
+    Console.WriteLine(root.FileType.MimeType);
+    Console.WriteLine(root.FileType.Extension);
+    Console.WriteLine(root.FileType.Width);
+    Console.WriteLine(root.FileType.Height);
 }
 ```
+{{< /tab >}}
+{{< tab "input.png" >}}
+{{< tab-text >}}
+`input.png` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/extracting-common-image-information/input.png) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "image-read-file-format-properties.txt" >}}  
+```text
+Png
+BigEndian
+image/png
+.png
+640
+400
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/extracting-common-image-information/ImageReadFileFormatProperties/image-read-file-format-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

@@ -27,70 +27,143 @@ The following steps and C# code sample below show **how to extract metadata prop
 
 ### Extracting Metadata Properties By Tag
 
+{{< tabs "extract-content-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-foreach (string file in Directory.GetFiles(Constants.InputPath))
+using System;
+using System.Linq;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Common;
+using GroupDocs.Metadata.Tagging;
+// ...
+
+using (Metadata metadata = new Metadata("input.docx"))
 {
-	using (Metadata metadata = new Metadata(file))
-	{
-		if (metadata.FileFormat != FileFormat.Unknown && !metadata.GetDocumentInfo().IsEncrypted)
-		{
-			// Fetch all metadata properties that fall into a particular category
-			var properties = metadata.FindProperties(p => p.Tags.Any(t => t.Category == Tags.Content));
-			Console.WriteLine("The metadata properties describing some characteristics of the file content: title, keywords, language, etc.");
-			foreach (var property in properties)
-			{
-				Console.WriteLine("{0} = {1}", property.Name, property.Value);
-			}
-		}
-	}
+    // Fetch all metadata properties that fall into a particular category
+    var properties = metadata.FindProperties(p => p.Tags.Any(t => t.Category == Tags.Content));
+    Console.WriteLine("The metadata properties describing some characteristics of the file content: title, keywords, language, etc.");
+    foreach (var property in properties)
+    {
+        Console.WriteLine("{0} = {1}", property.Name, Show(property.Value));
+    }
+}
+
+// An array prints as its type name (System.Int32[]), so print its items
+static object Show(PropertyValue value)
+{
+    if (value?.RawValue is byte[] bytes) return BitConverter.ToString(bytes);
+    if (value?.RawValue is Array array) return string.Join(", ", array.Cast<object>());
+    return value;
 }
 ```
+{{< /tab >}}
+{{< tab "input.docx" >}}
+{{< tab-text >}}
+`input.docx` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/extracting-metadata/input.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "extract-content-properties.txt" >}}  
+```text
+The metadata properties describing some characteristics of the file content: title, keywords, language, etc.
+FileFormat = 3
+MimeType = application/vnd.openxmlformats-officedocument.wordprocessingml.document
+WordProcessingFileFormat = 3
+Category = Contracts
+Comments = Sent to Northwind for signature on 9 December 2026
+ContentStatus = Final draft
+Keywords = supply agreement; coffee; 2027; Northwind
+RevisionNumber = 7
+Subject = Supply of roasted and green coffee to North Pier, 2027
+[TRUNCATED]
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/extracting-metadata/ExtractContentProperties/extract-content-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ### Extracting Metadata Properties By Type And Value
 
+{{< tabs "extract-date-properties-of-a-year" >}}
+{{< tab "C#" >}}
 ```csharp
-foreach (string file in Directory.GetFiles(Constants.InputPath))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Common;
+// ...
+
+using (Metadata metadata = new Metadata("input.docx"))
 {
-	using (Metadata metadata = new Metadata(file))
-	{
-		if (metadata.FileFormat != FileFormat.Unknown && !metadata.GetDocumentInfo().IsEncrypted)
-		{
-			// Fetch all properties having a specific type and value
-			var year = DateTime.Today.Year;
-			properties = metadata.FindProperties(p => p.Value.Type == MetadataPropertyType.DateTime &&
-													 p.Value.ToStruct(DateTime.MinValue).Year == year);
-			Console.WriteLine("All datetime properties with the year value equal to the current year");
-			foreach (var property in properties)
-			{
-				Console.WriteLine("{0} = {1}", property.Name, property.Value);
-			}
-		}
-	}
+    // Fetch all properties having a specific type and value
+    const int year = 2026;
+    var properties = metadata.FindProperties(p => p.Value.Type == MetadataPropertyType.DateTime &&
+                                                  p.Value.ToStruct(DateTime.MinValue).Year == year);
+    Console.WriteLine("All datetime properties with the year value equal to {0}", year);
+    foreach (var property in properties)
+    {
+        Console.WriteLine("{0} = {1}", property.Name, property.Value);
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "input.docx" >}}
+{{< tab-text >}}
+`input.docx` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/extracting-metadata/input.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "extract-date-properties-of-a-year.txt" >}}  
+```text
+All datetime properties with the year value equal to 2026
+CreateTime = 11/25/2026 10:00:00
+LastSavedTime = 12/09/2026 11:00:00
+RevisionDateTime = 12/08/2026 16:00:00
+RevisionDateTime = 12/08/2026 16:00:00
+CommentCreatedDate = 12/08/2026 15:00:00
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/extracting-metadata/ExtractDatePropertiesOfAYear/extract-date-properties-of-a-year.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ### Extracting Metadata Properties By Specified Regex Expression
 
+{{< tabs "extract-properties-by-name-regex" >}}
+{{< tab "C#" >}}
 ```csharp
-foreach (string file in Directory.GetFiles(Constants.InputPath))
+using System;
+using System.Text.RegularExpressions;
+using GroupDocs.Metadata;
+// ...
+
+using (Metadata metadata = new Metadata("input.docx"))
 {
-	using (Metadata metadata = new Metadata(file))
-	{
-		if (metadata.FileFormat != FileFormat.Unknown && !metadata.GetDocumentInfo().IsEncrypted)
-		{
-			// Fetch all properties whose names match the specified regex
-			const string pattern = "^author|company|(.+date.*)$";
-			Regex regex = new Regex(pattern, RegexOptions.IgnoreCase);
-			properties = metadata.FindProperties(p => regex.IsMatch(p.Name));
-			Console.WriteLine("All properties whose names match the following regex: {0}", pattern);
-			foreach (var property in properties)
-			{
-				Console.WriteLine("{0} = {1}", property.Name, property.Value);
-			}
-		}
-	}
+    // Fetch all properties whose names match the specified regex
+    const string pattern = "^author|company|(.+date.*)$";
+    Regex regex = new Regex(pattern, RegexOptions.IgnoreCase);
+    var properties = metadata.FindProperties(p => regex.IsMatch(p.Name));
+    Console.WriteLine("All properties whose names match the following regex: {0}", pattern);
+    foreach (var property in properties)
+    {
+        Console.WriteLine("{0} = {1}", property.Name, property.Value);
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "input.docx" >}}
+{{< tab-text >}}
+`input.docx` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/extracting-metadata/input.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "extract-properties-by-name-regex.txt" >}}  
+```text
+All properties whose names match the following regex: ^author|company|(.+date.*)$
+Author = Lena Park
+Company = Harbor Lane Provisions
+Renewal notice date = 11/30/2027 00:00:00
+RevisionDateTime = 12/08/2026 16:00:00
+RevisionDateTime = 12/08/2026 16:00:00
+CommentCreatedDate = 12/08/2026 15:00:00
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/extracting-metadata/ExtractPropertiesByNameRegex/extract-properties-by-name-regex.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

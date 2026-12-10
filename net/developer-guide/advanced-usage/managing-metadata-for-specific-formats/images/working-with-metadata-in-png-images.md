@@ -19,10 +19,16 @@ The following are the steps to read the native PNG metadata.
 3.  Extract  the native metadata package using [PngRootPackage.PngPackage](https://reference.groupdocs.com/metadata/net/groupdocs.metadata.formats.image/pngrootpackage/properties/pngpackage)
 4.  Read the PNG metadata properties
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Image.Png.PngReadTextChunks**
 
+{{< tabs "png-read-text-chunks" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputPng))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Image;
+// ...
+
+using (Metadata metadata = new Metadata("input.png"))
 {
     var root = metadata.GetRootPackage<PngRootPackage>();
     foreach (var chunk in root.PngPackage.TextChunks)
@@ -44,6 +50,29 @@ using (Metadata metadata = new Metadata(Constants.InputPng))
     }
 }
 ```
+{{< /tab >}}
+{{< tab "input.png" >}}
+{{< tab-text >}}
+`input.png` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-metadata-in-png-images/input.png) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "png-read-text-chunks.txt" >}}  
+```text
+Title
+Opening week prices
+Author
+Mateo Silva
+Copyright
+(C) 2026 Harbor Lane Provisions
+Creation Time
+2026-11-30T10:00:00Z
+Software
+Harbor Lane Press Kit 1.0
+[TRUNCATED]
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-metadata-in-png-images/PngReadTextChunks/png-read-text-chunks.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Working with XMP metadata
 

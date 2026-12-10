@@ -10,21 +10,32 @@ hideChildren: False
 ---
 This example shows how to save a file to the specified stream.
 
-**AdvancedUsage.SavingFiles.SaveFileToSpecifiedStream**
 
+{{< tabs "save-file-to-specified-stream" >}}
+{{< tab "C#" >}}
 ```csharp
+using System.IO;
+using GroupDocs.Metadata;
+// ...
+
 using (MemoryStream stream = new MemoryStream())
 {
-	// Constants.InputPng is an absolute or relative path to your document. Ex: @"C:\Docs\test.png"
-	using (Metadata metadata = new Metadata(Constants.InputPng))
-	{
-		// Edit or remove metadata here
+    using (Metadata metadata = new Metadata("input.png"))
+    {
+        // Edit or remove metadata here
         // ...
 
-		metadata.Save(stream);
-	}
+        metadata.Save(stream);
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "input.png" >}}
+{{< tab-text >}}
+`input.png` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/saving-files/save-a-modified-file-to-a-stream/input.png) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

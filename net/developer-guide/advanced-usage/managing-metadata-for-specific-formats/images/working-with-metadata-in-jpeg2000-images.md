@@ -19,21 +19,41 @@ The following are the steps to read the JPEG2000 comments (pieces of metadata re
 3.  Extract  the native metadata package using [Jpeg2000RootPackage.Jpeg2000Package](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.image/jpeg2000rootpackage/properties/jpeg2000package)
 4.  Read the JPEG2000 comments
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Image.Jpeg2000.Jpeg2000ReadComments**
 
+{{< tabs "jpeg2000-read-comments" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputJpeg2000))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Image;
+// ...
+
+using (Metadata metadata = new Metadata("input.jp2"))
 {
-	var root = metadata.GetRootPackage<Jpeg2000RootPackage>();
-	if (root.Jpeg2000Package.Comments != null)
-	{
-		foreach (var comment in root.Jpeg2000Package.Comments)
-		{
-			Console.WriteLine(comment);
-		}
-	}
+    var root = metadata.GetRootPackage<Jpeg2000RootPackage>();
+    if (root.Jpeg2000Package.Comments != null)
+    {
+        foreach (var comment in root.Jpeg2000Package.Comments)
+        {
+            Console.WriteLine(comment);
+        }
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "input.jp2" >}}
+{{< tab-text >}}
+`input.jp2` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-metadata-in-jpeg2000-images/input.jp2) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "jpeg2000-read-comments.txt" >}}  
+```text
+Scanned at the North Pier dock by Ruth Okafor
+Delivery note DN-NW-26-1187
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-metadata-in-jpeg2000-images/Jpeg2000ReadComments/jpeg2000-read-comments.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Working with XMP metadata
 

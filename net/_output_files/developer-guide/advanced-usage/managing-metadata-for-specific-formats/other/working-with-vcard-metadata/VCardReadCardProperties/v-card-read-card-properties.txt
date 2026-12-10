@@ -1,0 +1,14 @@
+Haddad;Noor;;;
+Noor Haddad
+noor.haddad@harborlane.example
+press@harborlane.example
++1 555 0142 318
++1 555 0142 319
+;;18 Quayside Road;Port Ellery;;;
+Holloway;Grace;;;
+Grace Holloway
+grace.holloway@harborlane.example
+press@harborlane.example
++1 555 0142 301
++1 555 0142 302
+;;18 Quayside Road;Port Ellery;;;

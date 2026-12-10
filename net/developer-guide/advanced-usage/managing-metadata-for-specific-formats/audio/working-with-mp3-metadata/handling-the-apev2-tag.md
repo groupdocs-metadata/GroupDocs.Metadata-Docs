@@ -25,27 +25,52 @@ The following steps show how to read the APEv2 tag in an MP3 file.
 3.  Get the APEv2 tag by using the [MP3RootPackage.ApeV2](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.audio/mp3rootpackage/properties/apev2)property
 4.  If the APEv2 tag is not null then check for all of its properties
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Audio.MP3.MP3ReadApeTag**
 
+{{< tabs "mp3-read-ape-tag" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.MP3WithApe))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Audio;
+// ...
+
+using (Metadata metadata = new Metadata("ape.mp3"))
 {
-	var root = metadata.GetRootPackage<MP3RootPackage>();
+    var root = metadata.GetRootPackage<MP3RootPackage>();
 
-	if (root.ApeV2 != null)
-	{
-		Console.WriteLine(root.ApeV2.Album);
-		Console.WriteLine(root.ApeV2.Title);
-		Console.WriteLine(root.ApeV2.Artist);
-		Console.WriteLine(root.ApeV2.Composer);
-		Console.WriteLine(root.ApeV2.Copyright);
-		Console.WriteLine(root.ApeV2.Genre);
-		Console.WriteLine(root.ApeV2.Language);
+    if (root.ApeV2 != null)
+    {
+        Console.WriteLine(root.ApeV2.Album);
+        Console.WriteLine(root.ApeV2.Title);
+        Console.WriteLine(root.ApeV2.Artist);
+        Console.WriteLine(root.ApeV2.Composer);
+        Console.WriteLine(root.ApeV2.Copyright);
+        Console.WriteLine(root.ApeV2.Genre);
+        Console.WriteLine(root.ApeV2.Language);
 
-		// ...
-	}
+        // ...
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "ape.mp3" >}}
+{{< tab-text >}}
+`ape.mp3` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/working-with-mp3-metadata/handling-the-apev2-tag/ape.mp3) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "mp3-read-ape-tag.txt" >}}  
+```text
+North Pier opening
+Opening jingle
+Harbor Lane Provisions
+Noor Haddad
+(C) 2026 Harbor Lane Provisions
+Jingle
+English
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/working-with-mp3-metadata/handling-the-apev2-tag/Mp3ReadApeTag/mp3-read-ape-tag.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Removing an APEv2 tag
 
@@ -58,18 +83,36 @@ The following are the steps to remove the APEv2 tag from an MP3 file.
 3.  Remove the tag by calling the [RemoveApeV2](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.audio/mp3rootpackage/methods/removeapev2) method
 4.  [Save]({{< ref "metadata/net/developer-guide/advanced-usage/saving-files/_index.md" >}}) the changes
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Audio.MP3.MP3RemoveApeTag**
 
+{{< tabs "mp3-remove-ape-tag" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.MP3WithApe))
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Audio;
+// ...
+
+using (Metadata metadata = new Metadata("ape.mp3"))
 {
-	var root = metadata.GetRootPackage<MP3RootPackage>();
+    var root = metadata.GetRootPackage<MP3RootPackage>();
 
-	root.RemoveApeV2();
+    root.RemoveApeV2();
 
-	metadata.Save(Constants.OutputMp3);
+    metadata.Save("./output.mp3");
 }
 ```
+{{< /tab >}}
+{{< tab "ape.mp3" >}}
+{{< tab-text >}}
+`ape.mp3` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/working-with-mp3-metadata/handling-the-apev2-tag/ape.mp3) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.mp3" >}}  
+```text
+Binary file (MP3, 24 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/working-with-mp3-metadata/handling-the-apev2-tag/Mp3RemoveApeTag/output.mp3)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

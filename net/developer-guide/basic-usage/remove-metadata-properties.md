@@ -19,25 +19,45 @@ The following example demonstrates how to remove specific metadata properties us
 3.  Check the number of properties that were actually removed (please see the return value of the [RemoveProperties](https://reference.groupdocs.com/net/metadata/groupdocs.metadata/metadata/methods/removeproperties) method)
 4.  [Save]({{< ref "metadata/net/developer-guide/basic-usage/remove-metadata-properties.md" >}}) the changes
 
-**BasicUsage.RemoveMetadataProperties**
 
+{{< tabs "remove-metadata-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-// Constants.InputDocx is an absolute or relative path to your document. Ex: @"C:\Docs\source.docx"
-using (Metadata metadata = new Metadata(Constants.InputDocx))
-{
-	// Remove all the properties satisfying the predicate:
-	// property contains the name of the document author OR
-	// it refers to the last editor OR
-	// the property value is a string that contains the substring "John" (to remove any mentions of John from the detected metadata)
-	var affected = metadata.RemoveProperties(
-		p => p.Tags.Contains(Tags.Person.Creator) ||
-			 p.Tags.Contains(Tags.Person.Editor) ||
-			 p.Value.Type == MetadataPropertyType.String && p.Value.ToString().Contains("John"));
-	Console.WriteLine("Properties removed: {0}", affected);
+using System;
+using System.Linq;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Common;
+using GroupDocs.Metadata.Tagging;
+// ...
 
-	metadata.Save(Constants.OutputDocx);
+using (Metadata metadata = new Metadata("input.docx"))
+{
+    // Remove all the properties satisfying the predicate:
+    // property contains the name of the document author OR
+    // it refers to the last editor OR
+    // the property value is a string that contains the substring "John" (to remove any mentions of John from the detected metadata)
+    var affected = metadata.RemoveProperties(
+        p => p.Tags.Contains(Tags.Person.Creator) ||
+             p.Tags.Contains(Tags.Person.Editor) ||
+             p.Value.Type == MetadataPropertyType.String && p.Value.ToString().Contains("John"));
+    Console.WriteLine("Properties removed: {0}", affected);
+
+    metadata.Save("./output.docx");
 }
 ```
+{{< /tab >}}
+{{< tab "input.docx" >}}
+{{< tab-text >}}
+`input.docx` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/basic-usage/remove-metadata-properties/input.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.docx" >}}  
+```text
+Binary file (DOCX, 10 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/basic-usage/remove-metadata-properties/RemoveMetadataProperties/output.docx)
+{{< /tab >}}
+{{< /tabs >}}
 
 As a result of execution of the code snippet above, we remove all mentions of the document author/editor and all other string metadata properties containing the name John.
 

@@ -1,0 +1,166 @@
+Root
+ Name: FileType, Value: GroupDocs.Metadata.Formats.Image.ImageTypePackage
+  FileFormat
+   Name: FileFormat, Value: 9
+   Name: MimeType, Value: image/jpeg
+   Name: Extension, Value: .jpg
+   Name: ByteOrder, Value: 1
+   Name: Width, Value: 800
+   Name: Height, Value: 533
+ Name: Xmp, Value: GroupDocs.Metadata.Standards.Xmp.XmpPacketWrapper
+  Xmp
+   Name: http://purl.org/dc/elements/1.1/, Value: GroupDocs.Metadata.Standards.Xmp.Schemes.XmpDublinCorePackage
+    Xmp
+     Name: dc:format, Value: image/jpeg
+     Name: dc:title, Value: First coffee delivery
+     Name: dc:description, Value: The first delivery of green coffee from Northwind Coffee Roasters at North Pier
+     Name: dc:creator, Value: Noor Haddad
+     Name: dc:rights, Value: (C) 2026 Harbor Lane Provisions. All rights reserved.
+     Name: dc:coverage, Value: Port Ellery, North Pier
+     Name: dc:identifier, Value: HLP-PRESS-2026-12-03
+     Name: dc:subject, Value: North Pier, opening, Harbor Lane
+   Name: http://ns.adobe.com/xap/1.0/, Value: GroupDocs.Metadata.Standards.Xmp.Schemes.XmpBasicPackage
+    Xmp
+     Name: xmp:CreatorTool, Value: Harbor Lane Press Kit 1.0
+     Name: xmp:CreateDate, Value: 2026-12-01T10:13:18+02:00
+     Name: xmp:ModifyDate, Value: 2026-12-16T11:00:00+02:00
+     Name: xmp:MetadataDate, Value: 2026-12-16T11:00:00+02:00
+     Name: xmp:Label, Value: Approved
+     Name: xmp:Nickname, Value: north-pier-opening
+     Name: xmp:Rating, Value: 4
+   Name: http://ns.adobe.com/xap/1.0/rights/, Value: GroupDocs.Metadata.Standards.Xmp.Schemes.XmpRightsManagementPackage
+    Xmp
+     Name: xmpRights:Marked, Value: True
+     Name: xmpRights:WebStatement, Value: https://www.harborlane.example/press/rights
+   Name: http://ns.adobe.com/photoshop/1.0/, Value: GroupDocs.Metadata.Standards.Xmp.Schemes.XmpPhotoshopPackage
+    Xmp
+     Name: photoshop:Headline, Value: North Pier opens
+     Name: photoshop:City, Value: Port Ellery
+     Name: photoshop:Country, Value: Harbor Lane Coast
+     Name: photoshop:Credit, Value: Harbor Lane Provisions
+     Name: photoshop:Source, Value: Harbor Lane Provisions press kit
+     Name: photoshop:DateCreated, Value: 2026-12-01
+     Name: photoshop:ColorMode, Value: 3
+     Name: photoshop:ICCProfile, Value: sRGB IEC61966-2.1
+ Name: Exif, Value: GroupDocs.Metadata.Standards.Exif.ExifPackage
+  Exif
+   Name: Exif.GpsIfd, Value: GroupDocs.Metadata.Standards.Exif.ExifGpsPackage
+    Exif
+     Name: GpsVersionID, Value: 02-03-00-00
+     Name: GpsLatitudeRef, Value: N
+     Name: GpsLatitude, Value: 50, 0, 0
+     Name: GpsLongitudeRef, Value: W
+     Name: GpsLongitude, Value: 30, 0, 0
+     Name: GpsAltitudeRef, Value: 00
+     Name: GpsAltitude, Value: 4
+     Name: GpsTimeStamp, Value: 8, 13, 18
+     Name: GpsMapDatum, Value: WGS-84
+     Name: GpsDateStamp, Value: 2026:12:01
+   Name: Exif.ExifIfd, Value: GroupDocs.Metadata.Standards.Exif.ExifIfdPackage
+    Exif
+     Name: ExposureTime, Value: 0.004
+     Name: FNumber, Value: 5.6
+     Name: ExposureProgram, Value: 3
+     Name: PhotographicSensitivity, Value: 200
+     Name: ExifVersion, Value: 30-32-33-32
+     Name: DateTimeOriginal, Value: 2026:12:01 08:13:18
+     Name: DateTimeDigitized, Value: 2026:12:01 08:13:18
+     Name: OffsetTime, Value: +00:00
+     Name: OffsetTimeOriginal, Value: +00:00
+     Name: ComponentsConfiguration, Value: 01-02-03-00
+     Name: ShutterSpeedValue, Value: 7.97
+     Name: ApertureValue, Value: 4.97
+     Name: ExposureBiasValue, Value: 0
+     Name: MaxApertureValue, Value: 2.97
+     Name: MeteringMode, Value: 5
+     Name: LightSource, Value: 1
+     Name: Flash, Value: 16
+     Name: FocalLength, Value: 35
+     Name: UserComment, Value: 41-53-43-49-49-00-00-00-4F-70-65-6E-69-6E-67-20-64-61-79-2C-20-6C-6F-61-64-69-6E-67-20-64-6F-63-6B-20-33-2C-20-66-69-72-73-74-20-74-72-75-63-6B-73-20-6F-75-74-20-61-74-20-30-36-3A-30-30
+     Name: FlashpixVersion, Value: 30-31-30-30
+     Name: ColorSpace, Value: 1
+     Name: PixelXDimension, Value: 800
+     Name: PixelYDimension, Value: 533
+     Name: ExposureMode, Value: 0
+     Name: WhiteBalance, Value: 0
+     Name: FocalLengthIn35mmFilm, Value: 35
+     Name: SceneCaptureType, Value: 0
+     Name: CameraOwnerName, Value: Noor Haddad
+     Name: BodySerialNumber, Value: HLS-2-004417
+     Name: LensMake, Value: Harbor Lane Studio
+     Name: LensModel, Value: HL 24-70 mm f/2.8
+   Name: ImageDescription, Value: The first delivery of green coffee from Northwind Coffee Roasters at North Pier
+   Name: Make, Value: Harbor Lane Studio
+   Name: Model, Value: HL Press Camera 2
+   Name: Orientation, Value: 1
+   Name: XResolution, Value: 300
+   Name: YResolution, Value: 300
+   Name: ResolutionUnit, Value: 2
+   Name: Software, Value: Harbor Lane Press Kit 1.0
+   Name: DateTime, Value: 2026:12:01 08:13:18
+   Name: Artist, Value: Noor Haddad
+   Name: YCbCrPositioning, Value: 1
+   Name: Copyright, Value: (C) 2026 Harbor Lane Provisions. All rights reserved.
+   Name: ExifIfd, Value: 428
+   Name: GpsIfd, Value: 1044
+ Name: Iptc, Value: GroupDocs.Metadata.Standards.Iptc.IptcRecordSet
+  Iptc
+   Name: 1, Value: GroupDocs.Metadata.Standards.Iptc.IptcEnvelopeRecord
+    Iptc
+     Name: 1:0, Value: 4
+     Name: 1:90, Value: 1B-25-47
+     Name: 1:5, Value: Port Ellery Times picture desk
+     Name: 1:20, Value: 11
+     Name: 1:22, Value: 2
+     Name: 1:30, Value: HLP-PRESS
+     Name: 1:40, Value: 30-30-30-30-30-30-34-32
+     Name: 1:50, Value: NP-OPEN-2026
+     Name: 1:70, Value: 12/16/2026 00:00:00
+     Name: 1:80, Value: 30-39-30-30-30-30-2B-30-30-30-30
+   Name: 2, Value: GroupDocs.Metadata.Standards.Iptc.IptcApplicationRecord
+    Iptc
+     Name: 2:0, Value: 4
+     Name: 2:5, Value: 46-69-72-73-74-20-63-6F-66-66-65-65-20-64-65-6C-69-76-65-72-79
+     Name: 2:25, Value: North Pier, coffee, Northwind Coffee Roasters
+     Name: 2:30, Value: 12/16/2026 00:00:00
+     Name: 2:35, Value: 30-39-30-30-30-30-2B-30-30-30-30
+     Name: 2:55, Value: 12/01/2026 00:00:00
+     Name: 2:60, Value: 30-38-31-33-31-38-2B-30-30-30-30
+     Name: 2:80, Value: Noor Haddad
+     Name: 2:85, Value: Communications lead
+     Name: 2:90, Value: Port Ellery
+     Name: 2:92, Value: North Pier
+     Name: 2:105, Value: North Pier opens
+     Name: 2:110, Value: Harbor Lane Provisions
+     Name: 2:115, Value: Harbor Lane Provisions press kit
+     Name: 2:116, Value: (C) 2026 Harbor Lane Provisions
+     Name: 2:120, Value: The first delivery of green coffee from Northwind Coffee Roasters at North Pier
+     Name: 2:122, Value: Noor Haddad
+ Name: ImageResources, Value: GroupDocs.Metadata.Formats.Image.ImageResourcePackage
+  ImageResourceBlock
+   Name: ResolutionInfo, Value: GroupDocs.Metadata.Formats.Image.ImageResourceBlock
+    ImageResourceBlock
+     Name: Signature, Value: 8BIM
+     Name: Id, Value: 1005
+     Name: Data, Value: 01-2C-00-00-00-01-00-01-01-2C-00-00-00-01-00-01
+   Name: Iptc, Value: GroupDocs.Metadata.Formats.Image.ImageResourceBlock
+    ImageResourceBlock
+     Name: Signature, Value: 8BIM
+     Name: Id, Value: 1028
+     Name: Data, Value: 1C-01-00-00-02-00-04-1C-01-5A-00-03-1B-25-47-1C-01-05-00-1E-50-6F-72-74-20-45-6C-6C-65-72-79-20-54-69-6D-65-73-20-70-69-63-74-75-72-65-20-64-65-73-6B-1C-01-14-00-02-00-0B-1C-01-16-00-02-00-02-1C-01-1E-00-09-48-4C-50-2D-50-52-45-53-53-1C-01-28-00-08-30-30-30-30-30-30-34-32-1C-01-32-00-0C-4E-50-2D-4F-50-45-4E-2D-32-30-32-36-1C-01-46-00-08-32-30-32-36-31-32-31-36-1C-01-50-00-0B-30-39-30-30-30-30-2B-30-30-30-30-1C-02-00-00-02-00-04-1C-02-05-00-15-46-69-72-73-74-20-63-6F-66-66-65-65-20-64-65-6C-69-76-65-72-79-1C-02-19-00-0A-4E-6F-72-74-68-20-50-69-65-72-1C-02-19-00-06-63-6F-66-66-65-65-1C-02-19-00-19-4E-6F-72-74-68-77-69-6E-64-20-43-6F-66-66-65-65-20-52-6F-61-73-74-65-72-73-1C-02-1E-00-08-32-30-32-36-31-32-31-36-1C-02-23-00-0B-30-39-30-30-30-30-2B-30-30-30-30-1C-02-37-00-08-32-30-32-36-31-32-30-31-1C-02-3C-00-0B-30-38-31-33-31-38-2B-30-30-30-30-1C-02-50-00-0B-4E-6F-6F-72-20-48-61-64-64-61-64-1C-02-55-00-13-43-6F-6D-6D-75-6E-69-63-61-74-69-6F-6E-73-20-6C-65-61-64-1C-02-5A-00-0B-50-6F-72-74-20-45-6C-6C-65-72-79-1C-02-5C-00-0A-4E-6F-72-74-68-20-50-69-65-72-1C-02-69-00-10-4E-6F-72-74-68-20-50-69-65-72-20-6F-70-65-6E-73-1C-02-6E-00-16-48-61-72-62-6F-72-20-4C-61-6E-65-20-50-72-6F-76-69-73-69-6F-6E-73-1C-02-73-00-20-48-61-72-62-6F-72-20-4C-61-6E-65-20-50-72-6F-76-69-73-69-6F-6E-73-20-70-72-65-73-73-20-6B-69-74-1C-02-74-00-1F-28-43-29-20-32-30-32-36-20-48-61-72-62-6F-72-20-4C-61-6E-65-20-50-72-6F-76-69-73-69-6F-6E-73-1C-02-78-00-4F-54-68-65-20-66-69-72-73-74-20-64-65-6C-69-76-65-72-79-20-6F-66-20-67-72-65-65-6E-20-63-6F-66-66-65-65-20-66-72-6F-6D-20-4E-6F-72-74-68-77-69-6E-64-20-43-6F-66-66-65-65-20-52-6F-61-73-74-65-72-73-20-61-74-20-4E-6F-72-74-68-20-50-69-65-72-1C-02-7A-00-0B-4E-6F-6F-72-20-48-61-64-64-61-64
+   Name: CaptionDigestPhotoshop7, Value: GroupDocs.Metadata.Formats.Image.ImageResourceBlock
+    ImageResourceBlock
+     Name: Signature, Value: 8BIM
+     Name: Id, Value: 1061
+     Name: Data, Value: B0-F7-79-6B-C4-5F-2F-7F-6C-70-35-BC-32-90-6B-A8
+   Name: CopyrightFlagPhotoshop4, Value: GroupDocs.Metadata.Formats.Image.ImageResourceBlock
+    ImageResourceBlock
+     Name: Signature, Value: 8BIM
+     Name: Id, Value: 1034
+     Name: Data, Value: 01
+   Name: UrlPhotoshop4, Value: GroupDocs.Metadata.Formats.Image.ImageResourceBlock
+    ImageResourceBlock
+     Name: Signature, Value: 8BIM
+     Name: Id, Value: 1035
+     Name: Data, Value: 68-74-74-70-73-3A-2F-2F-77-77-77-2E-68-61-72-62-6F-72-6C-61-6E-65-2E-65-78-61-6D-70-6C-65-2F-70-72-65-73-73
+ Name: MakerNote, Value:

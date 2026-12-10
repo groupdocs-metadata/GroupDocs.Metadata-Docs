@@ -1,0 +1,8 @@
+HasIndex, IsInterleaved, TrustCkType
+270
+480
+91
+0
+31000
+0
+2

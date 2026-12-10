@@ -19,19 +19,41 @@ The following are the steps to read the header of an FLV file.
 3.  Extract  the native metadata package using [FlvRootPackage.Header](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.video/flvrootpackage/properties/header)
 4.  Read the FLV header properties
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Video.Flv.FlvReadHeaderProperties**
 
+{{< tabs "flv-read-header-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputFlv))
-{
-	var root = metadata.GetRootPackage<FlvRootPackage>();
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Video;
+// ...
 
-	Console.WriteLine(root.Header.Version);
-	Console.WriteLine(root.Header.HasAudioTags);
-	Console.WriteLine(root.Header.HasVideoTags);
-	Console.WriteLine(root.Header.TypeFlags);
+using (Metadata metadata = new Metadata("input.flv"))
+{
+    var root = metadata.GetRootPackage<FlvRootPackage>();
+
+    Console.WriteLine(root.Header.Version);
+    Console.WriteLine(root.Header.HasAudioTags);
+    Console.WriteLine(root.Header.HasVideoTags);
+    Console.WriteLine(root.Header.TypeFlags);
 }
 ```
+{{< /tab >}}
+{{< tab "input.flv" >}}
+{{< tab-text >}}
+`input.flv` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/video/working-with-metadata-in-flv-files/input.flv) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "flv-read-header-properties.txt" >}}  
+```text
+1
+True
+True
+5
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/video/working-with-metadata-in-flv-files/FlvReadHeaderProperties/flv-read-header-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Working with XMP metadata
 

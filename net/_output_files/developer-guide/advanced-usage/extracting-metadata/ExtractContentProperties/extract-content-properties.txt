@@ -1,0 +1,17 @@
+The metadata properties describing some characteristics of the file content: title, keywords, language, etc.
+FileFormat = 3
+MimeType = application/vnd.openxmlformats-officedocument.wordprocessingml.document
+WordProcessingFileFormat = 3
+Category = Contracts
+Comments = Sent to Northwind for signature on 9 December 2026
+ContentStatus = Final draft
+Keywords = supply agreement; coffee; 2027; Northwind
+RevisionNumber = 7
+Subject = Supply of roasted and green coffee to North Pier, 2027
+Title = Supply agreement 2027
+TitlesOfParts = 
+dc:title = Supply agreement 2027
+dc:subject = Supply of roasted and green coffee to North Pier, 2027
+dc:description = Sent to Northwind for signature on 9 December 2026
+InspectionComments = GroupDocs.Metadata.Formats.Document.WordProcessingComment
+CommentText = Prices agreed with Alex Chen on 4 December.

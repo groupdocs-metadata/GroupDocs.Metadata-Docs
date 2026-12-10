@@ -1,0 +1,6 @@
+File format: Spreadsheet
+File extension: .xlsx
+MIME Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+Number of pages: 2
+Document size: 17561 bytes
+Is document encrypted: False

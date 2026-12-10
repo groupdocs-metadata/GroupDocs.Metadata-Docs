@@ -1,0 +1,4 @@
+WordProcessing
+Doc
+application/msword
+.doc

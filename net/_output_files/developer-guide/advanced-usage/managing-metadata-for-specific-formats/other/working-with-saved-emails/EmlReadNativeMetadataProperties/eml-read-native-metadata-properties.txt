@@ -1,0 +1,19 @@
+noor.haddad@harborlane.example
+Press kit: North Pier distribution centre opens
+leah.morgan@portellerytimes.example
+press-release.pdf
+opening-photo.jpg
+X-Unsent = 1
+From = "Noor Haddad" <noor.haddad@harborlane.example>
+Subject = Press kit: North Pier distribution centre opens
+Date = Wed, 16 Dec 2026 09:00:00 +0000
+Message-ID = <press-kit-20261216.0900@harborlane.example>
+Priority = Normal
+X-Priority = Normal
+Importance = Normal
+To = "Leah Morgan" <leah.morgan@portellerytimes.example>
+Cc = "Harbor Lane press office" <press@harborlane.example>
+Reply-To = "Harbor Lane press office" <press@harborlane.example>
+Organization = Harbor Lane Provisions
+MIME-Version = 1.0
+Content-Type = multipart/mixed; boundary="--_=_NextPart1_29be54e0-8176-43d2-abe9-e7e5acfc9f3e"

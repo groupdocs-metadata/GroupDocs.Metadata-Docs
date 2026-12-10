@@ -16,22 +16,47 @@ The following sample of code will help you to detect the version of a loaded GI
 2.  Extract the root metadata package
 3.  Use the [FileType](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.image/gifrootpackage/properties/filetype) property to obtain file format information
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Image.Gif.GifReadFileFormatProperties**
 
+{{< tabs "gif-read-file-format-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputGif))
-{
-	var root = metadata.GetRootPackage<GifRootPackage>();
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Image;
+// ...
 
-	Console.WriteLine(root.FileType.FileFormat);
-	Console.WriteLine(root.FileType.Version);
-	Console.WriteLine(root.FileType.ByteOrder);
-	Console.WriteLine(root.FileType.MimeType);
-	Console.WriteLine(root.FileType.Extension);
-	Console.WriteLine(root.FileType.Width);
-	Console.WriteLine(root.FileType.Height);
+using (Metadata metadata = new Metadata("input.gif"))
+{
+    var root = metadata.GetRootPackage<GifRootPackage>();
+
+    Console.WriteLine(root.FileType.FileFormat);
+    Console.WriteLine(root.FileType.Version);
+    Console.WriteLine(root.FileType.ByteOrder);
+    Console.WriteLine(root.FileType.MimeType);
+    Console.WriteLine(root.FileType.Extension);
+    Console.WriteLine(root.FileType.Width);
+    Console.WriteLine(root.FileType.Height);
 }
 ```
+{{< /tab >}}
+{{< tab "input.gif" >}}
+{{< tab-text >}}
+`input.gif` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-metadata-in-gif-images/input.gif) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "gif-read-file-format-properties.txt" >}}  
+```text
+Gif
+89a
+LittleEndian
+image/gif
+.gif
+600
+150
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/images/working-with-metadata-in-gif-images/GifReadFileFormatProperties/gif-read-file-format-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Working with XMP Metadata
 

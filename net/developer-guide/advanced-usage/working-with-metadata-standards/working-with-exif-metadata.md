@@ -25,39 +25,68 @@ To access EXIF metadata in a file of any supported format, GroupDocs.Metadata pr
 
 The following code snippet gets EXIF properties of a TIFF image and displays them on the screen. 
 
-**AdvancedUsage.WorkingWithMetadataStandards.<WBR>Exif.ReadBasicExifProperties**
 
+{{< tabs "read-basic-exif-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.TiffWithExif))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Standards.Exif;
+// ...
+
+using (Metadata metadata = new Metadata("exif.tiff"))
 {
-	IExif root = metadata.GetRootPackage() as IExif;
-	if (root != null && root.ExifPackage != null)
-	{
-		Console.WriteLine(root.ExifPackage.Artist);
-		Console.WriteLine(root.ExifPackage.Copyright);
-		Console.WriteLine(root.ExifPackage.ImageDescription);
-		Console.WriteLine(root.ExifPackage.Make);
-		Console.WriteLine(root.ExifPackage.Model);
-		Console.WriteLine(root.ExifPackage.Software);
-		Console.WriteLine(root.ExifPackage.ImageWidth);
-		Console.WriteLine(root.ExifPackage.ImageLength);
+    IExif root = metadata.GetRootPackage() as IExif;
+    if (root != null && root.ExifPackage != null)
+    {
+        Console.WriteLine(root.ExifPackage.Artist);
+        Console.WriteLine(root.ExifPackage.Copyright);
+        Console.WriteLine(root.ExifPackage.ImageDescription);
+        Console.WriteLine(root.ExifPackage.Make);
+        Console.WriteLine(root.ExifPackage.Model);
+        Console.WriteLine(root.ExifPackage.Software);
+        Console.WriteLine(root.ExifPackage.ImageWidth);
+        Console.WriteLine(root.ExifPackage.ImageLength);
 
-		// ...
+        // ...
 
-		Console.WriteLine(root.ExifPackage.ExifIfdPackage.BodySerialNumber);
-		Console.WriteLine(root.ExifPackage.ExifIfdPackage.CameraOwnerName);
-		Console.WriteLine(root.ExifPackage.ExifIfdPackage.UserComment);
+        Console.WriteLine(root.ExifPackage.ExifIfdPackage.BodySerialNumber);
+        Console.WriteLine(root.ExifPackage.ExifIfdPackage.CameraOwnerName);
+        Console.WriteLine(root.ExifPackage.ExifIfdPackage.UserComment);
 
-		// ...
+        // ...
 
-		Console.WriteLine(root.ExifPackage.GpsPackage.Altitude);
-		Console.WriteLine(root.ExifPackage.GpsPackage.LatitudeRef);
-		Console.WriteLine(root.ExifPackage.GpsPackage.LongitudeRef);
+        Console.WriteLine(root.ExifPackage.GpsPackage.Altitude);
+        Console.WriteLine(root.ExifPackage.GpsPackage.LatitudeRef);
+        Console.WriteLine(root.ExifPackage.GpsPackage.LongitudeRef);
 
-		// ...
-	}
+        // ...
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "exif.tiff" >}}
+{{< tab-text >}}
+`exif.tiff` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/exif.tiff) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "read-basic-exif-properties.txt" >}}  
+```text
+Noor Haddad
+(C) 2026 Harbor Lane Provisions. All rights reserved.
+The North Pier distribution centre on opening day, 1 December 2026
+Harbor Lane Studio
+HL Press Camera 2
+Harbor Lane Press Kit 1.0
+640
+427
+HLS-2-004417
+Noor Haddad
+[TRUNCATED]
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/ReadBasicExifProperties/read-basic-exif-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Reading all EXIF tags
 
@@ -67,33 +96,73 @@ In some cases, it's necessary to read all EXIF properties from a file, including
 2.  Extract the EXIF metadata package using the [IExif.ExifPackage](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.standards.exif/iexif/properties/exifpackage) property
 3.  Iterate through all EXIF tags on different levels
 
-**AdvancedUsage.WorkingWithMetadataStandards.<WBR>Exif.ReadExifTags**
 
+{{< tabs "read-exif-tags" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.JpegWithExif))
+using System;
+using System.Linq;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Common;
+using GroupDocs.Metadata.Formats.Image;
+using GroupDocs.Metadata.Standards.Exif;
+// ...
+
+using (Metadata metadata = new Metadata("exif.jpg"))
 {
-	IExif root = metadata.GetRootPackage() as IExif;
-	if (root != null && root.ExifPackage != null)
-	{
-		const string pattern = "{0} = {1}";
+    IExif root = metadata.GetRootPackage() as IExif;
+    if (root != null && root.ExifPackage != null)
+    {
+        const string pattern = "{0} = {1}";
 
-		foreach (TiffTag tag in root.ExifPackage.ToList())
-		{
-			Console.WriteLine(pattern, tag.TagID, tag.Value);
-		}
+        foreach (TiffTag tag in root.ExifPackage.ToList())
+        {
+            Console.WriteLine(pattern, tag.TagID, Show(tag.Value));
+        }
 
-		foreach (TiffTag tag in root.ExifPackage.ExifIfdPackage.ToList())
-		{
-			Console.WriteLine(pattern, tag.TagID, tag.Value);
-		}
+        foreach (TiffTag tag in root.ExifPackage.ExifIfdPackage.ToList())
+        {
+            Console.WriteLine(pattern, tag.TagID, Show(tag.Value));
+        }
 
-		foreach (TiffTag tag in root.ExifPackage.GpsPackage.ToList())
-		{
-			Console.WriteLine(pattern, tag.TagID, tag.Value);
-		}
-	}
+        foreach (TiffTag tag in root.ExifPackage.GpsPackage.ToList())
+        {
+            Console.WriteLine(pattern, tag.TagID, Show(tag.Value));
+        }
+    }
+}
+
+// An array prints as its type name (System.Int32[]), so print its items
+static object Show(PropertyValue value)
+{
+    if (value?.RawValue is byte[] bytes) return BitConverter.ToString(bytes);
+    if (value?.RawValue is Array array) return string.Join(", ", array.Cast<object>());
+    return value;
 }
 ```
+{{< /tab >}}
+{{< tab "exif.jpg" >}}
+{{< tab-text >}}
+`exif.jpg` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/exif.jpg) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "read-exif-tags.txt" >}}  
+```text
+ImageDescription = The North Pier distribution centre on opening day, 1 December 2026
+Make = Harbor Lane Studio
+Model = HL Press Camera 2
+Orientation = 1
+XResolution = 300
+YResolution = 300
+ResolutionUnit = 2
+Software = Harbor Lane Press Kit 1.0
+DateTime = 2026:12:01 07:42:18
+Artist = Noor Haddad
+[TRUNCATED]
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/ReadExifTags/read-exif-tags.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Reading a specific EXIF tag
 
@@ -103,10 +172,17 @@ The GroupDocs.Metadata API also supports reading specific EXIF tags using an ind
 2.  Extract the EXIF metadata package using the [IExif.ExifPackage](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.standards.exif/iexif/properties/exifpackage) property
 3.  Get a specific tag using the [ExifPackage](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.standards.exif/exifpackage) class [indexer](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.standards.exif/exifdictionarybasepackage/properties/item)
 
-**AdvancedUsage.WorkingWithMetadataStandards.<WBR>Exif.ReadSpecificExifTag**
 
+{{< tabs "read-specific-exif-tag" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.TiffWithExif))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Image;
+using GroupDocs.Metadata.Standards.Exif;
+// ...
+
+using (Metadata metadata = new Metadata("exif.tiff"))
 {
     IExif root = metadata.GetRootPackage() as IExif;
     if (root != null && root.ExifPackage != null)
@@ -116,7 +192,7 @@ using (Metadata metadata = new Metadata(Constants.TiffWithExif))
         {
             Console.WriteLine("Software: {0}", software.Value);
         }
- 
+
         TiffUndefinedTag comment = (TiffUndefinedTag)root.ExifPackage.ExifIfdPackage[TiffTagID.UserComment];
         if (comment != null)
         {
@@ -125,6 +201,20 @@ using (Metadata metadata = new Metadata(Constants.TiffWithExif))
     }
 }
 ```
+{{< /tab >}}
+{{< tab "exif.tiff" >}}
+{{< tab-text >}}
+`exif.tiff` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/exif.tiff) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "read-specific-exif-tag.txt" >}}  
+```text
+Software: Harbor Lane Press Kit 1.0
+Comment: Opening day, loading dock 3, first trucks out at 06:00
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/ReadSpecificExifTag/read-specific-exif-tag.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Updating EXIF properties
 
@@ -135,36 +225,54 @@ The GroupDocs.Metadata API facilitates the user to update EXIF metadata in a con
 3.  Assign values to desired EXIF properties
 4.  [Save]({{< ref "metadata/net/developer-guide/advanced-usage/saving-files/_index.md" >}}) the changes
 
-**AdvancedUsage.WorkingWithMetadataStandards.<WBR>Exif.UpdateExifProperties**
 
+{{< tabs "update-exif-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputJpeg))
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Standards.Exif;
+// ...
+
+using (Metadata metadata = new Metadata("input.jpg"))
 {
-	IExif root = metadata.GetRootPackage() as IExif;
-	if (root != null)
-	{
-		// Set the EXIF package if it's missing
-		if (root.ExifPackage == null)
-		{
-			root.ExifPackage = new ExifPackage();
-		}
+    IExif root = metadata.GetRootPackage() as IExif;
+    if (root != null)
+    {
+        // Set the EXIF package if it's missing
+        if (root.ExifPackage == null)
+        {
+            root.ExifPackage = new ExifPackage();
+        }
 
-		root.ExifPackage.Copyright = "Copyright (C) 2011-2019 GroupDocs. All Rights Reserved.";
-		root.ExifPackage.ImageDescription = "test image";
-		root.ExifPackage.Software = "GroupDocs.Metadata";
+        root.ExifPackage.Copyright = "Copyright (C) 2011-2019 GroupDocs. All Rights Reserved.";
+        root.ExifPackage.ImageDescription = "test image";
+        root.ExifPackage.Software = "GroupDocs.Metadata";
 
-		// ...
+        // ...
 
-		root.ExifPackage.ExifIfdPackage.BodySerialNumber = "test";
-		root.ExifPackage.ExifIfdPackage.CameraOwnerName = "GroupDocs";
-		root.ExifPackage.ExifIfdPackage.UserComment = "test comment";
+        root.ExifPackage.ExifIfdPackage.BodySerialNumber = "test";
+        root.ExifPackage.ExifIfdPackage.CameraOwnerName = "GroupDocs";
+        root.ExifPackage.ExifIfdPackage.UserComment = "test comment";
 
-		// ...
+        // ...
 
-		metadata.Save(Constants.OutputJpeg);
-	}
+        metadata.Save("./output.jpg");
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "input.jpg" >}}
+{{< tab-text >}}
+`input.jpg` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/input.jpg) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.jpg" >}}  
+```text
+Binary file (JPG, 55 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/UpdateExifProperties/output.jpg)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Adding or updating custom EXIF tags
 
@@ -176,31 +284,50 @@ The GroupDocs.Metadata API allows adding or updating custom tags in an EXIF pack
 4.  Add any number of custom tags to the package
 5.  [Save]({{< ref "metadata/net/developer-guide/advanced-usage/saving-files/_index.md" >}}) the changes
 
-**AdvancedUsage.WorkingWithMetadataStandards.<WBR>Exif.SetCustomExifTag**
 
+{{< tabs "set-custom-exif-tag" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.TiffWithExif))
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Image;
+using GroupDocs.Metadata.Standards.Exif;
+// ...
+
+using (Metadata metadata = new Metadata("exif.tiff"))
 {
-	IExif root = metadata.GetRootPackage() as IExif;
-	if (root != null)
-	{
-		// Set the EXIF package if it's missing
-		if (root.ExifPackage == null)
-		{
-			root.ExifPackage = new ExifPackage();
-		}
+    IExif root = metadata.GetRootPackage() as IExif;
+    if (root != null)
+    {
+        // Set the EXIF package if it's missing
+        if (root.ExifPackage == null)
+        {
+            root.ExifPackage = new ExifPackage();
+        }
 
-		// Add a known property
-		root.ExifPackage.Set(new TiffAsciiTag(TiffTagID.Artist, "test artist"));
+        // Add a known property
+        root.ExifPackage.Set(new TiffAsciiTag(TiffTagID.Artist, "test artist"));
 
-		// Add a fully custom property (which is not described in the EXIF specification).
-		// Please note that the chosen ID may intersect with the IDs used by some third party tools.
-		root.ExifPackage.Set(new TiffAsciiTag((TiffTagID)65523, "custom"));
+        // Add a fully custom property (which is not described in the EXIF specification).
+        // Please note that the chosen ID may intersect with the IDs used by some third party tools.
+        root.ExifPackage.Set(new TiffAsciiTag((TiffTagID)65523, "custom"));
 
-		metadata.Save(Constants.OutputTiff);
-	}
+        metadata.Save("./output.tiff");
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "exif.tiff" >}}
+{{< tab-text >}}
+`exif.tiff` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/exif.tiff) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.tiff" >}}  
+```text
+Binary file (TIFF, 169 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/SetCustomExifTag/output.tiff)
+{{< /tab >}}
+{{< /tabs >}}
 
 Here is a full list of tags that can be added to an EXIF package:
 
@@ -221,19 +348,37 @@ Here is a full list of tags that can be added to an EXIF package:
 
 To remove the EXIF package from a file just assign null to the [IExif.ExifPackage](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.standards.exif/iexif/properties/exifpackage) property. The code sample below shows how to remove EXIF metadata from a file.
 
-**AdvancedUsage.WorkingWithMetadataStandards.<WBR>Exif.RemoveExifMetadata**
 
+{{< tabs "remove-exif-metadata" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.JpegWithExif))
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Standards.Exif;
+// ...
+
+using (Metadata metadata = new Metadata("exif.jpg"))
 {
-	IExif root = metadata.GetRootPackage() as IExif;
-	if (root != null)
-	{
-		root.ExifPackage = null;
-		metadata.Save(Constants.OutputJpeg);
-	}
+    IExif root = metadata.GetRootPackage() as IExif;
+    if (root != null)
+    {
+        root.ExifPackage = null;
+        metadata.Save("./output.jpg");
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "exif.jpg" >}}
+{{< tab-text >}}
+`exif.jpg` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/exif.jpg) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.jpg" >}}  
+```text
+Binary file (JPG, 54 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/working-with-metadata-standards/working-with-exif-metadata/RemoveExifMetadata/output.jpg)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

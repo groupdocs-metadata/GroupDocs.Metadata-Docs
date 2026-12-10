@@ -18,19 +18,41 @@ The following sample of code will help you to detect the exact type of a loaded 
 2.  Extract the root metadata package
 3.  Use the [FileType](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.document/wordprocessingrootpackage/properties/filetype) property to obtain file format information
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Document.WordProcessing.<WBR>WordProcessingReadFileFormatProperties**
 
+{{< tabs "word-processing-read-file-format-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputDoc))
-{
-	var root = metadata.GetRootPackage<WordProcessingRootPackage>();
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Document;
+// ...
 
-	Console.WriteLine(root.FileType.FileFormat);
-	Console.WriteLine(root.FileType.WordProcessingFormat);
-	Console.WriteLine(root.FileType.MimeType);
-	Console.WriteLine(root.FileType.Extension);
+using (Metadata metadata = new Metadata("input.doc"))
+{
+    var root = metadata.GetRootPackage<WordProcessingRootPackage>();
+
+    Console.WriteLine(root.FileType.FileFormat);
+    Console.WriteLine(root.FileType.WordProcessingFormat);
+    Console.WriteLine(root.FileType.MimeType);
+    Console.WriteLine(root.FileType.Extension);
 }
 ```
+{{< /tab >}}
+{{< tab "input.doc" >}}
+{{< tab-text >}}
+`input.doc` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/input.doc) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "word-processing-read-file-format-properties.txt" >}}  
+```text
+WordProcessing
+Doc
+application/msword
+.doc
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/WordProcessingReadFileFormatProperties/word-processing-read-file-format-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Reading built-in metadata properties
 
@@ -38,41 +60,89 @@ To access built-in metadata of a WordProcessing document, please use the [Docum
 
 The following code snippet extracts built-in metadata properties and displays them on the screen.
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Document.WordProcessing.<WBR>WordProcessingReadBuiltInProperties**
 
+{{< tabs "word-processing-read-built-in-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputDocx))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Document;
+// ...
+
+using (Metadata metadata = new Metadata("input.docx"))
 {
-	var root = metadata.GetRootPackage<WordProcessingRootPackage>();
+    var root = metadata.GetRootPackage<WordProcessingRootPackage>();
 
-	Console.WriteLine(root.DocumentProperties.Author);
-	Console.WriteLine(root.DocumentProperties.CreatedTime);
-	Console.WriteLine(root.DocumentProperties.Company);
-	Console.WriteLine(root.DocumentProperties.Category);
-	Console.WriteLine(root.DocumentProperties.Keywords);
+    Console.WriteLine(root.DocumentProperties.Author);
+    Console.WriteLine(root.DocumentProperties.CreatedTime);
+    Console.WriteLine(root.DocumentProperties.Company);
+    Console.WriteLine(root.DocumentProperties.Category);
+    Console.WriteLine(root.DocumentProperties.Keywords);
 
-	// ... 
+    // ...
 }
 ```
+{{< /tab >}}
+{{< tab "input.docx" >}}
+{{< tab-text >}}
+`input.docx` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/input.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "word-processing-read-built-in-properties.txt" >}}  
+```text
+Lena Park
+11/25/2026 10:00:00 AM
+Harbor Lane Provisions
+Contracts
+supply agreement; coffee; 2027; Northwind
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/WordProcessingReadBuiltInProperties/word-processing-read-built-in-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Reading custom metadata properties
 
 If you need to extract custom metadata properties of a WordProcessing document please follow the code sample below.
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Document.WordProcessing.<WBR>WordProcessingReadCustomProperties**
 
+{{< tabs "word-processing-read-custom-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputDoc))
-{
-	var root = metadata.GetRootPackage<WordProcessingRootPackage>();
-	var customProperties = root.DocumentProperties.FindProperties(p => !p.Tags.Contains(Tags.Document.BuiltIn));
+using System;
+using System.Linq;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Document;
+using GroupDocs.Metadata.Tagging;
+// ...
 
-	foreach (var property in customProperties)
-	{
-		Console.WriteLine("{0} = {1}", property.Name, property.Value);
-	}
+using (Metadata metadata = new Metadata("input.doc"))
+{
+    var root = metadata.GetRootPackage<WordProcessingRootPackage>();
+    var customProperties = root.DocumentProperties.FindProperties(p => !p.Tags.Contains(Tags.Document.BuiltIn));
+
+    foreach (var property in customProperties)
+    {
+        Console.WriteLine("{0} = {1}", property.Name, property.Value);
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "input.doc" >}}
+{{< tab-text >}}
+`input.doc` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/input.doc) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "word-processing-read-custom-properties.txt" >}}  
+```text
+Approved = True
+Department = Warehouse
+Edition = 2
+Effective date = 12/01/2026 00:00:00
+Training hours = 7.5
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/WordProcessingReadCustomProperties/word-processing-read-custom-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 As you can see the code sample uses the GroupDocs.Metadata search engine to retrieve all properties that are not marked with the BuiltIn tag. Since we call the [FindProperties](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.common/metadatapackage/methods/findproperties) method for a certain metadata package (instance of the [WordProcessingPackage](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.document/wordprocessingpackage) class), the search result will contain only metadata properties that are specific for WordProcessing documents. 
 
@@ -84,104 +154,173 @@ The inspection feature that is introduced in this section doesn't work with meta
 2.  Extract the root metadata package
 3.  Use the [InspectionPackage](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.document/wordprocessingrootpackage/properties/inspectionpackage) property to inspect the document
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Document.WordProcessing.<WBR>WordProcessingReadInspectionProperties**
 
+{{< tabs "word-processing-read-inspection-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputDocx))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Document;
+// ...
+
+using (Metadata metadata = new Metadata("input.docx"))
 {
-	var root = metadata.GetRootPackage<WordProcessingRootPackage>();
-	if (root.InspectionPackage.Comments != null)
-	{
-		foreach (var comment in root.InspectionPackage.Comments)
-		{
-			Console.WriteLine(comment.Author);
-			Console.WriteLine(comment.CreatedDate);
-			Console.WriteLine(comment.Text);
-			// ... 
-		}
-	}
+    var root = metadata.GetRootPackage<WordProcessingRootPackage>();
+    if (root.InspectionPackage.Comments != null)
+    {
+        foreach (var comment in root.InspectionPackage.Comments)
+        {
+            Console.WriteLine(comment.Author);
+            Console.WriteLine(comment.CreatedDate);
+            Console.WriteLine(comment.Text);
+            // ...
+        }
+    }
 
-	if (root.InspectionPackage.DigitalSignatures != null)
-	{
-		foreach (var signature in root.InspectionPackage.DigitalSignatures)
-		{
-			Console.WriteLine(signature.CertificateSubject);
-			Console.WriteLine(signature.Comments);
-			Console.WriteLine(signature.SignTime);
-			// ...
-		}
-	}
+    if (root.InspectionPackage.DigitalSignatures != null)
+    {
+        foreach (var signature in root.InspectionPackage.DigitalSignatures)
+        {
+            Console.WriteLine(signature.CertificateSubject);
+            Console.WriteLine(signature.Comments);
+            Console.WriteLine(signature.SignTime);
+            // ...
+        }
+    }
 
-	if (root.InspectionPackage.Fields != null)
-	{
-		foreach (var field in root.InspectionPackage.Fields)
-		{
-			Console.WriteLine(field.Code);
-			Console.WriteLine(field.Result);
-		}
-	}
+    if (root.InspectionPackage.Fields != null)
+    {
+        foreach (var field in root.InspectionPackage.Fields)
+        {
+            Console.WriteLine(field.Code);
+            Console.WriteLine(field.Result);
+        }
+    }
 
-	if (root.InspectionPackage.HiddenText != null)
-	{
-		foreach (var textFragment in root.InspectionPackage.HiddenText)
-		{
-			Console.WriteLine(textFragment);
-		}
-	}
+    if (root.InspectionPackage.HiddenText != null)
+    {
+        foreach (var textFragment in root.InspectionPackage.HiddenText)
+        {
+            Console.WriteLine(textFragment);
+        }
+    }
 
-	if (root.InspectionPackage.Revisions != null)
-	{
-		foreach (var revision in root.InspectionPackage.Revisions)
-		{
-			Console.WriteLine(revision.Author);
-			Console.WriteLine(revision.DateTime);
-			Console.WriteLine(revision.RevisionType);
-		}
-	}
+    if (root.InspectionPackage.Revisions != null)
+    {
+        foreach (var revision in root.InspectionPackage.Revisions)
+        {
+            Console.WriteLine(revision.Author);
+            Console.WriteLine(revision.DateTime);
+            Console.WriteLine(revision.RevisionType);
+        }
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "input.docx" >}}
+{{< tab-text >}}
+`input.docx` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/input.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "word-processing-read-inspection-properties.txt" >}}  
+```text
+Amara Osei
+12/8/2026 3:00:00 PM
+Prices agreed with Alex Chen on 4 December.
+Amara Osei
+12/8/2026 4:00:00 PM
+Deletion
+Amara Osei
+12/8/2026 4:00:00 PM
+Insertion
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/WordProcessingReadInspectionProperties/word-processing-read-inspection-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Reading document statistics
 
 Most office applications are able to display simple text statistics for loaded documents. It can be an estimated word count, page count, character count, etc. The GroupDocs.Metadata API provides similar functionality for some document formats. The following code sample demonstrates how to obtain the text statistics for a WordProcessing document.
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Document.WordProcessing.<WBR>WordProcessingReadDocumentStatistics**
 
+{{< tabs "word-processing-read-document-statistics" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputDocx))
-{
-	var root = metadata.GetRootPackage<WordProcessingRootPackage>();
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Document;
+// ...
 
-	Console.WriteLine(root.DocumentStatistics.CharacterCount);
-	Console.WriteLine(root.DocumentStatistics.PageCount);
-	Console.WriteLine(root.DocumentStatistics.WordCount);
+using (Metadata metadata = new Metadata("input.docx"))
+{
+    var root = metadata.GetRootPackage<WordProcessingRootPackage>();
+
+    Console.WriteLine(root.DocumentStatistics.CharacterCount);
+    Console.WriteLine(root.DocumentStatistics.PageCount);
+    Console.WriteLine(root.DocumentStatistics.WordCount);
 }
 ```
+{{< /tab >}}
+{{< tab "input.docx" >}}
+{{< tab-text >}}
+`input.docx` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/input.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "word-processing-read-document-statistics.txt" >}}  
+```text
+0
+1
+0
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/WordProcessingReadDocumentStatistics/word-processing-read-document-statistics.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Reading dublin core metadata
 
 Dublin Core metadata is a set of certain metadata properties that are intended to describe various digital resources. Please find more information on the Dublin Core standard at [https://en.wikipedia.org/wiki/Dublin\_Core](https://en.wikipedia.org/wiki/Dublin_Core). The code sample below shows how to extract Dublin Core metadata from a WordProcessing document using the GroupDocs.Metadata API.
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Document.WordProcessing.<WBR>WordProcessingReadDublinCoreProperties**
 
+{{< tabs "word-processing-read-dublin-core-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputDocx))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Document;
+// ...
+
+using (Metadata metadata = new Metadata("input.docx"))
 {
-	var root = metadata.GetRootPackage<WordProcessingRootPackage>();
+    var root = metadata.GetRootPackage<WordProcessingRootPackage>();
 
-	if (root.DublinCorePackage != null)
-	{
-		Console.WriteLine(root.DublinCorePackage.Format);
-		Console.WriteLine(root.DublinCorePackage.Contributor);
-		Console.WriteLine(root.DublinCorePackage.Coverage);
-		Console.WriteLine(root.DublinCorePackage.Creator);
-		Console.WriteLine(root.DublinCorePackage.Source);
-		Console.WriteLine(root.DublinCorePackage.Description);
+    if (root.DublinCorePackage != null)
+    {
+        Console.WriteLine(root.DublinCorePackage.Format);
+        Console.WriteLine(root.DublinCorePackage.Contributor);
+        Console.WriteLine(root.DublinCorePackage.Coverage);
+        Console.WriteLine(root.DublinCorePackage.Creator);
+        Console.WriteLine(root.DublinCorePackage.Source);
+        Console.WriteLine(root.DublinCorePackage.Description);
 
-		// ...
-	}
+        // ...
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "input.docx" >}}
+{{< tab-text >}}
+`input.docx` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/input.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "word-processing-read-dublin-core-properties.txt" >}}  
+```text
+Lena Park
+
+Sent to Northwind for signature on 9 December 2026
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/WordProcessingReadDublinCoreProperties/word-processing-read-dublin-core-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 Please see the the [DublinCorePackage](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.standards.dublincore/dublincorepackage) class to get more information on supported Dublin Core metadata properties.
 
@@ -189,79 +328,152 @@ Please see the the [DublinCorePackage](https://reference.groupdocs.com/net/metad
 
 Updating any built-in document properties is as simple as getting them. The following code sample demonstrates how to update built-in metadata properties in a WordProcessing document.
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Document.WordProcessing.<WBR>WordProcessingUpdateBuiltInProperties**
 
+{{< tabs "word-processing-update-built-in-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputDoc))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Document;
+// ...
+
+using (Metadata metadata = new Metadata("input.doc"))
 {
-	var root = metadata.GetRootPackage<WordProcessingRootPackage>();
+    var root = metadata.GetRootPackage<WordProcessingRootPackage>();
 
-	root.DocumentProperties.Author = "test author";
-	root.DocumentProperties.CreatedTime = DateTime.Now;
-	root.DocumentProperties.Company = "GroupDocs";
-	root.DocumentProperties.Category = "test category";
-	root.DocumentProperties.Keywords = "metadata, built-in, update";
+    root.DocumentProperties.Author = "test author";
+    root.DocumentProperties.CreatedTime = DateTime.Now;
+    root.DocumentProperties.Company = "GroupDocs";
+    root.DocumentProperties.Category = "test category";
+    root.DocumentProperties.Keywords = "metadata, built-in, update";
 
-	// ... 
+    // ...
 
-	metadata.Save(Constants.OutputDoc);
+    metadata.Save("./output.doc");
 }
 ```
+{{< /tab >}}
+{{< tab "input.doc" >}}
+{{< tab-text >}}
+`input.doc` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/input.doc) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.doc" >}}  
+```text
+Binary file (DOC, 13 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/WordProcessingUpdateBuiltInProperties/output.doc)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Adding or updating custom metadata properties
 
 The GroupDocs.Metadata API also allows adding and updating custom metadata properties in a WordProcessing document. Please check the code sample below.
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Document.WordProcessing.<WBR>WordProcessingUpdateCustomProperties**
 
+{{< tabs "word-processing-update-custom-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputDocx))
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Document;
+// ...
+
+using (Metadata metadata = new Metadata("input.docx"))
 {
-	var root = metadata.GetRootPackage<WordProcessingRootPackage>();
+    var root = metadata.GetRootPackage<WordProcessingRootPackage>();
 
-	root.DocumentProperties.Set("customProperty1", "some value");
-	root.DocumentProperties.Set("customProperty2", 7);
+    root.DocumentProperties.Set("customProperty1", "some value");
+    root.DocumentProperties.Set("customProperty2", 7);
 
-	metadata.Save(Constants.OutputDocx);
+    metadata.Save("./output.docx");
 }
 ```
+{{< /tab >}}
+{{< tab "input.docx" >}}
+{{< tab-text >}}
+`input.docx` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/input.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.docx" >}}  
+```text
+Binary file (DOCX, 10 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/WordProcessingUpdateCustomProperties/output.docx)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Updating inspection properties
 
 When you inspect a document GroupDocs.Metadata for .NET forms a metadata package containing the extracted information. The package class also provides some basic methods that allow updating (or removing) the extracted properties. The following code sample demonstrates how to remove/update the inspection properties in a WordProcessing document.
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Document.WordProcessing.<WBR>WordProcessingUpdateInspectionProperties**
 
+{{< tabs "word-processing-update-inspection-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputDoc))
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Document;
+// ...
+
+using (Metadata metadata = new Metadata("input.doc"))
 {
-	var root = metadata.GetRootPackage<WordProcessingRootPackage>();
+    var root = metadata.GetRootPackage<WordProcessingRootPackage>();
 
-	root.InspectionPackage.ClearComments();
-	root.InspectionPackage.AcceptAllRevisions();
-	root.InspectionPackage.ClearFields();
-	root.InspectionPackage.ClearHiddenText();
+    root.InspectionPackage.ClearComments();
+    root.InspectionPackage.AcceptAllRevisions();
+    root.InspectionPackage.ClearFields();
+    root.InspectionPackage.ClearHiddenText();
 
-	metadata.Save(Constants.OutputDoc);
+    metadata.Save("./output.doc");
 }
 ```
+{{< /tab >}}
+{{< tab "input.doc" >}}
+{{< tab-text >}}
+`input.doc` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/input.doc) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.doc" >}}  
+```text
+Binary file (DOC, 13 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/WordProcessingUpdateInspectionProperties/output.doc)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Updating document statistics
 
 The document statistics described in [this section]({{< ref "metadata/net/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents.md" >}}) are not only calculated for WordProcessing documents, they can also be saved in the native metadata package with regular metadata properties. The following code sample demonstrates how to achieve this.
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Document.WordProcessing.<WBR>WordProcessingUpdateDocumentStatistics**
 
+{{< tabs "word-processing-update-document-statistics" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputDoc))
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Document;
+// ...
+
+using (Metadata metadata = new Metadata("input.doc"))
 {
-	var root = metadata.GetRootPackage<WordProcessingRootPackage>();
+    var root = metadata.GetRootPackage<WordProcessingRootPackage>();
 
-	root.UpdateDocumentStatistics();
+    root.UpdateDocumentStatistics();
 
-	metadata.Save(Constants.OutputDoc);
+    metadata.Save("./output.doc");
 }
 ```
+{{< /tab >}}
+{{< tab "input.doc" >}}
+{{< tab-text >}}
+`input.doc` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/input.doc) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.doc" >}}  
+```text
+Binary file (DOC, 13 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/documents/working-with-metadata-in-wordprocessing-documents/WordProcessingUpdateDocumentStatistics/output.doc)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

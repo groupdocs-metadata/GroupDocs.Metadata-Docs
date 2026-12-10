@@ -14,30 +14,59 @@ This code snippet demonstrates how to extract information about known properties
 2.  Get a collection of [PropertyDescriptor](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.common/propertydescriptor) instances for any desired metadata package
 3.  Iterate through the extracted descriptors
 
-**AdvancedUsage.GettingKnownPropertyDescriptors**
 
+{{< tabs "getting-known-property-descriptors" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputDoc))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Document;
+// ...
+
+using (Metadata metadata = new Metadata("input.doc"))
 {
-	var root = metadata.GetRootPackage<WordProcessingRootPackage>();
-	foreach (var descriptor in root.DocumentProperties.KnowPropertyDescriptors)
-	{
-		Console.WriteLine(descriptor.Name);
-		Console.WriteLine(descriptor.Type);
-		Console.WriteLine(descriptor.AccessLevel);
+    var root = metadata.GetRootPackage<WordProcessingRootPackage>();
+    foreach (var descriptor in root.DocumentProperties.PropertyDescriptors)
+    {
+        Console.WriteLine(descriptor.Name);
+        Console.WriteLine(descriptor.Type);
+        Console.WriteLine(descriptor.AccessLevel);
 
-		foreach (var tag in descriptor.Tags)
-		{
-			Console.WriteLine(tag);
-		}
+        foreach (var tag in descriptor.Tags)
+        {
+            Console.WriteLine(tag);
+        }
 
-		Console.WriteLine();
-	}
+        Console.WriteLine();
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "input.doc" >}}
+{{< tab-text >}}
+`input.doc` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/getting-known-property-descriptors/input.doc) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "getting-known-property-descriptors.txt" >}}  
+```text
+Author
+String
+Full
+PersonCreator
+DocumentPropertyTypeBuiltIn
+
+Bytes
+Integer
+Full
+DesignationMeasure
+[TRUNCATED]
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/getting-known-property-descriptors/GettingKnownPropertyDescriptors/getting-known-property-descriptors.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 {{< alert style="info" >}}
-Not all possible properties are presented in the [KnowPropertyDescriptors](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.common/metadatapackage/properties/knowpropertydescriptors) collection. The library provides information on the most frequently used properties only. If there is no descriptor for some property it is still accessible through the GroupDocs.Metadata search engine in read-only mode.
+Not all possible properties are presented in the [PropertyDescriptors](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.common/metadatapackage/properties/propertydescriptors) collection. The library provides information on the most frequently used properties only. If there is no descriptor for some property it is still accessible through the GroupDocs.Metadata search engine in read-only mode.
 {{< /alert >}}
 
 ## More resources

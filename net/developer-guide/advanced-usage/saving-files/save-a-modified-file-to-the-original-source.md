@@ -10,18 +10,37 @@ hideChildren: False
 ---
 This example shows how to save the modified content to the underlying source.
 
-**AdvancedUsage.SavingFiles.SaveFileToOriginalSource**
 
+{{< tabs "save-file-to-original-source" >}}
+{{< tab "C#" >}}
 ```csharp
-// Constants.InputPpt is an absolute or relative path to your document. Ex: @"C:\Docs\test.ppt"
-using (Metadata metadata = new Metadata(Constants.OutputPpt))
-{
-	// Edit or remove metadata here
+using System;
+using GroupDocs.Metadata;
+// ...
 
-	// Saves the document to the underlying source (stream or file)
-	metadata.Save();
+using (Metadata metadata = new Metadata("input.ppt"))
+{
+    // Edit or remove metadata here
+    int removed = metadata.Sanitize();
+    Console.WriteLine("Removed {0} properties", removed);
+
+    // Saves the document to the underlying source (stream or file)
+    metadata.Save();
 }
 ```
+{{< /tab >}}
+{{< tab "input.ppt" >}}
+{{< tab-text >}}
+`input.ppt` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/saving-files/save-a-modified-file-to-the-original-source/input.ppt) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "input.ppt" >}}  
+```text
+Binary file (PPT, 166 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/saving-files/save-a-modified-file-to-the-original-source/SaveFileToOriginalSource/input.ppt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

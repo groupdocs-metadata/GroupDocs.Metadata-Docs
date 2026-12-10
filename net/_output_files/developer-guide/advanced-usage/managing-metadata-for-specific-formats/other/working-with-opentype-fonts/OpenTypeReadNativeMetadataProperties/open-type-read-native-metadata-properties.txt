@@ -1,0 +1,158 @@
+9/7/2026 8:00:00 AM
+LeftToRightAndNeutrals
+EditableEmbedding
+BaselineAtY0
+Harbor Lane Sans
+72090
+Regular
+Harbor Lane Sans Regular
+{X=50, Y=0, Width=470, Height=700}
+1
+0
+11/20/2026 9:00:00 AM
+TrueType
+Regular
+
+
+Normal
+Medium
+CopyrightNotice
+Macintosh
+(C) 2026 Harbor Lane Provisions
+DefaultSemantics
+English
+FontFamilyName
+Macintosh
+Harbor Lane Sans
+DefaultSemantics
+English
+FontSubfamilyName
+Macintosh
+Regular
+DefaultSemantics
+English
+UniqueFontIdentifier
+Macintosh
+HarborLane:HarborLaneSans-Regular:2026
+DefaultSemantics
+English
+FullFontName
+Macintosh
+Harbor Lane Sans Regular
+DefaultSemantics
+English
+VersionString
+Macintosh
+Version 1.100
+DefaultSemantics
+English
+PostScriptName
+Macintosh
+HarborLaneSans-Regular
+DefaultSemantics
+English
+Trademark
+Macintosh
+Harbor Lane is a trademark of Harbor Lane Provisions
+DefaultSemantics
+English
+ManufacturerName
+Macintosh
+Harbor Lane Provisions
+DefaultSemantics
+English
+Designer
+Macintosh
+Noor Haddad
+DefaultSemantics
+English
+Description
+Macintosh
+The signage face of the North Pier distribution centre
+DefaultSemantics
+English
+UrlVendor
+Macintosh
+https://www.harborlane.example
+DefaultSemantics
+English
+UrlDesigner
+Macintosh
+https://www.harborlane.example/press
+DefaultSemantics
+English
+LicenseDescription
+Macintosh
+For Harbor Lane Provisions signage and press material
+DefaultSemantics
+English
+CopyrightNotice
+Windows
+(C) 2026 Harbor Lane Provisions
+UnicodeBmp
+EnglishUnitedStates
+FontFamilyName
+Windows
+Harbor Lane Sans
+UnicodeBmp
+EnglishUnitedStates
+FontSubfamilyName
+Windows
+Regular
+UnicodeBmp
+EnglishUnitedStates
+UniqueFontIdentifier
+Windows
+HarborLane:HarborLaneSans-Regular:2026
+UnicodeBmp
+EnglishUnitedStates
+FullFontName
+Windows
+Harbor Lane Sans Regular
+UnicodeBmp
+EnglishUnitedStates
+VersionString
+Windows
+Version 1.100
+UnicodeBmp
+EnglishUnitedStates
+PostScriptName
+Windows
+HarborLaneSans-Regular
+UnicodeBmp
+EnglishUnitedStates
+Trademark
+Windows
+Harbor Lane is a trademark of Harbor Lane Provisions
+UnicodeBmp
+EnglishUnitedStates
+ManufacturerName
+Windows
+Harbor Lane Provisions
+UnicodeBmp
+EnglishUnitedStates
+Designer
+Windows
+Noor Haddad
+UnicodeBmp
+EnglishUnitedStates
+Description
+Windows
+The signage face of the North Pier distribution centre
+UnicodeBmp
+EnglishUnitedStates
+UrlVendor
+Windows
+https://www.harborlane.example
+UnicodeBmp
+EnglishUnitedStates
+UrlDesigner
+Windows
+https://www.harborlane.example/press
+UnicodeBmp
+EnglishUnitedStates
+LicenseDescription
+Windows
+For Harbor Lane Provisions signage and press material
+UnicodeBmp
+EnglishUnitedStates

@@ -1,0 +1,114 @@
+FileFormat
+9
+Jpeg
+ByteOrder
+1
+BigEndian
+Orientation
+1
+Horizontal (normal)
+XResolution
+300
+300
+YResolution
+300
+300
+ResolutionUnit
+2
+Inches
+DateTime
+2026:12:01 07:42:18
+12/01/2026 07:42:18
+YCbCrPositioning
+1
+Centered
+ExifIfd
+416
+416
+GpsIfd
+1032
+1032
+GpsLatitudeRef
+N
+North
+GpsLongitudeRef
+W
+West
+GpsAltitudeRef
+00
+Above sea level
+GpsAltitude
+4
+4
+GpsDateStamp
+2026:12:01
+12/01/2026 00:00:00
+ExposureTime
+0.004
+0.004
+FNumber
+5.6
+5.6
+ExposureProgram
+3
+Aperture priority
+ExifVersion
+30-32-33-32
+0232
+DateTimeOriginal
+2026:12:01 07:42:18
+12/01/2026 07:42:18
+DateTimeDigitized
+2026:12:01 07:42:18
+12/01/2026 07:42:18
+ComponentsConfiguration
+01-02-03-00
+YCbCr
+ShutterSpeedValue
+7.97
+7.97
+ApertureValue
+4.97
+4.97
+ExposureBiasValue
+0
+0
+MaxApertureValue
+2.97
+2.97
+MeteringMode
+5
+Pattern
+LightSource
+1
+Daylight
+Flash
+16
+Off, Did not fire
+FocalLength
+35
+35
+UserComment
+41-53-43-49-49-00-00-00-4F-70-65-6E-69-6E-67-20-64-61-79-2C-20-6C-6F-61-64-69-6E-67-20-64-6F-63-6B-20-33-2C-20-66-69-72-73-74-20-74-72-75-63-6B-73-20-6F-75-74-20-61-74-20-30-36-3A-30-30
+Opening day, loading dock 3, first trucks out at 06:00
+ColorSpace
+1
+sRGB
+PixelXDimension
+800
+800
+PixelYDimension
+533
+533
+ExposureMode
+0
+Auto
+WhiteBalance
+0
+Auto
+FocalLengthIn35mmFilm
+35
+35
+SceneCaptureType
+0
+Standard

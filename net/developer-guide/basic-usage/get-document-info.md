@@ -19,24 +19,47 @@ GroupDocs.Metadata allows users to get meta information of a document which incl
 
 The following code sample demonstrates how to extract basic format information from a file.
 
-**BasicUsage.GetDocumentInfo**
 
+{{< tabs "get-document-info" >}}
+{{< tab "C#" >}}
 ```csharp
-// Constants.InputXlsx is an absolute or relative path to your document. Ex: @"C:\Docs\source.xlsx"
-using (Metadata metadata = new Metadata(Constants.InputXlsx))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Common;
+// ...
+
+using (Metadata metadata = new Metadata("input.xlsx"))
 {
-	if (metadata.FileFormat != FileFormat.Unknown)
-	{
-		IDocumentInfo info = metadata.GetDocumentInfo();
-		Console.WriteLine("File format: {0}", info.FileType.FileFormat);
-		Console.WriteLine("File extension: {0}", info.FileType.Extension);
-		Console.WriteLine("MIME Type: {0}", info.FileType.MimeType);
-		Console.WriteLine("Number of pages: {0}", info.PageCount);
-		Console.WriteLine("Document size: {0} bytes", info.Size);
-		Console.WriteLine("Is document encrypted: {0}", info.IsEncrypted);
-	}
+    if (metadata.FileFormat != FileFormat.Unknown)
+    {
+        IDocumentInfo info = metadata.GetDocumentInfo();
+        Console.WriteLine("File format: {0}", info.FileType.FileFormat);
+        Console.WriteLine("File extension: {0}", info.FileType.Extension);
+        Console.WriteLine("MIME Type: {0}", info.FileType.MimeType);
+        Console.WriteLine("Number of pages: {0}", info.PageCount);
+        Console.WriteLine("Document size: {0} bytes", info.Size);
+        Console.WriteLine("Is document encrypted: {0}", info.IsEncrypted);
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "input.xlsx" >}}
+{{< tab-text >}}
+`input.xlsx` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/basic-usage/get-document-info/input.xlsx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "get-document-info.txt" >}}  
+```text
+File format: Spreadsheet
+File extension: .xlsx
+MIME Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+Number of pages: 2
+Document size: 17561 bytes
+Is document encrypted: False
+```
+[Download full output](/metadata/net/_output_files/developer-guide/basic-usage/get-document-info/GetDocumentInfo/get-document-info.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### Advanced usage topics

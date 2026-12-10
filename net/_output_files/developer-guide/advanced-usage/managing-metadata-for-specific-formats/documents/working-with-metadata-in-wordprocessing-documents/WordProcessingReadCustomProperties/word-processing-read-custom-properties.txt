@@ -1,0 +1,5 @@
+Approved = True
+Department = Warehouse
+Edition = 2
+Effective date = 12/01/2026 00:00:00
+Training hours = 7.5

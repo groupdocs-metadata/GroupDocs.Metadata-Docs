@@ -17,17 +17,36 @@ Here are the steps to generate a document preview for a particular page:
 3.  Specify the page numbers
 4.  Generate previews for desired pages using the [GeneratePreview](https://reference.groupdocs.com/net/metadata/groupdocs.metadata/metadata/methods/generatepreview) method of the [Metadata](https://reference.groupdocs.com/net/metadata/groupdocs.metadata/metadata) class
 
-**BasicUsage.GenerateFilePreview**
 
+{{< tabs "generate-file-preview" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputDocx))
+using System.IO;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Options;
+// ...
+
+using (Metadata metadata = new Metadata("input.docx"))
 {
-	PreviewOptions previewOptions = new PreviewOptions(pageNumber => File.Create($"{Constants.OutputPath}\\result_{pageNumber}.png"));
-	previewOptions.PreviewFormat = PreviewOptions.PreviewFormats.PNG;
-	previewOptions.PageNumbers = new int[] { 1 };
-	metadata.GeneratePreview(previewOptions);
+    PreviewOptions previewOptions = new PreviewOptions(pageNumber => File.Create($"./result_{pageNumber}.png"));
+    previewOptions.PreviewFormat = PreviewOptions.PreviewFormats.PNG;
+    previewOptions.PageNumbers = new int[] { 1 };
+    metadata.GeneratePreview(previewOptions);
 }
 ```
+{{< /tab >}}
+{{< tab "input.docx" >}}
+{{< tab-text >}}
+`input.docx` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/basic-usage/generate-document-preview/input.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result_1.png" >}}  
+```text
+Binary file (PNG, 25 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/basic-usage/generate-document-preview/GenerateFilePreview/result_1.png)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### Advanced usage topics

@@ -10,15 +10,37 @@ hideChildren: False
 ---
 The following example demonstrates how to load a file from a local disk.
 
-**AdvancedUsage.LoadingFiles.LoadFromLocalDisk**
 
+{{< tabs "load-from-local-disk" >}}
+{{< tab "C#" >}}
 ```csharp
-var inputPath = @"C:\Docs\source.one";
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Common;
+// ...
+
+// Absolute or relative path to your document
+string inputPath = "input.docx";
 using (Metadata metadata = new Metadata(inputPath))
 {
-	// Extract, edit or remove metadata here
+    // Extract, edit or remove metadata here
+    IDocumentInfo info = metadata.GetDocumentInfo();
+    Console.WriteLine("Loaded {0} ({1} bytes)", info.FileType.FileFormat, info.Size);
 }
 ```
+{{< /tab >}}
+{{< tab "input.docx" >}}
+{{< tab-text >}}
+`input.docx` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/loading-files/load-from-a-local-disk/input.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "load-from-local-disk.txt" >}}  
+```text
+Loaded WordProcessing (10311 bytes)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/loading-files/load-from-a-local-disk/LoadFromLocalDisk/load-from-local-disk.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

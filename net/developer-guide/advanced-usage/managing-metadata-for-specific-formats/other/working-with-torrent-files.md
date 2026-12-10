@@ -21,52 +21,110 @@ To get TORRENT file metadata, the following steps are needed to be followed:
 3.  Extract  the native metadata package using [TorrentRootPackage.TorrentPackage](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.peer2peer/torrentrootpackage/properties/torrentpackage)
 4.  Read the TORRENT file properties
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Peer2Peer.TorrentReadNativeMetadataProperties**
 
+{{< tabs "torrent-read-native-metadata-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputTorrent))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Peer2Peer;
+// ...
+
+using (Metadata metadata = new Metadata("input.torrent"))
 {
-	var root = metadata.GetRootPackage<TorrentRootPackage>();
+    var root = metadata.GetRootPackage<TorrentRootPackage>();
 
-	Console.WriteLine(root.TorrentPackage.Announce);
-	Console.WriteLine(root.TorrentPackage.Comment);
-	Console.WriteLine(root.TorrentPackage.CreatedBy);
-	Console.WriteLine(root.TorrentPackage.CreationDate);
+    Console.WriteLine(root.TorrentPackage.Announce);
+    Console.WriteLine(root.TorrentPackage.Comment);
+    Console.WriteLine(root.TorrentPackage.CreatedBy);
+    Console.WriteLine(root.TorrentPackage.CreationDate);
 
-	foreach (var file in root.TorrentPackage.SharedFiles)
-	{
-		Console.WriteLine(file.Name);
-		Console.WriteLine(file.Length);
-	}
+    foreach (var file in root.TorrentPackage.SharedFiles)
+    {
+        Console.WriteLine(file.Name);
+        Console.WriteLine(file.Length);
+    }
 
-	// ...
+    // ...
 }
 ```
+{{< /tab >}}
+{{< tab "input.torrent" >}}
+{{< tab-text >}}
+`input.torrent` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-torrent-files/input.torrent) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "torrent-read-native-metadata-properties.txt" >}}  
+```text
+https://tracker.harborlane.example/announce
+Harbor Lane Provisions - North Pier press kit, 16 December 2026
+Harbor Lane Press Kit 1.0
+12/16/2026 8:00:00 AM
+north-pier-press-kit\press-release.pdf
+146325
+north-pier-press-kit\photos\opening-photo.jpg
+63668
+north-pier-press-kit\photos\captioned-photo.jpg
+84216
+[TRUNCATED]
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-torrent-files/TorrentReadNativeMetadataProperties/torrent-read-native-metadata-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Updating TORRENT file metadata
 
 The GroupDocs.Metadata API also supports updating some metadata properties of a TORRENT file. Please see the code snippet below to learn how to do that.
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Peer2Peer.TorrentReadNativeMetadataProperties**
 
+{{< tabs "torrent-update-native-metadata-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputTorrent))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Peer2Peer;
+// ...
+
+using (Metadata metadata = new Metadata("input.torrent"))
 {
-	var root = metadata.GetRootPackage<TorrentRootPackage>();
-	Console.WriteLine(root.TorrentPackage.Announce);
-	Console.WriteLine(root.TorrentPackage.Comment);
-	Console.WriteLine(root.TorrentPackage.CreatedBy);
-	Console.WriteLine(root.TorrentPackage.CreationDate);
+    var root = metadata.GetRootPackage<TorrentRootPackage>();
+    Console.WriteLine(root.TorrentPackage.Announce);
+    Console.WriteLine(root.TorrentPackage.Comment);
+    Console.WriteLine(root.TorrentPackage.CreatedBy);
+    Console.WriteLine(root.TorrentPackage.CreationDate);
 
-	foreach (var file in root.TorrentPackage.SharedFiles)
-	{
-		Console.WriteLine(file.Name);
-		Console.WriteLine(file.Length);
-	}
+    foreach (var file in root.TorrentPackage.SharedFiles)
+    {
+        Console.WriteLine(file.Name);
+        Console.WriteLine(file.Length);
+    }
 
-	// ...
+    // ...
 }
 ```
+{{< /tab >}}
+{{< tab "input.torrent" >}}
+{{< tab-text >}}
+`input.torrent` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-torrent-files/input.torrent) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "torrent-update-native-metadata-properties.txt" >}}  
+```text
+https://tracker.harborlane.example/announce
+Harbor Lane Provisions - North Pier press kit, 16 December 2026
+Harbor Lane Press Kit 1.0
+12/16/2026 8:00:00 AM
+north-pier-press-kit\press-release.pdf
+146325
+north-pier-press-kit\photos\opening-photo.jpg
+63668
+north-pier-press-kit\photos\captioned-photo.jpg
+84216
+[TRUNCATED]
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-torrent-files/TorrentUpdateNativeMetadataProperties/torrent-update-native-metadata-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

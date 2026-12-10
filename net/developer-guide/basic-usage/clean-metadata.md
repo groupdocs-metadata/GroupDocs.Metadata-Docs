@@ -19,18 +19,36 @@ This example demonstrates how to remove all detected metadata packages/propertie
 3.  Check the actual number of removed packages/properties
 4.  [Save]({{< ref "metadata/net/developer-guide/basic-usage/clean-metadata.md" >}}) the changes
 
-**BasicUsage.CleanMetadata**
 
+{{< tabs "clean-metadata" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputPdf))
-{
-	// Remove detected metadata packages
-	var affected = metadata.Sanitize();
-	Console.WriteLine("Properties removed: {0}", affected);
+using System;
+using GroupDocs.Metadata;
+// ...
 
-	metadata.Save(Constants.OutputPdf);
+using (Metadata metadata = new Metadata("input.pdf"))
+{
+    // Remove detected metadata packages
+    var affected = metadata.Sanitize();
+    Console.WriteLine("Properties removed: {0}", affected);
+
+    metadata.Save("./output.pdf");
 }
 ```
+{{< /tab >}}
+{{< tab "input.pdf" >}}
+{{< tab-text >}}
+`input.pdf` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/basic-usage/clean-metadata/input.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.pdf" >}}  
+```text
+Binary file (PDF, 141 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/basic-usage/clean-metadata/CleanMetadata/output.pdf)
+{{< /tab >}}
+{{< /tabs >}}
 
 As a result, we get a sanitized version of the original file.
 

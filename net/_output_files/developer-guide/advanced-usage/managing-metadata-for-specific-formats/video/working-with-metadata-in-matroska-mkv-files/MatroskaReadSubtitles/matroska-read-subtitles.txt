@@ -1,0 +1,7 @@
+eng
+Timecode=00:00:00, Duration=00:00:03
+North Pier at dawn, 1 December 2026
+Timecode=00:00:03, Duration=00:00:03
+The first deliveries come in
+Timecode=00:00:06, Duration=00:00:03
+Coffee for the whole coast

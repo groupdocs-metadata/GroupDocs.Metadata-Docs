@@ -19,35 +19,68 @@ To access metadata in a CAD drawing, the GroupDocs.Metadata API provides the [Ca
 
 The following code snippet reads metadata associated with a CAD file.
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Cad.CadReadNativeMetadataProperties**
 
+{{< tabs "cad-read-native-metadata-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputDxf))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Cad;
+// ...
+
+using (Metadata metadata = new Metadata("input.dxf"))
 {
-	var root = metadata.GetRootPackage<CadRootPackage>();
+    var root = metadata.GetRootPackage<CadRootPackage>();
 
-	Console.WriteLine(root.CadPackage.AcadVersion);
-	Console.WriteLine(root.CadPackage.Author);
-	Console.WriteLine(root.CadPackage.Comments);
-	Console.WriteLine(root.CadPackage.CreatedDateTime);
-	Console.WriteLine(root.CadPackage.HyperlinkBase);
-	Console.WriteLine(root.CadPackage.Keywords);
-	Console.WriteLine(root.CadPackage.LastSavedBy);
-	Console.WriteLine(root.CadPackage.Title);
+    Console.WriteLine(root.CadPackage.AcadVersion);
+    Console.WriteLine(root.CadPackage.Author);
+    Console.WriteLine(root.CadPackage.Comments);
+    Console.WriteLine(root.CadPackage.CreatedDateTime);
+    Console.WriteLine(root.CadPackage.HyperlinkBase);
+    Console.WriteLine(root.CadPackage.Keywords);
+    Console.WriteLine(root.CadPackage.LastSavedBy);
+    Console.WriteLine(root.CadPackage.Title);
 
-	// ...
+    // ...
 }
 ```
+{{< /tab >}}
+{{< tab "input.dxf" >}}
+{{< tab-text >}}
+`input.dxf` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-cad-metadata/input.dxf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "cad-read-native-metadata-properties.txt" >}}  
+```text
+Ac1027
+
+
+9/10/2026 8:00:00 AM
+https://www.harborlane.example/sites/north-pier/
+
+Jonas Weber
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-cad-metadata/CadReadNativeMetadataProperties/cad-read-native-metadata-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Updating DXF metadata
 
 The GroupDocs.Metadata API also allows updating metadata properties in a DXF drawing. Please check the code sample below.
 
+{{< tabs "cad-update-dxf-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputDxf))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Common;
+using GroupDocs.Metadata.Formats.Cad;
+// ...
+
+using (Metadata metadata = new Metadata("input.dxf"))
 {
     var root = metadata.GetRootPackage<CadRootPackage>();
- 
+
     root.CadPackage.SetProperties(p => p.Name == "Author", new PropertyValue("GroupDocs"));
     root.CadPackage.SetProperties(p => p.Name == "Comments", new PropertyValue("test comment"));
     root.CadPackage.SetProperties(p => p.Name == "HyperlinkBase", new PropertyValue("test hyperlink base"));
@@ -58,10 +91,23 @@ using (Metadata metadata = new Metadata(Constants.InputDxf))
     root.CadPackage.SetProperties(p => p.Name == "Title", new PropertyValue("test title"));
     root.CadPackage.SetProperties(p => p.Name == "CreatedDateTime", new PropertyValue(DateTime.Now.AddDays(-1)));
     root.CadPackage.SetProperties(p => p.Name == "ModifiedDateTime", new PropertyValue(DateTime.Now));
- 
-    metadata.Save(Constants.OutputDxf);
+
+    metadata.Save("./output.dxf");
 }
 ```
+{{< /tab >}}
+{{< tab "input.dxf" >}}
+{{< tab-text >}}
+`input.dxf` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-cad-metadata/input.dxf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.dxf" >}}  
+```text
+Binary file (DXF, 10 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-cad-metadata/CadUpdateDxfProperties/output.dxf)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

@@ -1,0 +1,20 @@
+8BIM
+ResolutionInfo
+
+16 bytes
+8BIM
+Iptc
+
+541 bytes
+8BIM
+CaptionDigestPhotoshop7
+
+16 bytes
+8BIM
+CopyrightFlagPhotoshop4
+
+1 bytes
+8BIM
+UrlPhotoshop4
+
+36 bytes

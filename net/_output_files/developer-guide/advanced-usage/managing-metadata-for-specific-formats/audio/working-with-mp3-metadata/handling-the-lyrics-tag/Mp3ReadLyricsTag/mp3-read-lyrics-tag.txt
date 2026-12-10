@@ -1,0 +1,15 @@
+[00:00]Harbor Lane, North Pier
+[00:01]Open from today
+[00:02]Fresh along the coast
+North Pier opening
+Harbor Lane Provisions
+Opening jingle
+IND = 11
+LYR = [00:00]Harbor Lane, North Pier
+[00:01]Open from today
+[00:02]Fresh along the coast
+INF = Sung at the North Pier opening
+AUT = Noor Haddad
+EAL = North Pier opening
+EAR = Harbor Lane Provisions
+ETT = Opening jingle

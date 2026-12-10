@@ -1,0 +1,88 @@
+DocType: matroska
+DocTypeReadVersion: 2
+DocTypeVersion: 4
+ReadVersion: 1
+Version: 1
+DateUtc: 12/31/2000 11:59:58 PM
+Duration: 9050
+MuxingApp: Lavf
+SegmentFilename: 
+SegmentUid: 
+TimecodeScale: 1000000
+Title: North Pier opening day
+WritingApp: Lavf
+TargetType: 
+TargetTypeValue: Album
+TagTrackUid: 0
+Name: ARTIST
+Value: Noor Haddad
+Name: COPYRIGHT
+Value: (C) 2026 Harbor Lane Provisions
+TargetType: 
+TargetTypeValue: Album
+TagTrackUid: 0
+Name: ENCODER
+Value: Lavc srt
+Name: DURATION
+Value: 00:00:09.000000000
+TargetType: 
+TargetTypeValue: Album
+TagTrackUid: 0
+Name: ENCODER
+Value: Lavc mpeg4
+Name: DURATION
+Value: 00:00:09.000000000
+TargetType: 
+TargetTypeValue: Album
+TagTrackUid: 0
+Name: ENCODER
+Value: Lavc libmp3lame
+Name: DURATION
+Value: 00:00:09.050000000
+CodecId: S_TEXT/UTF8
+CodecName: 
+DefaultDuration: 
+FlagEnabled: True
+Language: eng
+LanguageIetf: 
+Name: English
+TrackNumber: 1
+TrackType: Subtitle
+TrackUid: 1
+CodecId: V_MPEG4/ISO/ASP
+CodecName: 
+DefaultDuration: 100000000
+FlagEnabled: True
+Language: und
+LanguageIetf: 
+Name: 
+TrackNumber: 2
+TrackType: Video
+TrackUid: 2
+FlagInterlaced: Progressive
+FieldOrder: Undetermined
+StereoMode: 
+AlphaMode: 
+PixelWidth: 480
+PixelHeight: 270
+PixelCropBottom: 0
+PixelCropTop: 0
+PixelCropLeft: 0
+PixelCropRight: 0
+DisplayWidth: 480
+DisplayHeight: 270
+DisplayUnit: Pixels
+CodecId: A_MPEG/L3
+CodecName: 
+DefaultDuration: 26122448
+FlagEnabled: True
+Language: und
+LanguageIetf: 
+Name: 
+TrackNumber: 3
+TrackType: Audio
+TrackUid: 3
+SamplingFrequency: 22050
+OutputSamplingFrequency: 22050
+Channels: 1
+BitDepth: 16

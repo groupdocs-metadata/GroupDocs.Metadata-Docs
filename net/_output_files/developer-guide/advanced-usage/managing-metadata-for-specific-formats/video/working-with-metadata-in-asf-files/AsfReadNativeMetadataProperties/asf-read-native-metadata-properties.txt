@@ -1,0 +1,72 @@
+Creation date: 12/1/2026 6:00:00 AM
+File id: 00000000-0000-0000-0000-000000000000
+Flags: Seekable
+Codec type: Video
+Description: 
+Codec information: ??
+wmv2
+Codec type: Audio
+Description: 
+Codec information: s
+Windows Media Audio V8
+Name: Title
+Value: North Pier opening day
+Content type: Unicode
+Name: Author
+Value: Noor Haddad
+Content type: Unicode
+Name: Copyright
+Value: (C) 2026 Harbor Lane Provisions
+Content type: Unicode
+Name: Description
+Value: The opening day in nine seconds
+Content type: Unicode
+Name: Rating
+Value: 
+Content type: Unicode
+Name: title
+Value: North Pier opening day
+Content type: Unicode
+Name: copyright
+Value: (C) 2026 Harbor Lane Provisions
+Content type: Unicode
+Name: AspectRatioX||1
+Value: 65536
+Content type: DWord
+Language: 
+Stream number: 1
+Original name: AspectRatioX
+Name: ?||0
+Value: 00-00-00
+Content type: 26
+Language: 
+Stream number: 0
+Original name: ?
+Alternate bitrate: 
+Average bitrate: 
+Average time per frame: 
+Bitrate: 
+Stream end time: 
+Stream flags: 
+Stream language: 
+Stream start time: 
+Stream number: 1
+Stream type: Video
+Video bits per pixels: 24
+Compression: 844516695
+Image height: 270
+Image width: 480
+Alternate bitrate: 
+Average bitrate: 
+Average time per frame: 
+Bitrate: 
+Stream end time: 
+Stream flags: 
+Stream language: 
+Stream start time: 
+Stream number: 2
+Stream type: Audio
+Audio bits per sample: 16
+Audio channels: 1
+Audio format tag: 353
+Audio samples per second: 22050

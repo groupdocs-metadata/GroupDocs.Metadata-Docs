@@ -1,0 +1,6 @@
+COLOR
+NORMAL      
+Built-in,TTL       
+AF-S  
+FINE   
+NORMAL

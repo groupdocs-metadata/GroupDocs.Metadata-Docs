@@ -20,21 +20,41 @@ The code snippet below demonstrates a basic usage scenario of the [SetProperties
 4.  Check the actual number of added/updated properties
 5.  [Save]({{< ref "metadata/net/developer-guide/basic-usage/set-metadata-properties.md" >}}) the changes
 
-**BasicUsage.SetMetadataProperties**
 
+{{< tabs "set-metadata-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-// Constants.InputVsdx is an absolute or relative path to your document. Ex: @"C:\Docs\source.vsdx"
-using (Metadata metadata = new Metadata(Constants.InputVsdx))
+using System;
+using System.Linq;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Common;
+using GroupDocs.Metadata.Tagging;
+// ...
+
+using (Metadata metadata = new Metadata("input.vsdx"))
 {
-	// Set the value of each property that satisfies the predicate:
-	// property contains the date/time the document was created OR modified
-	var affected = metadata.SetProperties(
-		p => p.Tags.Contains(Tags.Time.Created) || p.Tags.Contains(Tags.Time.Modified),
-		new PropertyValue(DateTime.Now));
-	Console.WriteLine("Properties set: {0}", affected);
-	metadata.Save(Constants.OutputVsdx);
+    // Set the value of each property that satisfies the predicate:
+    // property contains the date/time the document was created OR modified
+    var affected = metadata.SetProperties(
+        p => p.Tags.Contains(Tags.Time.Created) || p.Tags.Contains(Tags.Time.Modified),
+        new PropertyValue(DateTime.Now));
+    Console.WriteLine("Properties set: {0}", affected);
+    metadata.Save("./output.vsdx");
 }
 ```
+{{< /tab >}}
+{{< tab "input.vsdx" >}}
+{{< tab-text >}}
+`input.vsdx` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/basic-usage/set-metadata-properties/input.vsdx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.vsdx" >}}  
+```text
+Binary file (VSDX, 10 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/basic-usage/set-metadata-properties/SetMetadataProperties/output.vsdx)
+{{< /tab >}}
+{{< /tabs >}}
 
 As a result, we update all existing metadata properties containing the date the document was created/updated. If a metadata package doesn't contain such properties but they are meant to be in its structure they are added.
 

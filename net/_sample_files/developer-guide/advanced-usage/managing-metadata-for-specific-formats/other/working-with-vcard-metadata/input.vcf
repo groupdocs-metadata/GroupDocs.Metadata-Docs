@@ -1,0 +1,30 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Haddad;Noor;;;
+FN:Noor Haddad
+ORG:Harbor Lane Provisions;Communications
+TITLE:Communications lead
+TEL;TYPE=WORK,VOICE:+1 555 0142 318
+TEL;TYPE=CELL:+1 555 0142 319
+EMAIL;TYPE=INTERNET,WORK:noor.haddad@harborlane.example
+EMAIL;TYPE=INTERNET:press@harborlane.example
+ADR;TYPE=WORK:;;18 Quayside Road;Port Ellery;;;
+URL:https://www.harborlane.example/press
+NOTE:Press contact for the North Pier opening
+REV:2026-12-16T09:00:00Z
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:Holloway;Grace;;;
+FN:Grace Holloway
+ORG:Harbor Lane Provisions;Communications
+TITLE:Managing Director
+TEL;TYPE=WORK,VOICE:+1 555 0142 301
+TEL;TYPE=CELL:+1 555 0142 302
+EMAIL;TYPE=INTERNET,WORK:grace.holloway@harborlane.example
+EMAIL;TYPE=INTERNET:press@harborlane.example
+ADR;TYPE=WORK:;;18 Quayside Road;Port Ellery;;;
+URL:https://www.harborlane.example/press
+NOTE:Available for interviews; book through Noor Haddad
+REV:2026-12-16T09:00:00Z
+END:VCARD

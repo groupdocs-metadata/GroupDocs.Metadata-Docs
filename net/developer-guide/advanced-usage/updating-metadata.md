@@ -19,31 +19,43 @@ The example below demonstrates how to update existing metadata properties using 
       
     
 
-**AdvancedUsage.UpdatingMetadata**
 
+{{< tabs "updating-metadata" >}}
+{{< tab "C#" >}}
 ```csharp
+using System;
+using System.Linq;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Common;
+using GroupDocs.Metadata.Tagging;
+// ...
+
 DateTime today = DateTime.Today;
 DateTime threeDaysAgo = today.AddDays(-3);
-foreach (string file in Directory.GetFiles(Constants.InputPath))
+using (Metadata metadata = new Metadata("input.docx"))
 {
-	using (Metadata metadata = new Metadata(file))
-	{
-		if (metadata.FileFormat != FileFormat.Unknown && !metadata.GetDocumentInfo().IsEncrypted)
-		{
-			Console.WriteLine();
-			Console.WriteLine(file);
+    // Update the file creation date/time if the existing value is older than 3 days
+    var affected = metadata.UpdateProperties(p => p.Tags.Contains(Tags.Time.Created) &&
+                                                  p.Value.Type == MetadataPropertyType.DateTime &&
+                                                  p.Value.ToStruct<DateTime>() < threeDaysAgo, new PropertyValue(today));
+    Console.WriteLine("Affected properties: {0}", affected);
 
-			// Update the file creation date/time if the existing value is older than 3 days
-			var affected = metadata.UpdateProperties(p => p.Tags.Contains(Tags.Time.Created) &&
-														  p.Value.Type == MetadataPropertyType.DateTime &&
-														  p.Value.ToStruct<DateTime>() < threeDaysAgo, new PropertyValue(today));
-			Console.WriteLine("Affected properties: {0}", affected);
-
-			metadata.Save(Path.Combine(Constants.OutputPath, "output" + Path.GetExtension(file)));
-		}
-	}
+    metadata.Save("./output.docx");
 }
 ```
+{{< /tab >}}
+{{< tab "input.docx" >}}
+{{< tab-text >}}
+`input.docx` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/updating-metadata/input.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.docx" >}}  
+```text
+Binary file (DOCX, 10 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/updating-metadata/UpdatingMetadata/output.docx)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

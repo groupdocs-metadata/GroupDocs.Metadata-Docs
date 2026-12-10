@@ -19,32 +19,62 @@ The following are the steps to read audio details.
 3.  Extract  the native metadata package using the [WavRootPackage.WavPackage](https://reference.groupdocs.com/net/metadata/groupdocs.metadata.formats.audio/wavrootpackage/properties/wavpackage) property
 4.  Read the WAV audio properties
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Audio.Wav.WavReadNativeMetadataProperties**
 
+{{< tabs "wav-read-native-metadata-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputWav))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Audio;
+// ...
+
+using (Metadata metadata = new Metadata("input.wav"))
 {
-	var root = metadata.GetRootPackage<WavRootPackage>();
-	if (root.WavPackage != null)
-	{
-		Console.WriteLine(root.WavPackage.AudioFormat);
-		Console.WriteLine(root.WavPackage.BitsPerSample);
-		Console.WriteLine(root.WavPackage.BlockAlign);
-		Console.WriteLine(root.WavPackage.ByteRate);
-		Console.WriteLine(root.WavPackage.NumberOfChannels);
-		Console.WriteLine(root.WavPackage.SampleRate);
-	}
+    var root = metadata.GetRootPackage<WavRootPackage>();
+    if (root.WavPackage != null)
+    {
+        Console.WriteLine(root.WavPackage.AudioFormat);
+        Console.WriteLine(root.WavPackage.BitsPerSample);
+        Console.WriteLine(root.WavPackage.BlockAlign);
+        Console.WriteLine(root.WavPackage.ByteRate);
+        Console.WriteLine(root.WavPackage.NumberOfChannels);
+        Console.WriteLine(root.WavPackage.SampleRate);
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "input.wav" >}}
+{{< tab-text >}}
+`input.wav` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/handling-metadata-in-wav-files/input.wav) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "wav-read-native-metadata-properties.txt" >}}  
+```text
+1
+16
+2
+44100
+1
+22050
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/handling-metadata-in-wav-files/WavReadNativeMetadataProperties/wav-read-native-metadata-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Extract RIFF INFO chunk metadata
 
 The WAV format is derived from the RIFF container which acts as a wrapper for various audio and video coding formats. As a derivative of RIFF, WAV files can be tagged with metadata in the INFO chunk. The chunk may include information such as the title of the work, the author, the creation date, and copyright information. Here is an example of how the RIFF INFO metadata can be extracted:
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>Audio.Wav.WavReadInfoMetadata**
 
+{{< tabs "wav-read-info-metadata" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputWav))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.Audio;
+// ...
+
+using (Metadata metadata = new Metadata("input.wav"))
 {
     var root = metadata.GetRootPackage<WavRootPackage>();
     if (root.RiffInfoPackage != null)
@@ -56,11 +86,28 @@ using (Metadata metadata = new Metadata(Constants.InputWav))
         Console.WriteLine(root.RiffInfoPackage.Software);
         Console.WriteLine(root.RiffInfoPackage.Engineer);
         Console.WriteLine(root.RiffInfoPackage.Genre);
- 
+
         // ...
     }
 }
 ```
+{{< /tab >}}
+{{< tab "input.wav" >}}
+{{< tab-text >}}
+`input.wav` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/handling-metadata-in-wav-files/input.wav) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "wav-read-info-metadata.txt" >}}  
+```text
+Ruth Okafor
+Recorded at the North Pier dock on 1 December 2026
+(C) 2026 Harbor Lane Provisions
+2026-12-01
+Windows speech synthesizer
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/audio/handling-metadata-in-wav-files/WavReadInfoMetadata/wav-read-info-metadata.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Working with XMP metadata
 

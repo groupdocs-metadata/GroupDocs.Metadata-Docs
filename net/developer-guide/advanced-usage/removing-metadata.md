@@ -15,29 +15,40 @@ Not all metadata properties extracted from a file are marked with tags. Some fil
 3.  Check the number of properties that were actually removed
 4.  [Save]({{< ref "metadata/net/developer-guide/advanced-usage/saving-files/_index.md" >}}) the changes
 
-**AdvancedUsage.RemovingMetadata**
 
+{{< tabs "removing-metadata" >}}
+{{< tab "C#" >}}
 ```csharp
-foreach (string file in Directory.GetFiles(Constants.InputPath))
+using System;
+using System.Linq;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Tagging;
+// ...
+
+using (Metadata metadata = new Metadata("input.docx"))
 {
-	using (Metadata metadata = new Metadata(file))
-	{
-		if (metadata.FileFormat != FileFormat.Unknown && !metadata.GetDocumentInfo().IsEncrypted)
-		{
-			Console.WriteLine();
-			Console.WriteLine(file);
+    // Remove all mentions of any people contributed in file creation
+    // Remove all properties with the specified name
+    var affected = metadata.RemoveProperties(p => p.Tags.Any(t => t.Category == Tags.Person) || p.Name == "CustomProperty");
 
-			// Remove all mentions of any people contributed in file creation
-			// Remove all properties with the specified name
-			var affected = metadata.RemoveProperties(p => p.Tags.Any(t => t.Category == Tags.Person) || p.Name == "CustomProperty");
+    Console.WriteLine("Affected properties: {0}", affected);
 
-			Console.WriteLine("Affected properties: {0}", affected);
-
-			metadata.Save(Path.Combine(Constants.OutputPath, "output" + Path.GetExtension(file)));
-		}
-	}
+    metadata.Save("./output.docx");
 }
 ```
+{{< /tab >}}
+{{< tab "input.docx" >}}
+{{< tab-text >}}
+`input.docx` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/removing-metadata/input.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.docx" >}}  
+```text
+Binary file (DOCX, 10 KB)
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/removing-metadata/RemovingMetadata/output.docx)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

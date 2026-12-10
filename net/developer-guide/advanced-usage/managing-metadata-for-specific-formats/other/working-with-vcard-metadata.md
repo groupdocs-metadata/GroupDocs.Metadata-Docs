@@ -25,39 +25,65 @@ To access Metadata in a vCard, GroupDocs.Metadata API provides the [VCardRootPac
 
 The following code snippet gets metadata of a vCard file.
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>BusinessCard.VCardReadCardProperties**
 
+{{< tabs "v-card-read-card-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-public static void Run()
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.BusinessCard;
+// ...
+
+using (Metadata metadata = new Metadata("input.vcf"))
 {
-	using (Metadata metadata = new Metadata(Constants.InputVcf))
-	{
-		var root = metadata.GetRootPackage<VCardRootPackage>();
+    var root = metadata.GetRootPackage<VCardRootPackage>();
 
-		foreach (var vCard in root.VCardPackage.Cards)
-		{
-			Console.WriteLine(vCard.IdentificationRecordset.Name);
-			PrintArray(vCard.IdentificationRecordset.FormattedNames);
-			PrintArray(vCard.CommunicationRecordset.Emails);
-			PrintArray(vCard.CommunicationRecordset.Telephones);
-			PrintArray(vCard.DeliveryAddressingRecordset.Addresses);
+    foreach (var vCard in root.VCardPackage.Cards)
+    {
+        Console.WriteLine(vCard.IdentificationRecordset.Name);
+        PrintArray(vCard.IdentificationRecordset.FormattedNames);
+        PrintArray(vCard.CommunicationRecordset.Emails);
+        PrintArray(vCard.CommunicationRecordset.Telephones);
+        PrintArray(vCard.DeliveryAddressingRecordset.Addresses);
 
-			// ...
-		}
-	}
+        // ...
+    }
 }
 
-private static void PrintArray(string[] values)
+static void PrintArray(string[] values)
 {
-	if (values != null)
-	{
-		foreach (string value in values)
-		{
-			Console.WriteLine(value);
-		}
-	}
+    if (values != null)
+    {
+        foreach (string value in values)
+        {
+            Console.WriteLine(value);
+        }
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "input.vcf" >}}
+{{< tab-text >}}
+`input.vcf` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-vcard-metadata/input.vcf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "v-card-read-card-properties.txt" >}}  
+```text
+Haddad;Noor;;;
+Noor Haddad
+noor.haddad@harborlane.example
+press@harborlane.example
++1 555 0142 318
++1 555 0142 319
+;;18 Quayside Road;Port Ellery;;;
+Holloway;Grace;;;
+Grace Holloway
+grace.holloway@harborlane.example
+[TRUNCATED]
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-vcard-metadata/VCardReadCardProperties/v-card-read-card-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Getting Metadata with descriptive parameters
 
@@ -70,75 +96,107 @@ The GroupDocs.Metadata API also provides a way to get Metadata from vCards with 
 
 The following code snippet shows how to extract vCard fields along with descriptive parameters.
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>BusinessCard.VCardReadCardPropertiesWithParameters**
 
+{{< tabs "v-card-read-card-properties-with-parameters" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Metadata metadata = new Metadata(Constants.InputVcf))
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.BusinessCard;
+// ...
+
+using (Metadata metadata = new Metadata("input.vcf"))
 {
-	var root = metadata.GetRootPackage<VCardRootPackage>();
-	foreach (var vCard in root.VCardPackage.Cards)
-	{
-		if (vCard.IdentificationRecordset.PhotoUriRecords != null)
-		{
-			// Iterate all photos represented by URIs
-			foreach (var photoUriRecord in vCard.IdentificationRecordset.PhotoUriRecords)
-			{
-				// Print the property value
-				Console.WriteLine(photoUriRecord.Value);
+    var root = metadata.GetRootPackage<VCardRootPackage>();
+    foreach (var vCard in root.VCardPackage.Cards)
+    {
+        if (vCard.IdentificationRecordset.PhotoUriRecords != null)
+        {
+            // Iterate all photos represented by URIs
+            foreach (var photoUriRecord in vCard.IdentificationRecordset.PhotoUriRecords)
+            {
+                // Print the property value
+                Console.WriteLine(photoUriRecord.Value);
 
-				// Print some additional parameters of the property
-				Console.WriteLine(photoUriRecord.ContentType);
+                // Print some additional parameters of the property
+                Console.WriteLine(photoUriRecord.ContentType);
 
-				Console.WriteLine(photoUriRecord.MediaTypeParameter);
-				if (photoUriRecord.TypeParameters != null)
-				{
-					foreach (string parameter in photoUriRecord.TypeParameters)
-					{
-						Console.WriteLine(parameter);
-					}
-				}
+                Console.WriteLine(photoUriRecord.MediaTypeParameter);
+                if (photoUriRecord.TypeParameters != null)
+                {
+                    foreach (string parameter in photoUriRecord.TypeParameters)
+                    {
+                        Console.WriteLine(parameter);
+                    }
+                }
 
-				Console.WriteLine(photoUriRecord.PrefParameter);
-			}
-		}
-	}
+                Console.WriteLine(photoUriRecord.PrefParameter);
+            }
+        }
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "input.vcf" >}}
+{{< tab-text >}}
+`input.vcf` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-vcard-metadata/input.vcf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Filtering vCard properties
 
 The GroupDocs.Metadata API provides the ability to filter vCard properties in order to make finding desired information easier. The code sample below demonstrates hot to use the filtering feature.
 
-**AdvancedUsage.ManagingMetadataForSpecificFormats.<WBR>BusinessCard.VCardFilterCardProperties**
 
+{{< tabs "v-card-filter-card-properties" >}}
+{{< tab "C#" >}}
 ```csharp
-public static void Run()
-{
-	using (Metadata metadata = new Metadata(Constants.InputVcf))
-	{
-		var root = metadata.GetRootPackage<VCardRootPackage>();
-		foreach (var vCard in root.VCardPackage.Cards)
-		{
-			// Print most preferred work phone numbers and work emails
-			var filtered = vCard.FilterWorkTags().FilterPreferred();
+using System;
+using GroupDocs.Metadata;
+using GroupDocs.Metadata.Formats.BusinessCard;
+// ...
 
-			PrintArray(filtered.CommunicationRecordset.Telephones);
-			PrintArray(filtered.CommunicationRecordset.Emails);
-		}
-	}
+using (Metadata metadata = new Metadata("input.vcf"))
+{
+    var root = metadata.GetRootPackage<VCardRootPackage>();
+    foreach (var vCard in root.VCardPackage.Cards)
+    {
+        // Print most preferred work phone numbers and work emails
+        var filtered = vCard.FilterWorkTags().FilterPreferred();
+
+        PrintArray(filtered.CommunicationRecordset.Telephones);
+        PrintArray(filtered.CommunicationRecordset.Emails);
+    }
 }
 
-private static void PrintArray(string[] values)
+static void PrintArray(string[] values)
 {
-	if (values != null)
-	{
-		foreach (string value in values)
-		{
-			Console.WriteLine(value);
-		}
-	}
+    if (values != null)
+    {
+        foreach (string value in values)
+        {
+            Console.WriteLine(value);
+        }
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "input.vcf" >}}
+{{< tab-text >}}
+`input.vcf` is the sample file used in this example. Click [here](/metadata/net/_sample_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-vcard-metadata/input.vcf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "v-card-filter-card-properties.txt" >}}  
+```text
++1 555 0142 318
+noor.haddad@harborlane.example
++1 555 0142 301
+grace.holloway@harborlane.example
+```
+[Download full output](/metadata/net/_output_files/developer-guide/advanced-usage/managing-metadata-for-specific-formats/other/working-with-vcard-metadata/VCardFilterCardProperties/v-card-filter-card-properties.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## More resources
 ### GitHub examples

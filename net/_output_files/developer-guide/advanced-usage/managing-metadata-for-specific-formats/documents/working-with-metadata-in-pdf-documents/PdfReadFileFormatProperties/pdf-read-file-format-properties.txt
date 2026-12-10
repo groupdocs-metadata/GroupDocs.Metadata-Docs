@@ -1,0 +1,4 @@
+Pdf
+1.7
+application/pdf
+.pdf
