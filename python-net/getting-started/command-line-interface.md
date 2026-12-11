@@ -18,13 +18,18 @@ Installing the `groupdocs-metadata-net` package also puts a `groupdocs-metadata`
 
 The CLI ships inside the package, so no extra installation is needed. Make sure `groupdocs-metadata-net` 26.9 or later is installed (see [Installation]({{< ref "/metadata/python-net/getting-started/installation.md" >}})), then check the console script:
 
+{{< tabs "cli-version" >}}
+{{< tab "Command" >}}
 ```bash
 groupdocs-metadata --version
 ```
-
+{{< /tab >}}
+{{< tab "Output" >}}
 ```text
 groupdocs-metadata 26.12.0
 ```
+{{< /tab >}}
+{{< /tabs >}}
 
 {{< alert style="info" >}}
 If the `groupdocs-metadata` command is not found, the package's script directory is not on your `PATH`. The module form works everywhere and is equivalent: `python -m groupdocs.metadata`.
@@ -47,10 +52,13 @@ Run `groupdocs-metadata --help` for the full flag listing, or `groupdocs-metadat
 
 Print basic information about a file.
 
+{{< tabs "cli-info" >}}
+{{< tab "Command" >}}
 ```bash
 groupdocs-metadata info opening-photo.jpg
 ```
-
+{{< /tab >}}
+{{< tab "Output" >}}
 ```text
 format:     JPEG
 extension:  .jpg
@@ -59,6 +67,8 @@ size:       63668
 pages:      1
 encrypted:  False
 ```
+{{< /tab >}}
+{{< /tabs >}}
 
 Add `--json` for machine-readable output.
 
@@ -66,10 +76,13 @@ Add `--json` for machine-readable output.
 
 List the metadata properties, one per line as `name = value  [tags]`. Where the engine can interpret a raw value, it is shown first with the raw value in parentheses.
 
+{{< tabs "cli-show" >}}
+{{< tab "Command" >}}
 ```bash
 groupdocs-metadata show supplier-agreement.docx --tag person
 ```
-
+{{< /tab >}}
+{{< tab "Output" >}}
 ```text
 Author = Lena Park  [person.creator, document.built_in]
 LastSavedBy = Amara Osei  [person.editor, document.built_in]
@@ -78,6 +91,8 @@ dc:creator = Lena Park  [person.creator]
 CommentAuthor = Amara Osei  [person.creator]
 CommentAuthorInitials = AO  [person.creator]
 ```
+{{< /tab >}}
+{{< /tabs >}}
 
 The number of properties, `# 6 properties` here, goes to standard error, so the output can be piped. Without `--tag` every property is listed. `--json` prints a list of `{"name", "type", "value", "tags"}` objects (plus `"interpreted"` where there is one).
 
@@ -85,15 +100,20 @@ The number of properties, `# 6 properties` here, goes to standard error, so the 
 
 Remove every metadata property the engine can remove.
 
+{{< tabs "cli-clean" >}}
+{{< tab "Command" >}}
 ```bash
 groupdocs-metadata clean supplier-agreement.docx                               # writes supplier-agreement.clean.docx
 groupdocs-metadata clean supplier-agreement.docx -o shared.docx                # choose the output
 groupdocs-metadata clean supplier-agreement.docx -o supplier-agreement.docx    # clean in place
 ```
-
+{{< /tab >}}
+{{< tab "Output" >}}
 ```text
 removed 30 properties -> supplier-agreement.clean.docx
 ```
+{{< /tab >}}
+{{< /tabs >}}
 
 The input is never overwritten unless `-o` names it. The review comment and the tracked changes stay: they are part of the document's content, so `show` still lists their author. Built-in properties, such as a Word document's company, are left empty rather than deleted.
 
@@ -101,15 +121,20 @@ The input is never overwritten unless `-o` names it. The review comment and the 
 
 Remove only the properties that carry a tag.
 
+{{< tabs "cli-remove" >}}
+{{< tab "Command" >}}
 ```bash
 groupdocs-metadata remove opening-photo.jpg --tag person.creator -o opening-photo-anon.jpg
 groupdocs-metadata remove supplier-agreement.docx --tag person -o supplier-agreement-anon.docx
 ```
-
+{{< /tab >}}
+{{< tab "Output" >}}
 ```text
 removed 1 properties -> opening-photo-anon.jpg
 removed 3 properties -> supplier-agreement-anon.docx
 ```
+{{< /tab >}}
+{{< /tabs >}}
 
 The photo loses its artist. The agreement loses its author, the last editor and the manager; `show supplier-agreement-anon.docx --tag person` then lists only the comment's author and initials, which `clean` leaves too.
 
@@ -117,6 +142,8 @@ The photo loses its artist. The agreement loses its author, the last editor and 
 
 Export every property to a file. The output extension picks the format — `json`, `csv`, `xlsx`, `xls` or `xml`; pass `--format` when the name does not say. The command prints the path it wrote.
 
+{{< tabs "cli-list-formats" >}}
+{{< tab "Command" >}}
 ```bash
 groupdocs-metadata export press-release.pdf -o metadata.json
 groupdocs-metadata export opening-photo.jpg -o metadata.xlsx
@@ -131,7 +158,8 @@ List the file formats the engine supports — extension, format family and descr
 ```bash
 groupdocs-metadata list-formats
 ```
-
+{{< /tab >}}
+{{< tab "Output" >}}
 ```text
 .3ds     THREE_DS         3DS File Format
 .7z      SEVEN_ZIP        7z Archive File Format
@@ -139,6 +167,8 @@ groupdocs-metadata list-formats
 .asf     ASF              Advanced Systems Format File
 .avi     AVI              Audio Video Interleave File
 ```
+{{< /tab >}}
+{{< /tabs >}}
 
 The list has 114 lines.
 
@@ -170,14 +200,19 @@ An unknown tag makes the command exit with code `2` and list the tags its catego
 
 Every command that opens a file also takes `--password` for protected documents:
 
+{{< tabs "cli-password" >}}
+{{< tab "Command" >}}
 ```bash
 groupdocs-metadata --license GroupDocs.Metadata.lic show budget-2027.docx --password 123 --tag person
 ```
-
+{{< /tab >}}
+{{< tab "Output" >}}
 ```text
 Author = Amara Osei  [person.creator, document.built_in]
 LastSavedBy = Amara Osei  [person.editor, document.built_in]
 ```
+{{< /tab >}}
+{{< /tabs >}}
 
 Without `--password` the command exits with code `1` and suggests passing one.
 
